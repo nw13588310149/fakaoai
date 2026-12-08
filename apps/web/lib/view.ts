@@ -45,6 +45,10 @@ export interface RunStats {
   xpBefore: number;
   /** 这一局新拿到的成就编号 */
   badges: string[];
+  /** 一开始就知道这一局一共几道时才有（错题连练、收藏重做） */
+  total?: number;
+  /** 这一局在答题页顶上显示的名字；不写就按哪一种局来定 */
+  title?: string;
 }
 
 export const newRun = (kind: RunKind, xpBefore: number, kpId?: string): RunStats => ({ kind, kpId, results: [], mastered: 0, xp: 0, bestCombo: 0, xpBefore, badges: [] });

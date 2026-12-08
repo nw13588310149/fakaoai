@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { DragEvent } from 'react';
 import type { ContentDeck } from '@fakao/content';
 import { assembleDeck, INGEST_LIMITS } from '@/lib/ingest-shared';
 import type { Dropped, GeneratedKp, OutlineItem } from '@/lib/ingest-shared';
 import { formatRoute } from '@/lib/route';
 import { loadTutorStatus } from './tutor';
 import type { TutorStatus } from './tutor';
-import { Badge, Button, Card, cx, Icon, Page, PageTitle, ProgressBar } from './ui';
+import { Badge, Button, Card, cx, FOCUS, Icon, inputClass, Notice, Page, PageTitle, SegBar, Stat } from './ui';
 
 type Step = 'input' | 'outline' | 'generate';
 
@@ -26,8 +27,7 @@ const STEPS: { id: Step; label: string }[] = [
   { id: 'generate', label: '出题' },
 ];
 
-const field =
-  'block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] leading-6 text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-600/15';
+const CHECKS = ['格式', '原文依据', '另一个模型重做', '审稿'] as const;
 
 async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
@@ -54,6 +54,7 @@ export function ImportWizard({ seed, onDone }: { seed?: { title: string; text: s
   const [running, setRunning] = useState(false);
   const abort = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -186,95 +187,143 @@ export function ImportWizard({ seed, onDone }: { seed?: { title: string; text: s
   };
 
   const stepIndex = STEPS.findIndex((s) => s.id === step);
+  const pickedCount = picked.filter(Boolean).length;
+  const runningCount = jobs.filter((job) => job.state === 'run').length;
+  const okCount = jobs.filter((job) => job.state === 'ok').length;
+  const emptyCount = jobs.filter((job) => job.state === 'empty').length;
+
+  const onDrop = (e: DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    setDragging(false);
+    if (busy) return;
+    const file = e.dataTransfer.files?.[0];
+    if (file) void upload(file);
+  };
 
   return (
-    <Page>
-      <a href={formatRoute({ name: 'library' })} className="-ml-2 mb-1 inline-flex h-10 items-center gap-1 rounded-lg px-2 text-sm text-slate-600 hover:bg-slate-200/70 focus-visible:outline-2 focus-visible:outline-indigo-600">
-        <Icon name="back" className="h-4 w-4" />
-        资料
-      </a>
-      <PageTitle title={seed ? '用法条出题' : '导入我的资料'} />
+    <Page width="normal">
+      <PageTitle title={seed ? '用法条出题' : '导入我的资料'} sub="AI 只按资料里的原话切考点、出题。生成的题库存在这台设备上，登录后会同步到你的账号，别人看不到。" back={{ href: formatRoute({ name: 'library' }), label: '题库与资料' }} />
 
-      <ol className="mb-5 flex items-center gap-2 text-sm" aria-label="步骤">
-        {STEPS.map((s, i) => (
-          <li key={s.id} className="flex items-center gap-2" aria-current={i === stepIndex ? 'step' : undefined}>
-            <span
-              className={cx(
-                'flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold',
-                i < stepIndex ? 'bg-emerald-500 text-white' : i === stepIndex ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600',
-              )}
-            >
-              {i < stepIndex ? <Icon name="check" className="h-3.5 w-3.5" /> : i + 1}
-            </span>
-            <span className={cx(i === stepIndex ? 'font-semibold text-slate-900' : 'text-slate-500')}>{s.label}</span>
-            {i < STEPS.length - 1 ? <span aria-hidden className="mx-1 h-px w-6 bg-slate-300" /> : null}
-          </li>
-        ))}
+      {/* 三步的进度 */}
+      <ol className="mb-6 flex items-center" aria-label="步骤">
+        {STEPS.map((s, i) => {
+          const done = i < stepIndex;
+          const current = i === stepIndex;
+          return (
+            <li key={s.id} aria-current={current ? 'step' : undefined} className={cx('flex items-center', i < STEPS.length - 1 ? 'flex-1' : '')}>
+              <span className={cx('num flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition-colors', done ? 'bg-ok text-white' : current ? 'bg-brand text-brand-fg' : 'bg-sunken text-ink-4')}>
+                {done ? <Icon name="check" className="h-4 w-4" /> : i + 1}
+              </span>
+              <span className={cx('ml-2 whitespace-nowrap text-sm', current ? 'font-semibold text-ink' : done ? 'text-ink-2' : 'text-ink-4')}>{s.label}</span>
+              {i < STEPS.length - 1 ? <span aria-hidden className={cx('mx-3 h-0.5 flex-1 rounded-full transition-colors', done ? 'bg-ok' : 'bg-line')} /> : null}
+            </li>
+          );
+        })}
       </ol>
 
       {status === null || (status && !status.enabled) ? (
-        <p className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900 ring-1 ring-inset ring-amber-200">导入要用到 AI 模型，现在还没开通（服务器上没有配置模型密钥，或者暂时连不上）。</p>
+        <Notice tone="warn" className="mb-4">
+          导入要用到 AI 模型，现在还没开通（服务器上没有配置模型密钥，或者暂时连不上）。
+        </Notice>
       ) : null}
       {error ? (
-        <p className="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-800" role="alert">
+        <Notice tone="bad" className="mb-4">
           {error}
-        </p>
+        </Notice>
       ) : null}
 
       {step === 'input' ? (
         <Card>
-          {seed ? <p className="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-900">从法条库带过来的条文已经填好，可以直接下一步，也可以先删改。</p> : null}
+          {seed ? (
+            <Notice tone="ok" className="mb-5">
+              从法条库带过来的条文已经填好，可以直接下一步，也可以先删改。
+            </Notice>
+          ) : null}
+
           <label className="block">
-            <span className="text-sm font-medium text-slate-900">给这份题库起个名字</span>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={30} placeholder="比如：刑法总则笔记" className={cx(field, 'mt-1.5 h-11')} />
+            <span className="flex items-baseline justify-between gap-2">
+              <span className="text-sm font-semibold text-ink">给这份题库起个名字</span>
+              <span className="num text-xs text-ink-4">{title.length} / 30</span>
+            </span>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={30} placeholder="比如：刑法总则笔记" className={cx(inputClass, 'mt-1.5 h-11 py-0')} />
           </label>
 
-          <div className="mt-5 flex items-end justify-between gap-3">
-            <label htmlFor="ingest-text" className="text-sm font-medium text-slate-900">
-              把资料的文字贴在这里
-            </label>
-            <input
-              ref={fileInput}
-              type="file"
-              accept=".txt,.md,.markdown,.docx"
-              className="sr-only"
-              aria-label="上传文件"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = '';
-                if (file) void upload(file);
-              }}
-            />
-            <Button variant="secondary" size="sm" disabled={Boolean(busy)} onClick={() => fileInput.current?.click()}>
-              <Icon name="upload" className="h-4 w-4" />
-              上传文件
-            </Button>
-          </div>
-          <textarea
-            id="ingest-text"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            rows={12}
-            placeholder="笔记、讲义、法条整理……直接粘贴文字。也可以点右上角上传 .txt、.md、.docx 文件。"
-            className={cx(field, 'mt-1.5 min-h-56 resize-y')}
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".txt,.md,.markdown,.docx"
+            className="sr-only"
+            aria-label="上传文件"
+            tabIndex={-1}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (file) void upload(file);
+            }}
           />
-          <p className={cx('mt-1.5 text-xs leading-5 tabular-nums', tooLong ? 'font-semibold text-rose-700' : 'text-slate-500')}>
-            {chars.toLocaleString('zh-CN')} / {INGEST_LIMITS.textChars.toLocaleString('zh-CN')} 字
-            {tooLong ? '，太长了，分几次导入。' : chars > 0 && tooShort ? `，至少要 ${INGEST_LIMITS.minTextChars} 个字。` : ''}
-          </p>
 
-          <ul className="mt-4 space-y-1.5 rounded-xl bg-slate-50 px-4 py-3 text-[13px] leading-6 text-slate-600">
-            <li>资料会发给 {status?.provider ?? 'AI'} 的模型处理，我们的服务器不保存；生成的题库只存在这台设备上。</li>
-            <li>请只导入你有权使用的资料。生成的题只供你自己练习。</li>
-            <li>PDF 和扫描件现在还不支持，可以先把文字复制出来。</li>
+          <button
+            type="button"
+            disabled={Boolean(busy)}
+            onClick={() => fileInput.current?.click()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+            className={cx(
+              'group mt-5 flex w-full cursor-pointer items-center gap-4 rounded-2xl border-2 border-dashed p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:p-5',
+              FOCUS,
+              dragging ? 'border-brand bg-brand-soft' : 'border-line-strong bg-surface hover:border-brand-line hover:bg-brand-soft/50',
+            )}
+          >
+            <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sunken text-ink-2 transition-colors group-hover:bg-brand-soft group-hover:text-brand">
+              <Icon name="upload" className="h-6 w-6" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold text-ink">{dragging ? '松开就上传' : '拖一个文件到这里，或者点这里选'}</span>
+              <span className="mt-0.5 block text-xs leading-5 text-ink-3">支持 .txt、.md、.docx，最大 {Math.round(INGEST_LIMITS.fileBytes / 1024 / 1024)} MB。读出来的文字会接在下面的文本框里。</span>
+            </span>
+          </button>
+
+          <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
+            <label htmlFor="ingest-text" className="text-sm font-semibold text-ink">
+              或者把资料的文字贴在这里
+            </label>
+            <span className={cx('num text-xs', tooLong ? 'font-medium text-bad-ink' : chars > 0 && tooShort ? 'font-medium text-warn-ink' : 'text-ink-4')}>
+              {chars.toLocaleString('zh-CN')} / {INGEST_LIMITS.textChars.toLocaleString('zh-CN')} 字
+            </span>
+          </div>
+          <textarea id="ingest-text" value={text} onChange={(e) => setText(e.target.value)} rows={12} placeholder="笔记、讲义、法条整理……直接粘贴文字。" className={cx(inputClass, 'mt-1.5 min-h-56 resize-y leading-7')} />
+          {tooLong || (chars > 0 && tooShort) ? <p className={cx('mt-1.5 text-xs font-medium leading-5', tooLong ? 'text-bad-ink' : 'text-warn-ink')}>{tooLong ? '太长了，分几次导入。' : `至少要 ${INGEST_LIMITS.minTextChars} 个字才切得出考点。`}</p> : null}
+
+          <ul className="mt-5 space-y-2 rounded-xl bg-sunken/70 p-4 text-[13px] leading-6 text-ink-2">
+            <li className="flex items-start gap-2.5">
+              <Icon name="lock" className="mt-1 h-4 w-4 text-ink-4" />
+              <span>资料会发给 {status?.provider ?? 'AI'} 的模型处理，我们的服务器不保存资料原文；生成的题库存在这台设备上，登录后会同步到你的账号。</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Icon name="shield" className="mt-1 h-4 w-4 text-ink-4" />
+              <span>请只导入你有权使用的资料。生成的题只供你自己练习。</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Icon name="info" className="mt-1 h-4 w-4 text-ink-4" />
+              <span>PDF 和扫描件现在还不支持，可以先把文字复制出来。</span>
+            </li>
           </ul>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Button size="lg" disabled={tooShort || tooLong || Boolean(busy) || !status?.enabled} onClick={() => void makeOutline()}>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button size="lg" disabled={tooShort || tooLong || Boolean(busy) || !status?.enabled} data-outline onClick={() => void makeOutline()}>
               下一步：切考点
+              <Icon name="next" className="h-4 w-4" />
             </Button>
             {busy ? (
-              <span className="text-sm text-slate-600" role="status">
+              <span className="inline-flex items-center gap-2 text-[13px] text-ink-2" role="status">
+                <span aria-hidden className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-brand" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+                </span>
                 {busy}
               </span>
             ) : null}
@@ -284,65 +333,136 @@ export function ImportWizard({ seed, onDone }: { seed?: { title: string; text: s
 
       {step === 'outline' ? (
         <Card>
-          <h2 className="text-base font-bold text-slate-900">切出了 {items.length} 个考点</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">不想要的取消勾选。每个考点下面是它在你资料里对应的那一段，题只会按这一段的原话出。</p>
-          <ul className="mt-4 space-y-2">
-            {items.map((item, i) => (
-              <li key={i}>
-                <label className={cx('flex cursor-pointer gap-3 rounded-xl px-4 py-3 ring-1 ring-inset', picked[i] ? 'bg-indigo-50/60 ring-indigo-200' : 'bg-white ring-slate-200')}>
-                  <input
-                    type="checkbox"
-                    className="mt-1 h-4 w-4 shrink-0 accent-indigo-600"
-                    checked={picked[i] ?? false}
-                    onChange={(e) => setPicked((prev) => prev.map((v, n) => (n === i ? e.target.checked : v)))}
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-medium leading-6 text-slate-900">{item.title}</span>
-                    <span className="mt-0.5 line-clamp-2 block text-[13px] leading-5 text-slate-500">{item.section}</span>
-                    <span className="mt-1 block text-xs tabular-nums text-slate-400">{item.section.length} 字</span>
-                  </span>
-                </label>
-              </li>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold text-ink">切出了 {items.length} 个考点</h2>
+              <Badge tone="brand">
+                已选 {pickedCount} / {items.length}
+              </Badge>
+            </div>
+            <span className="flex items-center gap-1">
+              <Button size="sm" variant="ghost" onClick={() => setPicked(items.map(() => true))} disabled={pickedCount === items.length}>
+                全选
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setPicked(items.map(() => false))} disabled={pickedCount === 0}>
+                全不选
+              </Button>
+            </span>
+          </div>
+          <p className="mt-1.5 text-[13px] leading-6 text-ink-3">不想要的取消勾选。每个考点下面是它在你资料里对应的那一段，题只会按这一段的原话出。</p>
+
+          <ul className="mt-4 space-y-2.5">
+            {items.map((item, i) => {
+              const on = picked[i] ?? false;
+              return (
+                <li key={i}>
+                  <label className={cx('flex min-h-14 cursor-pointer gap-3.5 rounded-xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand', on ? 'border-brand bg-brand-soft/50' : 'border-line bg-surface hover:border-line-strong')}>
+                    <input type="checkbox" className="sr-only" checked={on} onChange={(e) => setPicked((prev) => prev.map((v, n) => (n === i ? e.target.checked : v)))} />
+                    <span aria-hidden className={cx('mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors', on ? 'border-brand bg-brand text-brand-fg' : 'border-line-strong bg-surface')}>
+                      {on ? <Icon name="check" className="h-3.5 w-3.5" /> : null}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[15px] font-semibold leading-6 text-ink">{item.title}</span>
+                        <span className="num text-xs text-ink-4">{item.section.length} 字</span>
+                      </span>
+                      <span className="mt-1.5 line-clamp-2 block text-[13px] leading-5 text-ink-3">{item.section}</span>
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
           </ul>
+
+          <div className="mt-5 rounded-xl bg-sunken/70 p-3.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CHECKS.map((gate, idx) => (
+                <span key={gate} className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-6 items-center gap-1 rounded-md bg-surface px-2 text-xs font-medium text-ink-2">
+                    <span className="num text-[11px] font-semibold text-brand-ink">{idx + 1}</span>
+                    {gate}
+                  </span>
+                  {idx < CHECKS.length - 1 ? <Icon name="next" className="h-3.5 w-3.5 text-ink-4" /> : null}
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-xs leading-5 text-ink-3">每个考点要过四道检查，大约一分钟，三个考点同时做。出题过程中不要离开这一页。</p>
+          </div>
+
           <div className="mt-5 flex flex-wrap gap-3">
-            <Button size="lg" disabled={!picked.some(Boolean)} onClick={startGenerate}>
-              生成题目（{picked.filter(Boolean).length} 个考点）
+            <Button size="lg" disabled={!pickedCount} data-generate onClick={startGenerate}>
+              生成题目（{pickedCount} 个考点）
             </Button>
             <Button size="lg" variant="secondary" onClick={() => setStep('input')}>
               返回改资料
             </Button>
           </div>
-          <p className="mt-3 text-xs leading-5 text-slate-500">每个考点要过四道检查（格式、原文依据、另一个模型重做、审稿），大约一分钟，三个考点同时做。出题过程中不要离开这一页。</p>
         </Card>
       ) : null}
 
       {step === 'generate' ? (
         <>
           <Card>
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-base font-bold text-slate-900">{running ? '正在出题和审题' : '做完了'}</h2>
-              <span className="text-sm tabular-nums text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                {running ? (
+                  <span aria-hidden className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-brand" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand" />
+                  </span>
+                ) : (
+                  <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-ok text-white">
+                    <Icon name="check" className="h-3.5 w-3.5" />
+                  </span>
+                )}
+                <h2 className="text-lg font-bold text-ink">{running ? '正在出题和检查' : '做完了'}</h2>
+              </div>
+              <span className="num text-[13px] font-semibold text-ink-2">
                 {settled} / {jobs.length}
               </span>
             </div>
+
             <div className="mt-3">
-              <ProgressBar done={settled} total={jobs.length} tone={running ? 'indigo' : 'emerald'} />
+              <SegBar
+                height="h-2"
+                total={jobs.length}
+                label={`已处理 ${settled} / ${jobs.length}`}
+                parts={[
+                  { value: okCount, tone: 'ok' },
+                  { value: emptyCount, tone: 'warn' },
+                  { value: failed, tone: 'bad' },
+                  { value: runningCount, tone: 'muted' },
+                ]}
+              />
             </div>
-            <ul className="mt-4 divide-y divide-slate-200">
+
+            <ul className="mt-4 divide-y divide-line">
               {jobs.map((job, i) => (
                 <li key={i} data-job={job.state} className="flex items-start gap-3 py-3">
+                  <span
+                    aria-hidden
+                    className={cx(
+                      'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+                      job.state === 'ok' ? 'bg-ok-soft text-ok' : job.state === 'empty' ? 'bg-warn-soft text-warn' : job.state === 'fail' ? 'bg-bad-soft text-bad' : job.state === 'run' ? 'bg-brand-soft text-brand' : 'bg-sunken text-ink-4',
+                    )}
+                  >
+                    {job.state === 'ok' ? <Icon name="check" className="h-3.5 w-3.5" /> : null}
+                    {job.state === 'empty' || job.state === 'fail' ? <Icon name="warn" className="h-3.5 w-3.5" /> : null}
+                    {job.state === 'run' ? <Icon name="refresh" className="h-3.5 w-3.5 animate-spin" /> : null}
+                    {job.state === 'wait' ? <Icon name="clock" className="h-3.5 w-3.5" /> : null}
+                  </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] leading-6 text-slate-900">{job.item.title}</span>
-                    {job.state === 'ok' && job.kp ? <span className="text-xs text-slate-500">{job.kp.questions.length} 道题通过了检查</span> : null}
-                    {job.state === 'empty' ? <span className="text-xs text-slate-500">没有一道题通过检查，这个考点不进题库</span> : null}
-                    {job.state === 'fail' ? <span className="text-xs text-rose-700">{job.error}</span> : null}
+                    <span className={cx('block text-[15px] font-medium leading-6', job.state === 'wait' ? 'text-ink-3' : 'text-ink')}>{job.item.title}</span>
+                    {job.state === 'run' ? <span className="text-xs text-ink-3">正在出题、核对原文、让另一个模型重做</span> : null}
+                    {job.state === 'ok' && job.kp ? <span className="num text-xs text-ok-ink">{job.kp.questions.length} 道题通过了全部四道检查</span> : null}
+                    {job.state === 'empty' ? <span className="text-xs text-ink-3">没有一道题通过检查，这个考点不进题库</span> : null}
+                    {job.state === 'fail' ? <span className="text-xs text-bad-ink">{job.error}</span> : null}
                   </span>
                   {job.state === 'wait' ? <Badge>排队</Badge> : null}
-                  {job.state === 'run' ? <Badge tone="indigo">正在做</Badge> : null}
-                  {job.state === 'ok' ? <Badge tone="emerald">好了</Badge> : null}
-                  {job.state === 'empty' ? <Badge tone="amber">没用上</Badge> : null}
-                  {job.state === 'fail' ? <Badge tone="rose">没做成</Badge> : null}
+                  {job.state === 'run' ? <Badge tone="brand">正在做</Badge> : null}
+                  {job.state === 'ok' ? <Badge tone="ok">好了</Badge> : null}
+                  {job.state === 'empty' ? <Badge tone="warn">没用上</Badge> : null}
+                  {job.state === 'fail' ? <Badge tone="bad">没做成</Badge> : null}
                 </li>
               ))}
             </ul>
@@ -357,26 +477,32 @@ export function ImportWizard({ seed, onDone }: { seed?: { title: string; text: s
             <Card className="mt-4">
               {good.length ? (
                 <>
-                  <h2 data-ingest-result className="text-lg font-bold leading-7 text-slate-900">
+                  <h2 data-ingest-result className="text-lg font-bold leading-7 text-ink">
                     生成了 {good.length} 个考点、{questions} 道题
                   </h2>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    <Stat label="能用的考点" value={good.length} tone="ok" />
+                    <Stat label="通过检查的题" value={questions} tone="ok" />
+                  </div>
+                  <p className="mt-3 text-[13px] leading-6 text-ink-2">
                     {droppedTotal
                       ? `另有 ${droppedTotal} 道题没通过检查，已经丢掉：格式不合规 ${dropped.invalid} 道，在你的资料里找不到依据 ${dropped.unsupported} 道，另一个模型重做答案不一样 ${dropped.disagreed} 道，审稿时被挑出问题 ${dropped.rejected} 道。`
-                      : '所有题都通过了检查。'}
-                    通过检查不等于一定正确：刷题时发现不对，点右上角的旗子可以删掉那道题。
+                      : '所有题都通过了四道检查。'}
                   </p>
+                  <Notice tone="warn" title="AI 生成，可能有误" className="mt-3">
+                    通过检查不等于一定正确：答题时发现不对，点右上角的旗子可以删掉那道题。
+                  </Notice>
                 </>
               ) : (
                 <>
-                  <h2 className="text-lg font-bold leading-7 text-slate-900">没有生成出能用的题</h2>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">可能资料太简略，或者刚才模型服务出错了。可以重试，或者回去换一段资料。</p>
+                  <h2 className="text-lg font-bold leading-7 text-ink">没有生成出能用的题</h2>
+                  <p className="mt-1 text-[13px] leading-6 text-ink-3">可能资料太简略，或者刚才模型服务出错了。可以重试，或者回去换一段资料。</p>
                 </>
               )}
               <div className="mt-5 flex flex-wrap gap-3">
                 {good.length ? (
-                  <Button size="lg" onClick={save}>
-                    存为我的题库，开始刷
+                  <Button size="lg" data-save-deck onClick={save}>
+                    存为我的题库，开始练
                   </Button>
                 ) : null}
                 {failed ? (

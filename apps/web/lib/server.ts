@@ -19,6 +19,11 @@ export const MODEL_BASE = (process.env.DEEPSEEK_BASE_URL || 'https://api.deepsee
 export const fail = (status: number, code: string, message: string): Response =>
   Response.json({ error: code, message }, { status, headers: { 'Cache-Control': 'no-store' } });
 
+/** 没登录：整个应用都要登录后才能用，题库、法条、搜索、追问、导入这些接口没登录一律返回这个 */
+export const needLogin = (): Response => fail(401, 'login', '请先登录。');
+/** 不是管理员 */
+export const needAdmin = (): Response => fail(403, 'forbidden', '只有管理员能用。');
+
 export function upstreamMessage(status: number): string {
   if (status === 401) return '模型密钥无效。';
   if (status === 402) return '模型账户余额不足。';
@@ -26,7 +31,17 @@ export function upstreamMessage(status: number): string {
   return '模型服务出错了，稍后再试。';
 }
 
-/** 这次请求是谁发的。雏形期没有账号，按访问地址算 */
+/** 读请求正文里的 JSON 对象；不是 JSON 对象返回 null */
+export async function readBody(request: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const parsed: unknown = await request.json();
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 这次请求是谁发的（按访问地址算）。没登录也能用的功能（追问、导入、报错）按它限次数 */
 export const whoOf = (request: Request): string => (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'local';
 
 /** 每人每天的次数限制：记在内存里，服务重启就清零。有账号以后改成按账号记到数据库 */

@@ -1,162 +1,338 @@
 @import 'tailwindcss';
 
+/*
+ * 1.0 版的设计变量：黑白加朱砂红（依据 figma/fakao_figma_design_package/00_GEMINI_PROMPT.md 第 2 节）。
+ * 纯色、细边框、弱阴影；红色只给主操作、当前位置和错误，绿色只给正确和已掌握，状态一律配文字或图标。
+ * 深色主题设计包里没有原稿，是按同一套变量推导的。主题由 <html data-theme> 决定（lib/theme.ts）。
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
-  /* 只用系统字体：不从外网加载字体，国内打开不会卡 */
-  --font-sans: system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
 
-  /*
-   * 动画都很短，只在「有事发生」的时候出现：
-   *   pop     对勾、星星、徽章弹出来
-   *   rise    换题时新的题轻轻升上来
-   *   sheet   底部的结果条、弹层从下面滑上来
-   *   fade    遮罩淡入
-   *   stamp   「消灭」的章盖下来
-   *   shake   答错时题卡晃一下
-   *   float   「+10」往上飘
-   *   beat    地图上当前这一关的光圈一呼一吸
-   *   wiggle  火苗轻轻晃
-   *   bob     「从这里开始」的气泡上下浮动
-   */
-  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
-  --animate-rise: rise 0.22s ease-out both;
-  --animate-sheet: sheet 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
-  --animate-fade: fade 0.2s ease-out both;
-  --animate-stamp: stamp 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-  --animate-shake: shake 0.4s ease-in-out both;
-  --animate-float: float 1.1s ease-out both;
-  --animate-beat: beat 1.8s ease-out infinite;
-  --animate-wiggle: wiggle 1.2s ease-in-out infinite;
-  --animate-bob: bob 1.6s ease-in-out infinite;
+  --color-paper: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-sunken: #f3f4f6;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
 
-  @keyframes pop {
-    0% {
-      transform: scale(0.4);
-      opacity: 0;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
+  --color-ink: #111827;
+  --color-ink-2: #4b5563;
+  --color-ink-3: #6b7280;
+  --color-ink-4: #9ca3af;
+
+  /* 主按钮的另一种：墨黑底 */
+  --color-inverse: #111827;
+  --color-inverse-fg: #ffffff;
+
+  --color-brand: #e5484d;
+  --color-brand-strong: #d93d42;
+  --color-brand-soft: #fef0f0;
+  --color-brand-line: #f8c4c5;
+  --color-brand-ink: #c62a2f;
+  --color-brand-fg: #ffffff;
+
+  --color-ok: #16a34a;
+  --color-ok-soft: #effaf3;
+  --color-ok-line: #b7e4c7;
+  --color-ok-ink: #15803d;
+
+  --color-bad: #e5484d;
+  --color-bad-soft: #fef0f0;
+  --color-bad-line: #f8c4c5;
+  --color-bad-ink: #c62a2f;
+
+  --color-warn: #d97706;
+  --color-warn-soft: #fff7e8;
+  --color-warn-line: #f6d9a8;
+  --color-warn-ink: #a35a05;
+
+  --color-gold: #f0a020;
+  --color-gold-soft: #fff6df;
+  --color-gold-ink: #946200;
+
+  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04);
+  --shadow-raise: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 20px -8px rgb(17 24 39 / 0.1);
+  --shadow-pop: 0 2px 8px rgb(17 24 39 / 0.06), 0 16px 44px -10px rgb(17 24 39 / 0.2);
+  --shadow-cta: 0 6px 16px -6px rgb(229 72 77 / 0.55);
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 入场动画只在开始前保持起始样子（backwards）：做完就回到元素本来的样式，不留下 transform，免得影响里面的固定定位和层叠 */
+  --animate-rise: rise 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-fade: fade 0.2s ease-out backwards;
+  --animate-sheet: sheet 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-slide: slide 0.36s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-pop: pop 0.36s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  --animate-shake: shake 0.36s ease-in-out both;
+  --animate-stamp: stamp 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  --animate-seal-out: seal-out 1.7s ease-out both;
+  --animate-shimmer: shimmer 1.5s linear infinite;
+  --animate-draw: draw 0.34s 0.08s ease-out both;
+  --animate-ping-soft: ping-soft 1.8s ease-out infinite;
+  --animate-grow: grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-hero-reveal: hero-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-menu-pop: menu-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+  @keyframes hero-reveal {
+    0% { transform: scale(1.035); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
   }
+  @keyframes menu-pop {
+    0% { transform: translateY(-6px) scale(0.97); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
   @keyframes rise {
-    0% {
-      transform: translateY(8px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-  @keyframes sheet {
-    0% {
-      transform: translateY(100%);
-    }
-    100% {
-      transform: translateY(0);
-    }
+    0% { transform: translateY(8px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
   }
   @keyframes fade {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
-  @keyframes stamp {
-    0% {
-      transform: scale(2.4) rotate(-22deg);
-      opacity: 0;
-    }
-    60% {
-      transform: scale(0.92) rotate(-10deg);
-      opacity: 1;
-    }
-    100% {
-      transform: scale(1) rotate(-10deg);
-      opacity: 1;
-    }
+  @keyframes sheet {
+    0% { transform: translateY(24px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes slide {
+    0% { transform: translateX(20px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
   }
   @keyframes shake {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    20% {
-      transform: translateX(-7px);
-    }
-    40% {
-      transform: translateX(6px);
-    }
-    60% {
-      transform: translateX(-4px);
-    }
-    80% {
-      transform: translateX(3px);
-    }
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
   }
-  @keyframes float {
-    0% {
-      transform: translateY(6px) scale(0.8);
-      opacity: 0;
-    }
-    25% {
-      transform: translateY(0) scale(1.08);
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
+  @keyframes stamp {
+    0% { transform: scale(2.2) rotate(-16deg); opacity: 0; }
+    60% { transform: scale(0.94) rotate(-8deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-8deg); opacity: 1; }
   }
-  @keyframes beat {
-    0% {
-      transform: scale(1);
-      opacity: 0.55;
-    }
-    100% {
-      transform: scale(1.55);
-      opacity: 0;
-    }
+  @keyframes seal-out {
+    0%, 62% { opacity: 1; }
+    100% { opacity: 0; }
   }
-  @keyframes wiggle {
-    0%,
-    100% {
-      transform: rotate(-4deg);
-    }
-    50% {
-      transform: rotate(4deg) scale(1.06);
-    }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
   }
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
+  @keyframes draw {
+    0% { stroke-dashoffset: 24; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes ping-soft {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes grow {
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #0e0f12;
+  --color-surface: #17181c;
+  --color-sunken: #1f2126;
+  --color-line: #292b31;
+  --color-line-strong: #3a3d45;
+  --color-ink: #f3f4f6;
+  --color-ink-2: #c5c9d1;
+  --color-ink-3: #9ca3af;
+  --color-ink-4: #6b7280;
+  --color-inverse: #f3f4f6;
+  --color-inverse-fg: #111827;
+  --color-brand: #e5484d;
+  --color-brand-strong: #ef5a5f;
+  --color-brand-soft: #2c1416;
+  --color-brand-line: #5a2326;
+  --color-brand-ink: #ff9592;
+  --color-ok: #2aa85a;
+  --color-ok-soft: #10261a;
+  --color-ok-line: #1f4a31;
+  --color-ok-ink: #6fd896;
+  --color-bad: #e5484d;
+  --color-bad-soft: #2c1416;
+  --color-bad-line: #5a2326;
+  --color-bad-ink: #ff9592;
+  --color-warn: #e08a16;
+  --color-warn-soft: #2a1f0c;
+  --color-warn-line: #54401a;
+  --color-warn-ink: #f5c065;
+  --color-gold: #f0a020;
+  --color-gold-soft: #2a210d;
+  --color-gold-ink: #f3c56a;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-raise: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 2px 8px rgb(0 0 0 / 0.4), 0 20px 50px -10px rgb(0 0 0 / 0.7);
+  --shadow-cta: 0 6px 16px -6px rgb(229 72 77 / 0.45);
+}
+
+/* 脚本没跑起来（禁用了脚本）时，跟着系统的深浅色 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-paper: #0e0f12;
+    --color-surface: #17181c;
+    --color-sunken: #1f2126;
+    --color-line: #292b31;
+    --color-line-strong: #3a3d45;
+    --color-ink: #f3f4f6;
+    --color-ink-2: #c5c9d1;
+    --color-ink-3: #9ca3af;
+    --color-ink-4: #6b7280;
+    --color-inverse: #f3f4f6;
+    --color-inverse-fg: #111827;
+    --color-brand-strong: #ef5a5f;
+    --color-brand-soft: #2c1416;
+    --color-brand-line: #5a2326;
+    --color-brand-ink: #ff9592;
+    --color-ok: #2aa85a;
+    --color-ok-soft: #10261a;
+    --color-ok-line: #1f4a31;
+    --color-ok-ink: #6fd896;
+    --color-bad-soft: #2c1416;
+    --color-bad-line: #5a2326;
+    --color-bad-ink: #ff9592;
+    --color-warn: #e08a16;
+    --color-warn-soft: #2a1f0c;
+    --color-warn-line: #54401a;
+    --color-warn-ink: #f5c065;
+    --color-gold-soft: #2a210d;
+    --color-gold-ink: #f3c56a;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-raise: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -8px rgb(0 0 0 / 0.5);
+    --shadow-pop: 0 2px 8px rgb(0 0 0 / 0.4), 0 20px 50px -10px rgb(0 0 0 / 0.7);
   }
 }
 
 html {
-  background: #f3f5fb;
+  background: var(--color-paper);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100dvh;
-  background: #f3f5fb;
-  color: #0f172a;
+  background: var(--color-paper);
+  color: var(--color-ink);
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
 
-/* 系统设置了「减少动态效果」：动画和过渡都一闪而过，循环的动画只跑一次 */
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 22%, transparent);
+}
+
+/* 数字等宽，跳动时不抖 */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* 可以点的卡片：悬停时边框加深、轻轻抬起 */
+.tap {
+  transition: border-color 0.2s var(--ease-out-soft), box-shadow 0.2s var(--ease-out-soft), transform 0.2s var(--ease-out-soft), background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .tap:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-raise);
+    transform: translateY(-1.5px);
+  }
+}
+.tap:active {
+  transform: scale(0.985);
+}
+
+/* 随主题无缝切换的图片层（避免水合闪烁，同时兼容无脚本系统深色模式） */
+.theme-dark-only {
+  display: none;
+}
+:root[data-theme='dark'] .theme-light-only {
+  display: none;
+}
+:root[data-theme='dark'] .theme-dark-only {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-light-only {
+    display: none;
+  }
+  :root:not([data-theme]) .theme-dark-only {
+    display: block;
+  }
+}
+
+/* 首页主卡右侧静物配图：浅色下与白底自然融合，深色下克制降噪保可读性 */
+.hero-editorial-art {
+  mask-image: linear-gradient(to left, rgb(0 0 0 / 0.95) 28%, rgb(0 0 0 / 0.55) 62%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / 0.95) 28%, rgb(0 0 0 / 0.55) 62%, transparent 94%);
+  opacity: 0.92;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+:root[data-theme='dark'] .hero-editorial-art {
+  opacity: 0.16;
+  filter: saturate(0.85) contrast(1.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero-editorial-art {
+    opacity: 0.16;
+    filter: saturate(0.85) contrast(1.05);
+  }
+}
+
+/* 纸面插画/压印徽章在深色模式下的克制显色，避免亮白刺眼 */
+.editorial-paper-art {
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+:root[data-theme='dark'] .editorial-paper-art {
+  filter: brightness(0.86) contrast(1.04) saturate(0.95);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .editorial-paper-art {
+    filter: brightness(0.86) contrast(1.04) saturate(0.95);
+  }
+}
+
+/* 骨架屏：一道光从右往左扫 */
+.skeleton {
+  background-image: linear-gradient(90deg, var(--color-sunken) 25%, color-mix(in srgb, var(--color-sunken) 55%, var(--color-surface)) 50%, var(--color-sunken) 75%);
+  background-size: 200% 100%;
+}
+
+/* 印章的字 */
+.seal-glyph {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

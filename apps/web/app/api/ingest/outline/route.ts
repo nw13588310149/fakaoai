@@ -2,9 +2,10 @@
  * 自带资料第 1 步：把资料切成考点。模型只给每个考点的名字和起止句，原文由服务端从资料里切。
  * 资料只发给模型处理，服务端不保存；日志里只记字数和用量。
  */
+import { userOf } from '@/lib/auth';
 import { outlineMessages, parseOutline } from '@/lib/ingest';
 import { INGEST_LIMITS } from '@/lib/ingest-shared';
-import { chatJson, createDailyLimiter, fail, INGEST_MODEL, record, whoOf } from '@/lib/server';
+import { chatJson, createDailyLimiter, fail, INGEST_MODEL, needLogin, record, whoOf } from '@/lib/server';
 import { estimateCostYuan } from '@/lib/tutor';
 
 export const dynamic = 'force-dynamic';
@@ -13,6 +14,7 @@ export const runtime = 'nodejs';
 const limiter = createDailyLimiter(Math.max(1, Number(process.env.INGEST_DAILY_OUTLINES) || 20));
 
 export async function POST(request: Request): Promise<Response> {
+  if (!userOf(request)) return needLogin();
   let text = '';
   try {
     const body = (await request.json()) as { text?: unknown };

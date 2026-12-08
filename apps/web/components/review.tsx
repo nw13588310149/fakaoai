@@ -1,15 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { dueRechecks } from '@fakao/core';
 import type { ContentDeck } from '@fakao/content';
-import { daysUntil, mistakes, STATUS_LABEL } from '@/lib/logic';
+import { daysUntil } from '@/lib/logic';
 import type { DeckIndex } from '@/lib/logic';
 import type { Saved } from '@/lib/progress-store';
+import { filterWrong } from '@/lib/record';
+import type { WrongFilter } from '@/lib/record';
 import { formatRoute } from '@/lib/route';
+import { agoText, stageTitleOf, wrongByKp, wrongBySubject } from '@/lib/today';
+import type { WrongGroup } from '@/lib/today';
 import type { WrongEntry } from '@/lib/wrong-book';
-import { OptionList, Stem } from './question';
-import { Badge, Button, buttonClass, Card, Chip, cx, Dialog, Empty, Icon, Page, PageTitle } from './ui';
+import { KpBody, OptionAnalysis, OptionList, Stem } from './question';
+import { Badge, Button, buttonClass, Card, Chip, cx, Dialog, Empty, Icon, Page, PageTitle, ProgressBar, Tabs } from './ui';
 
 interface ReviewProps {
   deck: ContentDeck | null;
@@ -18,25 +23,36 @@ interface ReviewProps {
   now: number;
   wrongBook: WrongEntry[];
   onRecheck: () => void;
-  /** 挑战某一关；带题号就是重做那一道题 */
+  /** 练某个考点；带题号就是重做那一道题 */
   onPractice: (kpId: string, questionId?: string) => void;
+  /** 把这几道错题连着重做一遍 */
+  onWrongReview: (questionIds: string[]) => void;
 }
 
-const dateText = (at: number): string => {
-  const d = new Date(at);
-  return `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
-};
+/** 一次连着重练最多几道 */
+const BATCH = 20;
 
-/** 复习：该抽查的老考点、错得多还没消灭的考点、错题本 */
-export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPractice }: ReviewProps) {
-  const [tab, setTab] = useState<'open' | 'fixed'>('open');
+type View = 'kp' | 'subject' | 'time' | 'fixed';
+
+const chosenText = (selected: string[]): string => (selected.length ? selected.join('、') : '没选');
+
+/**
+ * 错题：答错的题自动记在这里，以后确定地答对了就算订正。可以按考点、按科目、按时间看，可以连着重练。
+ * 掌握过的考点到期该抽查时，也在这一页提醒。
+ */
+export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPractice, onWrongReview }: ReviewProps) {
+  const [view, setView] = useState<View>('kp');
   const [openQ, setOpenQ] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [filter, setFilter] = useState<WrongFilter>('all');
 
   if (!deck || !index) {
     return (
       <Page>
-        <PageTitle title="复习" />
-        <Empty title="还没有题库">先到「资料」里选一份题库，或者导入自己的资料。</Empty>
+        <PageTitle title="错题复习" />
+        <Empty title="还没有题库" icon="wrong">
+          先到「刷题」里选一份题库，或者导入自己的资料。
+        </Empty>
       </Page>
     );
   }
@@ -51,152 +67,301 @@ export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPracti
     upcoming.set(days, (upcoming.get(days) ?? 0) + 1);
   }
   const schedule = [...upcoming.entries()].sort((a, b) => a[0] - b[0]).slice(0, 4);
-  const weak = round ? mistakes(round, deck).filter(({ kp }) => round.progress[kp.id]?.status !== 'MASTERED' && round.progress[kp.id]?.status !== 'SKIPPED') : [];
+
   const known = wrongBook.filter((e) => index.question.has(e.q));
   const open = known.filter((e) => e.fixedAt === undefined);
   const fixed = known.filter((e) => e.fixedAt !== undefined);
-  const shown = tab === 'open' ? open : fixed;
+  const groups = wrongByKp(known, index.kp);
+  const weak = groups.filter((g) => g.open.length > 0);
+  const subjects = wrongBySubject(weak, (kp) => stageTitleOf(deck, kp));
+  const byTime = filterWrong(open, filter, now);
+  const filters: { id: WrongFilter; label: string; count: number }[] = [
+    { id: 'all', label: '全部', count: open.length },
+    { id: 'week', label: '近 7 天', count: filterWrong(open, 'week', now).length },
+    { id: 'often', label: '错过多次', count: filterWrong(open, 'often', now).length },
+  ];
+  const batch = byTime.slice(0, BATCH).map((e) => e.q);
+
   const opened = openQ ? known.find((e) => e.q === openQ) : undefined;
   const openedQuestion = opened ? index.question.get(opened.q) : undefined;
+  const openedKp = openedQuestion ? index.kp.get(openedQuestion.primaryKpId) : undefined;
 
-  return (
-    <Page>
-      <PageTitle title="复习" sub={deck.title} />
+  const row = (e: WrongEntry) => <WrongRow key={e.q} entry={e} index={index} now={now} onOpen={() => setOpenQ(e.q)} onRedo={() => onPractice(e.kp, e.q)} />;
 
-      <div className="space-y-4">
-        {/* 抽查 */}
-        {due.length ? (
-          <Card accent="amber">
-            <div data-review-due={due.length}>
-              <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">
-                  <Icon name="clock" className="h-7 w-7" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-extrabold text-slate-900">有 {due.length} 个考点该抽查了</h2>
-                  <p className="text-sm leading-6 text-slate-600">消灭的考点隔天查一次：过了加一颗星，没过回到待消灭。</p>
+  const kpItem = (g: WrongGroup) => {
+    const on = expanded === g.kp.id;
+    const all = g.open.length + g.fixed.length;
+    return (
+      <li key={g.kp.id} data-wrong-kp={g.kp.id}>
+        <button
+          type="button"
+          aria-expanded={on}
+          onClick={() => setExpanded(on ? null : g.kp.id)}
+          className="group flex min-h-[72px] w-full cursor-pointer items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-sunken/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:px-5"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-base font-semibold leading-6 text-ink">{g.kp.title}</span>
+            <span className="num mt-0.5 block truncate text-[13px] leading-5 text-ink-3">
+              {stageTitleOf(deck, g.kp)} · {g.open.length} 道错题
+            </span>
+          </span>
+          <span className="w-28 shrink-0 sm:w-36">
+            <ProgressBar done={g.fixed.length} total={all} label="订正进度" />
+            <span className="num mt-1.5 block text-xs text-ink-3">
+              已订正 {g.fixed.length}/{all}
+            </span>
+          </span>
+          <Icon name="down" className={cx('h-4 w-4 shrink-0 text-ink-4 transition-transform duration-200', on ? 'rotate-180' : '')} />
+        </button>
+        <AnimatePresence initial={false}>
+          {on ? (
+            <motion.div
+              key="wrong-expand"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden border-t border-line bg-sunken/40"
+            >
+              <div className="px-4 py-3 sm:px-5">
+                <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">{g.open.map(row)}</ul>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  <Button size="sm" data-redo-kp onClick={() => onWrongReview(g.open.map((e) => e.q))}>
+                    重练这 {g.open.length} 道
+                  </Button>
+                  <a href={formatRoute({ name: 'kp', id: g.kp.id })} className={buttonClass('secondary', 'sm')}>
+                    看考点精讲
+                  </a>
                 </div>
               </div>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {due.slice(0, 12).map((id) => (
-                  <li key={id}>
-                    <Badge tone="amber">{index.kp.get(id)?.title ?? id}</Badge>
-                  </li>
-                ))}
-                {due.length > 12 ? <li className="text-xs leading-6 text-slate-500">等 {due.length} 个</li> : null}
-              </ul>
-              <Button variant="warning" size="lg" className="mt-4 w-full" onClick={onRecheck}>
-                开始抽查
-              </Button>
-            </div>
-          </Card>
-        ) : (
-          <Card>
-            <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-                <Icon name="clock" className="h-7 w-7" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-base font-extrabold text-slate-900">现在没有要抽查的</h2>
-                <p className="text-sm leading-6 text-slate-600">{schedule.length ? '消灭的考点会按 1、3、7、15、30 天的间隔回来抽查。' : '消灭一个考点以后，第二天会在这里抽查它。'}</p>
-              </div>
-            </div>
-            {schedule.length ? (
-              <ul className="mt-3 flex flex-wrap gap-2" data-review-schedule>
-                {schedule.map(([days, count]) => (
-                  <li key={days}>
-                    <Badge>
-                      {days <= 1 ? '明天' : `${days} 天后`} {count} 个
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </Card>
-        )}
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </li>
+    );
+  };
 
-        {/* 薄弱考点 */}
-        <Card>
-          <h2 className="text-base font-extrabold text-slate-900">最该补的考点</h2>
-          <p className="mt-0.5 text-sm text-slate-500">错过、这一轮还没消灭的，错得多的在前。</p>
-          {weak.length ? (
-            <ul className="mt-2 divide-y divide-slate-200" data-weak={weak.length}>
-              {weak.slice(0, 8).map(({ kp, errors }) => (
-                <li key={kp.id} className="flex items-center gap-3 py-3">
-                  <a href={formatRoute({ name: 'kp', id: kp.id })} className="min-w-0 flex-1 rounded-lg focus-visible:outline-2 focus-visible:outline-indigo-600">
-                    <span className="block text-[15px] font-semibold leading-6 text-slate-900">{kp.title}</span>
-                    <span className="text-xs text-slate-500">
-                      {STATUS_LABEL[round?.progress[kp.id]?.status ?? 'UNSEEN']} · <span className="font-bold text-rose-700">错 {errors} 次</span>
+  return (
+    <Page width="normal">
+      <PageTitle
+        title="错题复习"
+        sub="答错的题自动记在这里，确定地答对了就算订正。"
+        action={
+          open.length ? (
+            <Button className="hidden lg:inline-flex" data-review-start onClick={() => onWrongReview(batch)}>
+              <Icon name="play" filled className="h-4 w-4" />
+              开始复习（{batch.length} 道）
+            </Button>
+          ) : undefined
+        }
+      />
+
+      {/* 概览 */}
+      <Card className="mb-4" pad={false} data-review-stats>
+        <dl className="grid grid-cols-3 divide-x divide-line">
+          <Metric value={open.length} unit="道" label="我的错题" tone={open.length ? 'text-ink' : 'text-ink-3'} />
+          <Metric value={weak.length} unit="个" label="薄弱考点" tone={weak.length ? 'text-ink' : 'text-ink-3'} />
+          <Metric value={fixed.length} unit="道" label="已订正" tone={fixed.length ? 'text-ok-ink' : 'text-ink-3'} />
+        </dl>
+      </Card>
+
+      {/* 到期抽查 */}
+      {due.length ? (
+        <section className="mb-4 rounded-2xl border border-brand-line bg-brand-soft p-4 sm:p-5" data-review-due={due.length}>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <span aria-hidden className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white sm:flex">
+              <Icon name="review" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-base font-bold text-ink">
+                到期抽查 <span className="num text-brand-ink">{due.length}</span> 个考点
+              </h2>
+              <p className="mt-0.5 text-[13px] leading-6 text-ink-2">这些考点你掌握过，到了该再考一次的日子。确定地答对就加一颗星，答错或没把握就回到待掌握。</p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {due.slice(0, 6).map((id) => (
+                  <li key={id}>
+                    <Badge className="bg-surface">{index.kp.get(id)?.title ?? id}</Badge>
+                  </li>
+                ))}
+                {due.length > 6 ? <li className="num inline-flex h-6 items-center text-xs text-ink-3">等 {due.length} 个</li> : null}
+              </ul>
+            </div>
+            <Button variant="dark" className="w-full shrink-0 sm:w-auto" data-recheck-start onClick={onRecheck}>
+              开始抽查
+            </Button>
+          </div>
+        </section>
+      ) : schedule.length ? (
+        <Card className="mb-4" data-review-schedule>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
+              <Icon name="calendarCheck" className="h-[18px] w-[18px] text-ok" />
+              现在没有到期的抽查
+            </span>
+            <ul className="flex flex-wrap gap-1.5">
+              {schedule.map(([days, count]) => (
+                <li key={days}>
+                  <Badge>
+                    <span className="num">
+                      {days <= 1 ? '明天' : `${days} 天后`} {count} 个
                     </span>
-                  </a>
-                  <Button size="sm" variant="secondary" onClick={() => onPractice(kp.id)}>
-                    练这一关
-                  </Button>
+                  </Badge>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="mt-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">{round?.answered ? '错过的考点都已经消灭了，或者还没有答错过。' : '闯几关以后，这里会列出你错得最多的考点。'}</p>
-          )}
-        </Card>
-
-        {/* 错题本 */}
-        <Card>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="mr-auto text-base font-extrabold text-slate-900">错题本</h2>
-            <Chip active={tab === 'open'} onClick={() => setTab('open')}>
-              待订正 <span className={cx('tabular-nums', tab === 'open' ? 'text-indigo-100' : 'text-slate-400')}>{open.length}</span>
-            </Chip>
-            <Chip active={tab === 'fixed'} onClick={() => setTab('fixed')}>
-              已订正 <span className={cx('tabular-nums', tab === 'fixed' ? 'text-indigo-100' : 'text-slate-400')}>{fixed.length}</span>
-            </Chip>
           </div>
-          {shown.length ? (
-            <ul className="mt-3 space-y-2" data-wrong-list={shown.length}>
-              {shown.map((e) => {
-                const q = index.question.get(e.q);
-                if (!q) return null;
-                return (
-                  <li key={e.q}>
-                    <button
-                      type="button"
-                      data-wrong={e.q}
-                      onClick={() => setOpenQ(e.q)}
-                      className="flex w-full items-start gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-left ring-1 ring-inset ring-slate-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
-                    >
-                      <span className={cx('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full', e.fixedAt === undefined ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600')}>
-                        <Icon name={e.fixedAt === undefined ? 'close' : 'check'} className="h-4 w-4" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-[15px] leading-6 text-slate-900">{q.stem}</span>
-                        <span className="mt-0.5 block text-xs text-slate-500">
-                          {index.kp.get(e.kp)?.title ?? ''} · 错 {e.times} 次 · {dateText(e.at)}
-                        </span>
-                      </span>
-                      <Icon name="next" className="mt-1.5 h-4 w-4 text-slate-400" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">{tab === 'open' ? '没有待订正的错题。答错的题会记在这里，以后确定地答对了就算订正。' : '还没有订正过的错题。'}</p>
-          )}
         </Card>
-      </div>
+      ) : null}
+
+      {known.length ? (
+        <>
+          <Tabs
+            label="错题怎么看"
+            tone="brand"
+            value={view}
+            onChange={(v) => {
+              setView(v);
+              setExpanded(null);
+            }}
+            tabs={[
+              { id: 'kp', label: '按考点' },
+              { id: 'subject', label: '按科目' },
+              { id: 'time', label: '按时间' },
+              { id: 'fixed', label: `已订正${fixed.length ? ` ${fixed.length}` : ''}` },
+            ]}
+          />
+
+          <div key={view} className="mt-4 animate-rise" data-wrong-view={view}>
+            {view === 'kp' ? (
+              weak.length ? (
+                <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-card">{weak.map(kpItem)}</ul>
+              ) : (
+                <AllFixed />
+              )
+            ) : null}
+
+            {view === 'subject' ? (
+              subjects.length ? (
+                <div className="space-y-4">
+                  {subjects.map((s) => (
+                    <section key={s.title} data-wrong-subject={s.title}>
+                      <h2 className="mb-2 flex items-center justify-between px-1 text-[15px] font-semibold text-ink">
+                        {s.title}
+                        <span className="num text-[13px] font-normal text-ink-3">
+                          {s.open} 道错题 · {s.groups.length} 个考点
+                        </span>
+                      </h2>
+                      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-card">{s.groups.map(kpItem)}</ul>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <AllFixed />
+              )
+            ) : null}
+
+            {view === 'time' ? (
+              open.length ? (
+                <>
+                  <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="筛选错题" data-wrong-filter={filter}>
+                    {filters.map((f) => (
+                      <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)}>
+                        {f.label}
+                        <span className="num ml-1 opacity-70">{f.count}</span>
+                      </Chip>
+                    ))}
+                  </div>
+                  {byTime.length ? (
+                    <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-card" data-wrong-list={byTime.length}>
+                      {byTime.map(row)}
+                    </ul>
+                  ) : (
+                    <Card>
+                      <p className="text-sm leading-6 text-ink-3">{filter === 'week' ? '近 7 天没有新的错题。' : '没有错过两次以上的题。'}</p>
+                    </Card>
+                  )}
+                </>
+              ) : (
+                <AllFixed />
+              )
+            ) : null}
+
+            {view === 'fixed' ? (
+              fixed.length ? (
+                <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-card" data-wrong-list={fixed.length}>
+                  {[...fixed].sort((a, b) => (b.fixedAt ?? 0) - (a.fixedAt ?? 0)).map(row)}
+                </ul>
+              ) : (
+                <Empty title="还没有订正过的错题" icon="checkCircle">
+                  错题以后确定地答对了，就会出现在这里。
+                </Empty>
+              )
+            ) : null}
+          </div>
+        </>
+      ) : (
+        <Empty
+          title="还没有错题"
+          icon="checkCircle"
+          action={
+            <a href={formatRoute({ name: 'today' })} className={buttonClass('secondary', 'md')}>
+              去做今日练习
+            </a>
+          }
+        >
+          答错的题会自动记在这里。以后确定地答对了，就算订正。
+        </Empty>
+      )}
+
+      {/* 手机上的主按钮贴在底部导航上方 */}
+      {open.length ? (
+        <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom)+0.5rem)] z-10 mt-6 lg:hidden">
+          <Button size="xl" className="w-full" data-review-start onClick={() => onWrongReview(batch)}>
+            <Icon name="play" filled className="h-4 w-4" />
+            开始复习（{batch.length} 道）
+          </Button>
+        </div>
+      ) : null}
 
       {opened && openedQuestion ? (
         <Dialog title="错题回看" onClose={() => setOpenQ(null)} wide>
           <div data-wrong-detail={opened.q}>
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-sunken px-3.5 py-2.5 text-[13px] leading-6 text-ink-2">
+              {opened.fixedAt === undefined ? <Badge tone="bad">待订正</Badge> : <Badge tone="ok">已订正</Badge>}
+              <span>
+                当时选了 <strong className="font-bold text-bad-ink">{chosenText(opened.selected)}</strong>
+              </span>
+              <span>
+                正确答案{' '}
+                <strong className="font-bold text-ok-ink">
+                  {openedQuestion.options
+                    .filter((o) => o.correct)
+                    .map((o) => o.id)
+                    .join('、')}
+                </strong>
+              </span>
+              <span className="num">累计答错 {opened.times} 次</span>
+              <span>上次答错：{agoText(opened.at, now)}</span>
+            </div>
+
             <Stem question={openedQuestion} />
             <div className="mt-4">
-              <OptionList question={openedQuestion} selected={opened.selected} misjudgedIds={openedQuestion.options.filter((o) => opened.selected.includes(o.id) !== o.correct).map((o) => o.id)} index={index} />
+              <OptionList question={openedQuestion} selected={opened.selected} misjudgedIds={openedQuestion.options.filter((o) => opened.selected.includes(o.id) !== o.correct).map((o) => o.id)} />
             </div>
-            <p className="mt-4 rounded-2xl bg-indigo-50 px-4 py-3 text-[15px] leading-7 text-slate-800">{index.kp.get(openedQuestion.primaryKpId)?.summary}</p>
+            <h3 className="mb-2 mt-5 text-[15px] font-bold text-ink">逐项解析</h3>
+            <OptionAnalysis question={openedQuestion} selected={opened.selected} misjudgedIds={openedQuestion.options.filter((o) => opened.selected.includes(o.id) !== o.correct).map((o) => o.id)} index={index} />
+
+            {openedKp ? (
+              <div className="mt-5 border-t border-line pt-5">
+                <KpBody kp={openedKp} nodeIds={openedQuestion.options.filter((o) => opened.selected.includes(o.id) !== o.correct && o.nodeId).map((o) => o.nodeId as string)} index={index} />
+              </div>
+            ) : null}
+
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button
                 size="lg"
                 className="flex-1"
+                data-redo
                 onClick={() => {
                   setOpenQ(null);
                   onPractice(openedQuestion.primaryKpId, openedQuestion.id);
@@ -205,12 +370,57 @@ export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPracti
                 再做一遍
               </Button>
               <a href={formatRoute({ name: 'kp', id: openedQuestion.primaryKpId })} className={buttonClass('secondary', 'lg', 'flex-1')}>
-                看考点
+                看考点精讲
               </a>
             </div>
           </div>
         </Dialog>
       ) : null}
     </Page>
+  );
+}
+
+function Metric({ value, unit, label, tone }: { value: number; unit: string; label: string; tone: string }) {
+  return (
+    <div className="px-4 py-4 sm:px-6">
+      <dd className={cx('num text-[28px] font-bold leading-9 tracking-tight', tone)}>
+        {value}
+        <span className="ml-1 text-sm font-medium text-ink-3">{unit}</span>
+      </dd>
+      <dt className="mt-0.5 text-[13px] text-ink-3">{label}</dt>
+    </div>
+  );
+}
+
+function AllFixed() {
+  return (
+    <Empty title="错题都订正了" icon="checkCircle">
+      现在没有待订正的错题。新答错的题会自动记进来。
+    </Empty>
+  );
+}
+
+/** 错题列表里的一道题：点题干回看解析，右边的按钮重做 */
+function WrongRow({ entry, index, now, onOpen, onRedo }: { entry: WrongEntry; index: DeckIndex; now: number; onOpen: () => void; onRedo: () => void }) {
+  const q = index.question.get(entry.q);
+  if (!q) return null;
+  const isOpen = entry.fixedAt === undefined;
+  const kpTitle = index.kp.get(entry.kp)?.title ?? '';
+  return (
+    <li className="flex items-center gap-3 px-4 py-3 sm:px-5">
+      <button type="button" data-wrong={entry.q} onClick={onOpen} className="group min-w-0 flex-1 cursor-pointer rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+        <span className="line-clamp-2 text-[15px] font-medium leading-6 text-ink group-hover:text-brand-ink">{q.stem}</span>
+        <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs leading-5 text-ink-3">
+          {kpTitle ? <span className="max-w-[14em] truncate">{kpTitle}</span> : null}
+          <span>{isOpen ? `上次答错：${agoText(entry.at, now)}` : `订正于${agoText(entry.fixedAt ?? entry.at, now)}`}</span>
+          <span className="num">
+            错误次数：<strong className={cx('font-semibold', isOpen ? 'text-bad-ink' : 'text-ink-2')}>{entry.times} 次</strong>
+          </span>
+        </span>
+      </button>
+      <Button size="sm" variant={isOpen ? 'outline' : 'secondary'} className="shrink-0" data-redo-one={entry.q} onClick={onRedo}>
+        再练一次
+      </Button>
+    </li>
   );
 }

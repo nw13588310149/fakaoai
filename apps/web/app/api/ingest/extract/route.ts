@@ -2,9 +2,10 @@
  * 自带资料第 0 步：从上传的文件里取出文字。支持 .txt、.md、.docx。
  * 文件只在内存里处理，取完文字就丢，服务端不保存。
  */
+import { userOf } from '@/lib/auth';
 import { docxToText } from '@/lib/docx';
 import { INGEST_LIMITS } from '@/lib/ingest-shared';
-import { fail } from '@/lib/server';
+import { fail, needLogin } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -19,6 +20,7 @@ function decodeText(bytes: Uint8Array): string {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (!userOf(request)) return needLogin();
   let file: File | null = null;
   try {
     const form = await request.formData();

@@ -80,7 +80,7 @@ test('法条库的页面地址', () => {
   assert.deepEqual(parseRoute('#/law/minfadian'), { name: 'law', id: 'minfadian' });
   assert.equal(formatRoute({ name: 'law' }), '#/law');
   assert.equal(formatRoute({ name: 'law', id: 'minfadian' }), '#/law/minfadian');
-  assert.equal(tabOf({ name: 'law', id: 'xingfa' }), 'library', '法条库算在「资料」入口下');
+  assert.equal(tabOf({ name: 'law', id: 'xingfa' }), 'practice', '法条库算在「刷题」入口下');
 });
 
 /* 下面的测试要读项目根目录下的资料库 data/。没有资料库（比如只拿到了代码）就跳过 */

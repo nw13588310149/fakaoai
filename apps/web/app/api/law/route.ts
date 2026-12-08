@@ -5,9 +5,10 @@
  *        &tested=1  只看考频样本里考过的；&all=1  一次拿全（用来整批拿去出题，最多 300 条）
  * 每条条文附带「考频样本里考过几次、哪几年」，没考到的是 null。不返回任何真题的题目文字。
  */
+import { userOf } from '@/lib/auth';
 import { parseArticleQuery, searchArticles } from '@/lib/law-search';
 import { articleFreq, examInfo, listLaws, loadLaw } from '@/lib/library';
-import { fail } from '@/lib/server';
+import { fail, needLogin } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -17,6 +18,7 @@ const ALL = 300;
 const headers = { 'Cache-Control': 'no-store' };
 
 export function GET(request: Request): Response {
+  if (!userOf(request)) return needLogin();
   const params = new URL(request.url).searchParams;
   const id = params.get('id');
   if (!id) return Response.json({ laws: listLaws(), exam: examInfo() }, { headers });

@@ -65,15 +65,20 @@ const myDeck = (now = T0): ContentDeck =>
   );
 
 test('页面地址：解析和生成对得上，不认识的地址回到地图', () => {
-  const routes: Route[] = [{ name: 'today' }, { name: 'kps' }, { name: 'kp', id: 'ke-chexiao' }, { name: 'kp', id: '带 空格/斜杠' }, { name: 'review' }, { name: 'library' }, { name: 'import' }, { name: 'me' }, { name: 'play' }, { name: 'recheck' }];
+  const routes: Route[] = [{ name: 'today' }, { name: 'practice' }, { name: 'kps' }, { name: 'kps', group: '刑法' }, { name: 'kps', group: '必拿档' }, { name: 'kp', id: 'ke-chexiao' }, { name: 'kp', id: '带 空格/斜杠' }, { name: 'review' }, { name: 'library' }, { name: 'import' }, { name: 'law' }, { name: 'law', id: 'civil-code' }, { name: 'me' }, { name: 'me', section: 'record' }, { name: 'me', section: 'settings' }, { name: 'play' }, { name: 'recheck' }];
   for (const route of routes) assert.deepEqual(parseRoute(formatRoute(route)), route);
   assert.deepEqual(parseRoute(''), { name: 'today' });
   assert.deepEqual(parseRoute('#/没有这一页'), { name: 'today' });
   assert.deepEqual(parseRoute('#/kp'), { name: 'kps' }, '没写是哪个考点就回列表');
   assert.deepEqual(parseRoute('#/kp/%E0%A4%A'), { name: 'kp', id: '%E0%A4%A' }, '编码坏了也不报错');
-  assert.equal(tabOf({ name: 'kp', id: 'x' }), 'today', '考点列表和详情是地图的另一种看法');
+  assert.deepEqual(parseRoute('#/me/没有这一页'), { name: 'me' }, '「我的」下面不认识的二级页回到「我的」');
+  assert.equal(tabOf({ name: 'kp', id: 'x' }), 'practice', '考点列表和考点精讲算在「刷题」入口下');
+  assert.equal(tabOf({ name: 'kps', group: '刑法' }), 'practice');
+  assert.equal(tabOf({ name: 'practice' }), 'practice');
+  assert.equal(tabOf({ name: 'me', section: 'plan' }), 'me', '计划、记录、收藏、设置都在「我的」下面');
+  assert.equal(tabOf({ name: 'today' }), 'today');
   assert.equal(tabOf({ name: 'review' }), 'review');
-  assert.equal(tabOf({ name: 'import' }), 'library');
+  assert.equal(tabOf({ name: 'import' }), 'practice', '题库、导入、法条库也算在「刷题」下');
   assert.equal(tabOf({ name: 'play' }), null, '刷题时不显示导航');
 });
 
@@ -81,7 +86,9 @@ test('设置和进度：来路不明的数据要检查过才用', () => {
   assert.deepEqual(parseSettings(null), DEFAULT_SETTINGS);
   assert.deepEqual(parseSettings({ sessionSize: 5 }), { ...DEFAULT_SETTINGS, sessionSize: 5 }, '老版本存的设置只有一局题数，其余用默认值');
   assert.deepEqual(parseSettings({ sessionSize: 7, dailyGoal: 45 }), DEFAULT_SETTINGS, '只认给出的几个档');
-  assert.deepEqual(parseSettings({ sessionSize: 12, dailyGoal: 100, sound: false, haptics: false, examDate: '2027-09-18', onboarded: true }), { sessionSize: 12, dailyGoal: 100, sound: false, haptics: false, examDate: '2027-09-18', onboarded: true });
+  assert.deepEqual(parseSettings({ sessionSize: 12, dailyGoal: 100, sound: false, haptics: false, examDate: '2027-09-18', onboarded: true }), { sessionSize: 12, dailyGoal: 100, sound: false, haptics: false, examDate: '2027-09-18', onboarded: true, remind: false, remindAt: '20:00' });
+  assert.deepEqual([parseSettings({ remind: true, remindAt: '07:30' }).remind, parseSettings({ remind: true, remindAt: '07:30' }).remindAt], [true, '07:30']);
+  assert.equal(parseSettings({ remindAt: '25:99' }).remindAt, '20:00', '不是时间就用默认的');
   assert.equal(parseSettings({ examDate: '明年九月' }).examDate, null);
   assert.equal(parseSettings({ onboarded: 'yes' }).onboarded, false);
 

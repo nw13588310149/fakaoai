@@ -1,21 +1,26 @@
 /*
  * AI 追问的接口。密钥只在服务端用，不会发到浏览器。
- *   GET  /api/tutor  → 开没开通、用的哪个模型、每天能问几次
- *   POST /api/tutor  → 问一次，回答以纯文本流的形式边生成边返回
+ *   GET  /api/tutor  → 开没开通、用的哪个模型、问一次扣几个问答点、我还剩多少点
+ *   POST /api/tutor  → 问一次（要登录，要有问答点），回答以纯文本流的形式边生成边返回
+ * 计费：发给模型之前先扣点，模型没连上或报错就退回；已经开始回答以后不退。点数规则在 lib/billing.ts。
  * 公共题库：模型能看到的材料按题号从服务端的题库里取，没审过的题在不开内部试用时问不到。
  * 考生自己的题库：服务端没有，由浏览器把这道题和它的考点带来（context），过校验后才用。
  */
+import { userById, userOf } from '@/lib/auth';
+import { changePoints, getConfig } from '@/lib/billing';
 import { findQuestion } from '@/lib/decks';
-import { createDailyLimiter, fail, MODEL_BASE, record, TUTOR_MODEL, upstreamMessage, whoOf } from '@/lib/server';
+import { createDailyLimiter, fail, MODEL_BASE, needLogin, record, TUTOR_MODEL, upstreamMessage } from '@/lib/server';
 import { buildTutorMessages, createSseParser, estimateCostYuan, parseInlineContext, sanitizeHistory, TUTOR_LIMITS } from '@/lib/tutor';
 import type { Usage } from '@/lib/tutor';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const limiter = createDailyLimiter(Math.max(1, Number(process.env.TUTOR_DAILY_LIMIT) || 30));
+/* 问答点才是正经的限制；这个每天的上限只用来挡脚本乱刷，按账号算 */
+const limiter = createDailyLimiter(Math.max(1, Number(process.env.TUTOR_DAILY_LIMIT) || 500));
 
-export function GET(): Response {
+export function GET(request: Request): Response {
+  const me = userOf(request);
   return Response.json(
     {
       enabled: Boolean(process.env.DEEPSEEK_API_KEY),
@@ -24,6 +29,9 @@ export function GET(): Response {
       /* 模型的备案号：核实后填到环境变量里，页面上会公示 */
       filing: process.env.TUTOR_MODEL_FILING || '',
       dailyLimit: limiter.max,
+      /* 问一次扣几个问答点，和我还剩多少（没登录是 null） */
+      askCost: getConfig().askCost,
+      points: me ? (userById(me.user.id)?.points ?? 0) : null,
       questionChars: TUTOR_LIMITS.questionChars,
     },
     { headers: { 'Cache-Control': 'no-store' } },
@@ -31,6 +39,8 @@ export function GET(): Response {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const me = userOf(request);
+  if (!me) return needLogin();
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) return fail(503, 'not_configured', 'AI 追问还没开通：服务器上没有配置模型密钥。');
 
@@ -56,9 +66,19 @@ export async function POST(request: Request): Promise<Response> {
     ? body.selected.filter((id): id is string => typeof id === 'string' && question.options.some((o) => o.id === id))
     : [];
 
-  const who = whoOf(request);
-  const remaining = limiter.take(who);
-  if (remaining === null) return fail(429, 'daily_limit', `今天的追问次数用完了（每天 ${limiter.max} 次），明天再来。`);
+  const who = me.user.id;
+  if (limiter.take(who) === null) return fail(429, 'daily_limit', `今天问得太多了（每天最多 ${limiter.max} 次），明天再来。`);
+  const cost = getConfig().askCost;
+  const left = changePoints(who, -cost, 'ask', question.id, who, Date.now());
+  if (left === null) {
+    limiter.giveBack(who);
+    return fail(402, 'no_points', `问答点不够了（问一次要 ${cost} 点）。可以去「套餐与问答点」里购买。`);
+  }
+  /* 没问成（模型没连上、报错）：把扣的点和当天的次数都退回去 */
+  const refund = (): void => {
+    limiter.giveBack(who);
+    if (cost > 0) changePoints(who, cost, 'refund', question.id, who, Date.now());
+  };
 
   const messages = buildTutorMessages(material.deck, question, selected, body.guessed === true, sanitizeHistory(body.history), ask);
   const started = Date.now();
@@ -73,11 +93,11 @@ export async function POST(request: Request): Promise<Response> {
       signal: request.signal,
     });
   } catch {
-    limiter.giveBack(who);
+    refund();
     return fail(502, 'upstream', '连不上模型服务，稍后再试。');
   }
   if (!upstream.ok || !upstream.body) {
-    limiter.giveBack(who);
+    refund();
     const detail = await upstream.text().catch(() => '');
     console.error('[tutor] 模型接口返回', upstream.status, detail.slice(0, 300));
     return fail(502, 'upstream', upstreamMessage(upstream.status));
@@ -140,7 +160,8 @@ export async function POST(request: Request): Promise<Response> {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'no-store, no-transform',
       'X-Accel-Buffering': 'no',
-      'X-Tutor-Remaining': String(remaining),
+      /* 扣完这次以后还剩多少问答点 */
+      'X-Tutor-Points': String(left),
     },
   });
 }

@@ -2,7 +2,8 @@
  * 题目报错：考生点「这题有问题」时记一行，用来改题和算报错率。写在 apps/web/var/reports.jsonl（不进版本库）。
  * 考生自己题库里的题只记编号和原因，不收题目内容。
  */
-import { createDailyLimiter, fail, record, whoOf } from '@/lib/server';
+import { userOf } from '@/lib/auth';
+import { createDailyLimiter, fail, needLogin, record, whoOf } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -12,6 +13,7 @@ const REASONS = ['answer', 'explanation', 'wording', 'outdated', 'other'];
 const clip = (value: unknown, max: number): string => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
 export async function POST(request: Request): Promise<Response> {
+  if (!userOf(request)) return needLogin();
   let body: Record<string, unknown>;
   try {
     const parsed: unknown = await request.json();

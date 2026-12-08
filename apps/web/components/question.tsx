@@ -1,96 +1,105 @@
+'use client';
+
+import { useState } from 'react';
 import type { ContentKp, ContentQuestion } from '@fakao/content';
 import { highlight, nodeText, TYPE_HINT, TYPE_LABEL } from '@/lib/logic';
 import type { DeckIndex } from '@/lib/logic';
 import { Mindmap } from './mindmap';
-import { Badge, Card, cx, Icon } from './ui';
+import { Badge, cx, Icon, Tabs } from './ui';
 
-/** 还没经过人工审核、或者是 AI 生成的内容，要标出来 */
+/** 没经过人工审核、或者是 AI 生成的内容，都要标出来，和审过的内容区分开 */
 export function ReviewBadge({ review }: { review: { status: string; aiGenerated: boolean } }) {
   if (review.status === 'approved' && !review.aiGenerated) return null;
   const parts = [review.status === 'approved' ? '' : '待审', review.aiGenerated ? 'AI 生成' : ''].filter(Boolean);
-  return <Badge tone="amber">{parts.join(' · ')}</Badge>;
+  return <Badge tone="warn">{parts.join(' · ')}</Badge>;
 }
 
 interface OptionListProps {
   question: ContentQuestion;
   selected: string[];
-  /** 传了 misjudgedIds 就是已经交卷：锁定选项，标出对错，显示每个选项为什么对或错 */
+  /** 交卷以后才有：判错的选项（该选没选、不该选却选了）。有它就是「已交卷」的样子 */
   misjudgedIds?: string[];
-  /** 交卷以后用：在判错的选项下面写明它考的是导图上的哪一节 */
-  index?: DeckIndex;
+  /** 只是回看（收藏的题）：没有「我选了什么」，只标出正确答案 */
+  answerOnly?: boolean;
   onToggle?: (id: string) => void;
 }
 
-export function OptionList({ question, selected, misjudgedIds, index, onToggle }: OptionListProps) {
+/**
+ * 选项。没交卷：点一下选中（朱砂红描边，字母圆圈变红，右边打勾）。
+ * 交卷以后：对的绿、误选的红，每一项都用图标加文字说明（选对了 / 正确答案 / 漏选 / 误选），不只靠颜色。
+ */
+export function OptionList({ question, selected, misjudgedIds, answerOnly, onToggle }: OptionListProps) {
   const done = misjudgedIds !== undefined;
   const single = question.type === 'single' || question.type === 'judge';
   return (
-    <ul className="space-y-3" role={single ? 'radiogroup' : 'group'} aria-label="选项">
+    <ul className="space-y-2.5" role={single ? 'radiogroup' : 'group'} aria-label="选项">
       {question.options.map((o, position) => {
         const chosen = selected.includes(o.id);
-        const wrong = done && misjudgedIds.includes(o.id);
-        let look = 'border-slate-200 bg-white shadow-[0_3px_0_0_#e2e8f0] hover:bg-slate-50 active:translate-y-[2px] active:shadow-[0_1px_0_0_#e2e8f0]';
-        let badge = 'border-slate-200 bg-white text-slate-500';
+        let box = 'border-line bg-surface hover:border-line-strong';
+        let letter = 'border-line-strong bg-surface text-ink-2';
         let note = '';
+        let noteTone = '';
+        let mark: 'check' | 'close' | null = null;
         if (!done && chosen) {
-          look = 'border-indigo-500 bg-indigo-50 shadow-[0_3px_0_0_#a5b4fc] active:translate-y-[2px] active:shadow-[0_1px_0_0_#a5b4fc]';
-          badge = 'border-indigo-500 bg-indigo-600 text-white';
+          box = 'border-brand bg-brand-soft';
+          letter = 'border-brand bg-brand text-brand-fg';
+          mark = 'check';
         }
         if (done) {
           if (o.correct && chosen) {
-            look = 'border-emerald-400 bg-emerald-50';
-            badge = 'border-emerald-500 bg-emerald-500 text-white';
+            box = 'border-ok bg-ok-soft';
+            letter = 'border-ok bg-ok text-white';
             note = '选对了';
+            noteTone = 'text-ok-ink';
+            mark = 'check';
           } else if (o.correct) {
-            look = 'border-dashed border-emerald-400 bg-white';
-            badge = 'border-emerald-500 bg-emerald-500 text-white';
-            note = single ? '正确答案' : '该选没选';
+            box = 'border-ok border-dashed bg-surface';
+            letter = 'border-ok bg-ok text-white';
+            note = single || answerOnly ? '正确答案' : '漏选了';
+            noteTone = 'text-ok-ink';
+            mark = 'check';
           } else if (chosen) {
-            look = 'border-rose-400 bg-rose-50';
-            badge = 'border-rose-500 bg-rose-500 text-white';
-            note = '选错了';
+            box = 'border-bad bg-bad-soft';
+            letter = 'border-bad bg-bad text-white';
+            note = '误选了';
+            noteTone = 'text-bad-ink';
+            mark = 'close';
           } else {
-            look = 'border-slate-200 bg-white';
+            box = answerOnly ? 'border-line bg-surface' : 'border-line bg-surface opacity-70';
           }
         }
-        const node = wrong && index ? nodeText(index.kp.get(o.kpId), o.nodeId) : '';
-        const mark = (
-          <span className={cx('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 text-sm font-extrabold', badge)}>
-            {done && o.correct ? <Icon name="check" className="h-4 w-4" /> : done && chosen ? <Icon name="close" className="h-4 w-4" /> : o.id}
-          </span>
-        );
         const body = (
           <>
-            {mark}
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-medium leading-7 text-slate-900">{o.text}</span>
-              {done ? (
-                <span className="mt-1.5 block text-[13px] leading-6 text-slate-600">
-                  {note ? <span className={cx('mr-2 font-bold', wrong ? 'text-rose-700' : 'text-emerald-700')}>{note}</span> : null}
-                  {o.why}
-                </span>
-              ) : null}
-              {node ? (
-                <span data-option-node className="mt-2 block rounded-lg bg-rose-100/70 px-2.5 py-1.5 text-xs leading-5 text-rose-900">
-                  错在导图的这一节：{node}
-                </span>
-              ) : null}
-            </span>
+            <span className={cx('flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[13px] font-semibold transition-[background-color,border-color,color,transform] duration-150', !done && chosen ? 'scale-105' : 'group-hover:border-ink-3', letter)}>{o.id}</span>
+            <span className="min-w-0 flex-1 pt-px text-[15px] leading-7 text-ink sm:text-base">{o.text}</span>
+            {note ? <span className={cx('hidden shrink-0 pt-1 text-xs font-semibold sm:block', noteTone)}>{note}</span> : null}
+            {mark ? (
+              <span className={cx('mt-0.5 flex h-6 w-6 shrink-0 animate-pop items-center justify-center rounded-full text-white', mark === 'close' ? 'bg-bad' : done ? 'bg-ok' : 'bg-brand')}>
+                <Icon name={mark} className="h-3.5 w-3.5" />
+                <span className="sr-only">{note || '已选'}</span>
+              </span>
+            ) : !done ? (
+              <kbd aria-hidden className="mt-0.5 hidden h-6 min-w-6 shrink-0 items-center justify-center rounded-md border border-line bg-sunken px-1.5 font-sans text-[11px] font-medium text-ink-4 lg:inline-flex">
+                {position + 1}
+              </kbd>
+            ) : null}
           </>
         );
         return (
           <li key={o.id}>
             {done ? (
-              <div className={cx('flex gap-3 rounded-2xl border-2 px-4 py-3', look)}>{body}</div>
+              <div data-option-done={o.id} className={cx('flex gap-3 rounded-xl border px-4 py-3.5', box)}>
+                {body}
+              </div>
             ) : (
               <button
                 type="button"
                 data-option
                 role={single ? 'radio' : 'checkbox'}
                 aria-checked={chosen}
-                title={`按数字键 ${position + 1} 也能选`}
+                title={`按数字键 ${position + 1} 或字母 ${o.id} 也能选`}
                 onClick={() => onToggle?.(o.id)}
-                className={cx('flex min-h-14 w-full gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-[transform,box-shadow,background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600', look)}
+                className={cx('group flex min-h-14 w-full cursor-pointer gap-3 rounded-xl border px-4 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-150 hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', box)}
               >
                 {body}
               </button>
@@ -102,88 +111,159 @@ export function OptionList({ question, selected, misjudgedIds, index, onToggle }
   );
 }
 
-/** 题干那一块：题型、出处、提示、题干 */
+/** 逐项解析：每个选项对还是错、为什么；判错的选项写明错在导图的哪一节 */
+export function OptionAnalysis({ question, selected, misjudgedIds, index }: { question: ContentQuestion; selected: string[]; misjudgedIds: string[]; index?: DeckIndex }) {
+  return (
+    <ul className="space-y-1.5" data-analysis>
+      {question.options.map((o, idx) => {
+        const wrong = misjudgedIds.includes(o.id);
+        const chosen = selected.includes(o.id);
+        const node = wrong && index ? nodeText(index.kp.get(o.kpId), o.nodeId) : '';
+        return (
+          <li key={o.id} className={cx('flex animate-rise gap-3 rounded-lg px-3 py-2.5', o.correct ? 'bg-ok-soft' : wrong ? 'bg-bad-soft' : '')} style={{ animationDelay: `${idx * 45}ms` }}>
+            <span className={cx('flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold', o.correct ? 'bg-ok text-white' : 'bg-sunken text-ink-2')}>{o.id}</span>
+            <div className="min-w-0 flex-1 text-sm leading-6">
+              <p className="text-ink">
+                <strong className={cx('mr-1.5 font-semibold', o.correct ? 'text-ok-ink' : 'text-ink-2')}>{o.correct ? '正确。' : '错误。'}</strong>
+                {o.why}
+              </p>
+              {wrong ? (
+                <p className="mt-1 flex items-start gap-1.5 text-xs font-medium leading-5 text-bad-ink" data-option-node={node ? '' : undefined}>
+                  <Icon name="closeCircle" className="mt-0.5 h-3.5 w-3.5" />
+                  <span>
+                    {chosen ? '你选了这一项' : '你漏了这一项'}
+                    {node ? `，错在：${node}` : ''}
+                  </span>
+                </p>
+              ) : null}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function Stem({ question, lead }: { question: ContentQuestion; lead?: string }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
-        <Badge tone="indigo">{TYPE_LABEL[question.type]}</Badge>
-        <span className="text-xs text-slate-500">{TYPE_HINT[question.type]}</span>
+        <Badge tone="brand">{TYPE_LABEL[question.type]}</Badge>
+        <span className="text-xs text-ink-3">{TYPE_HINT[question.type]}</span>
         <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
           {question.origin?.kind === 'recall' ? (
             <span data-origin>
-              <Badge tone="violet">{question.origin.year} 真题 · 回忆版</Badge>
+              <Badge>{question.origin.year} 年真题 · 回忆版</Badge>
             </span>
           ) : null}
           <ReviewBadge review={question.review} />
         </span>
       </div>
-      {lead ? <p className="mt-3 text-[13px] font-bold leading-6 text-indigo-700">{lead}</p> : null}
-      <p className="mt-3 whitespace-pre-line text-[17px] font-semibold leading-8 text-slate-900">{question.stem}</p>
+      {lead ? (
+        <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-sunken px-3 py-2 text-[13px] leading-5 text-ink-2">
+          <Icon name="refresh" className="mt-0.5 h-3.5 w-3.5 text-ink-3" />
+          {lead}
+        </p>
+      ) : null}
+      <p className="mt-4 whitespace-pre-line text-[17px] font-semibold leading-8 text-ink sm:text-lg sm:leading-8">{question.stem}</p>
+    </div>
+  );
+}
+
+/** 法条原文、考生自己资料的原文 */
+export function Sources({ kp }: { kp: ContentKp }) {
+  return (
+    <div className="space-y-2.5" data-sources>
+      {kp.lawRefs.map((ref) => (
+        <div key={ref.law + ref.article} className="rounded-xl border border-line px-4 py-3">
+          <p className="flex items-center gap-1.5 text-[13px] font-semibold text-brand-ink">
+            <Icon name="scale" className="h-4 w-4" />
+            《{ref.law}》{ref.article}
+          </p>
+          <p className="mt-1.5 whitespace-pre-line text-sm leading-6 text-ink-2">{ref.text ?? '（没有附原文）'}</p>
+        </div>
+      ))}
+      {kp.source.excerpt ? (
+        <div className="rounded-xl border border-line px-4 py-3">
+          <p className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+            <Icon name="file" className="h-4 w-4 text-ink-3" />
+            你的资料原文（{kp.source.excerpt.length} 字）
+          </p>
+          <p className="mt-1.5 whitespace-pre-line text-sm leading-6 text-ink-2">{kp.source.excerpt}</p>
+        </div>
+      ) : null}
     </div>
   );
 }
 
 interface KpProps {
   kp: ContentKp;
-  /** 要标红的导图节点 */
+  /** 要在导图上标红的节点（判错的选项对应的） */
   nodeIds: string[];
   index: DeckIndex;
-  title?: string;
-  /** 原文（法条或考生自己的资料）一开始就展开 */
+  /** 标题上方的小字：「失分考点」「关联考点」 */
+  eyebrow?: string;
+  /** 一打开就看原文 */
   openSource?: boolean;
+  /** 不显示标题（调用的地方自己有标题） */
+  bare?: boolean;
 }
 
-/** 急救卡的内容：这个考点的一句话结论、标红失分节点的导图、法条原文或考生资料的原文 */
-export function KpBody({ kp, nodeIds, index, title, openSource }: KpProps) {
+/** 考点卡的内容：一句话结论、口诀、导图和原文（分两页签） */
+export function KpBody({ kp, nodeIds, index, eyebrow, openSource, bare }: KpProps) {
   const marks = highlight(kp, nodeIds);
   const tier = index.tier.get(kp.tier);
+  const hasSource = kp.lawRefs.length > 0 || Boolean(kp.source.excerpt);
+  const [tab, setTab] = useState<'map' | 'source'>(openSource && hasSource ? 'source' : 'map');
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-2">
-        {title ? <span className="text-xs font-bold text-slate-500">{title}</span> : null}
-        {kp.group ? <Badge tone="indigo">{kp.group}</Badge> : null}
-        {tier ? <Badge>{tier.label}</Badge> : null}
-        <span className="ml-auto">
-          <ReviewBadge review={kp.review} />
-        </span>
-      </div>
-      <h2 className="mt-2 text-xl font-extrabold leading-8 text-slate-900">{kp.title}</h2>
-      <p className="mt-2 rounded-2xl bg-indigo-50 px-4 py-3 text-[15px] leading-7 text-slate-800">{kp.summary}</p>
-      {kp.mnemonic ? <p className="mt-2 text-sm leading-6 text-slate-600">口诀：{kp.mnemonic}</p> : null}
-      <div className="mt-5">
-        <Mindmap root={kp.mindmap} hit={marks.hit} path={marks.path} />
-      </div>
-      {kp.lawRefs.length ? (
-        <details className="mt-5 rounded-2xl bg-slate-50 px-4 py-3" open={openSource}>
-          <summary className="cursor-pointer select-none text-sm font-semibold text-slate-700">法条原文（{kp.lawRefs.length} 条）</summary>
-          <dl className="mt-3 space-y-3">
-            {kp.lawRefs.map((ref) => (
-              <div key={ref.law + ref.article}>
-                <dt className="text-[13px] font-bold text-slate-800">
-                  {ref.law}
-                  {ref.article}
-                </dt>
-                <dd className="mt-1 whitespace-pre-line text-[13px] leading-6 text-slate-600">{ref.text ?? '（没有附原文）'}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      ) : null}
-      {kp.source.excerpt ? (
-        <details className="mt-5 rounded-2xl bg-slate-50 px-4 py-3" open={openSource}>
-          <summary className="cursor-pointer select-none text-sm font-semibold text-slate-700">你的资料原文（{kp.source.excerpt.length} 字）</summary>
-          <p className="mt-3 whitespace-pre-line text-[13px] leading-6 text-slate-600">{kp.source.excerpt}</p>
-        </details>
-      ) : null}
-    </>
-  );
-}
+    <div data-kp-body={kp.id}>
+      {bare ? null : (
+        <>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {eyebrow ? <Badge tone="bad">{eyebrow}</Badge> : null}
+            {kp.group ? <Badge>{kp.group}</Badge> : null}
+            {tier ? <Badge>{tier.label}</Badge> : null}
+            <span className="ml-auto">
+              <ReviewBadge review={kp.review} />
+            </span>
+          </div>
+          <h3 className="mt-2 text-lg font-bold leading-7 text-ink">{kp.title}</h3>
+        </>
+      )}
 
-export function KpCard(props: KpProps) {
-  return (
-    <Card>
-      <KpBody {...props} />
-    </Card>
+      <div className={cx('rounded-xl border-l-[3px] border-brand bg-sunken/70 px-4 py-3', bare ? '' : 'mt-3')}>
+        <p className="text-xs font-semibold text-ink-3">一句话结论</p>
+        <p className="mt-1 text-[15px] leading-7 text-ink">{kp.summary}</p>
+      </div>
+
+      {kp.mnemonic ? (
+        <p className="mt-2.5 flex items-start gap-2 rounded-xl bg-gold-soft px-4 py-2.5 text-sm leading-6 text-gold-ink">
+          <Icon name="lightbulb" className="mt-1 h-4 w-4" />
+          <span>
+            <strong className="font-semibold">口诀：</strong>
+            {kp.mnemonic}
+          </span>
+        </p>
+      ) : null}
+
+      {hasSource ? (
+        <div className="mt-4">
+          <Tabs
+            label="考点内容"
+            value={tab}
+            onChange={setTab}
+            tabs={[
+              { id: 'map', label: '结构导图' },
+              { id: 'source', label: kp.lawRefs.length ? `法条原文（${kp.lawRefs.length}）` : '资料原文' },
+            ]}
+          />
+          <div className="mt-4">{tab === 'map' ? <Mindmap root={kp.mindmap} hit={marks.hit} path={marks.path} /> : <Sources kp={kp} />}</div>
+        </div>
+      ) : (
+        <div className="mt-4">
+          <Mindmap root={kp.mindmap} hit={marks.hit} path={marks.path} />
+        </div>
+      )}
+    </div>
   );
 }

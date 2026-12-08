@@ -2,31 +2,33 @@ import type { MindmapNode } from '@fakao/content';
 import { cx } from './ui';
 
 interface Marks {
-  /** 判错的选项对应的节点 */
   hit: Set<string>;
-  /** 从根到这些节点一路上的节点 */
   path: Set<string>;
 }
 
-function Branch({ nodes, marks }: { nodes: MindmapNode[]; marks: Marks }) {
+function Branch({ nodes, marks, depth }: { nodes: MindmapNode[]; marks: Marks; depth: number }) {
   return (
-    <ul className="ml-3 mt-2 space-y-2 border-l border-slate-300">
-      {nodes.map((node) => {
+    <ul className={cx("relative space-y-2 before:absolute before:left-0 before:w-px before:bg-line-strong before:content-['']", depth === 0 ? 'ml-4 mt-3 before:-top-3 before:h-3' : 'ml-3.5 mt-2 before:-top-2 before:h-2')}>
+      {nodes.map((node, i) => {
         const hit = marks.hit.has(node.id);
         const onPath = marks.path.has(node.id);
+        const last = i === nodes.length - 1;
         return (
           <li key={node.id} className="relative pl-5">
-            <span aria-hidden className={cx('absolute left-0 top-[19px] h-px w-4', onPath ? 'bg-rose-400' : 'bg-slate-300')} />
+            <span aria-hidden className={cx('absolute left-0 top-0 w-px', last ? 'h-[18px]' : 'h-full', onPath ? 'bg-bad' : 'bg-line-strong')} />
+            <span aria-hidden className={cx('absolute left-0 top-[18px] h-px w-4', onPath ? 'bg-bad' : 'bg-line-strong')} />
             <div
+              data-mm-node={node.id}
+              data-mm-hit={hit || undefined}
               className={cx(
-                'rounded-xl px-3 py-2 text-sm leading-6 ring-1 ring-inset',
-                hit ? 'bg-rose-50 font-medium text-rose-900 ring-rose-400' : onPath ? 'bg-white text-rose-800 ring-rose-200' : 'bg-white text-slate-700 ring-slate-200',
+                'rounded-lg border px-3 py-2 text-sm leading-6 transition-colors',
+                hit ? 'border-bad-line bg-bad-soft font-medium text-bad-ink' : onPath ? 'border-bad-line bg-surface text-ink' : 'border-line bg-surface text-ink-2',
               )}
             >
-              {hit ? <span className="mr-2 inline-block rounded-md bg-rose-600 px-1.5 py-0.5 align-[1px] text-[11px] font-semibold leading-4 text-white">错在这里</span> : null}
+              {hit ? <span className="mr-2 inline-flex items-center rounded bg-bad px-1.5 align-[1px] text-[11px] font-semibold leading-[18px] text-white">失分点</span> : null}
               {node.text}
             </div>
-            {node.children?.length ? <Branch nodes={node.children} marks={marks} /> : null}
+            {node.children?.length ? <Branch nodes={node.children} marks={marks} depth={depth + 1} /> : null}
           </li>
         );
       })}
@@ -34,12 +36,12 @@ function Branch({ nodes, marks }: { nodes: MindmapNode[]; marks: Marks }) {
   );
 }
 
-/** 考点的导图。写成缩进的树而不是放射状的图：手机竖屏上不用缩放就能读完 */
+/** 考点的结构导图：答错时，失分的那一支从根到节点整条标红，并写明「失分点」 */
 export function Mindmap({ root, hit, path }: { root: MindmapNode } & Marks) {
   return (
-    <div>
-      <div className="inline-block rounded-xl bg-slate-900 px-3 py-2 text-sm font-semibold leading-6 text-white">{root.text}</div>
-      {root.children?.length ? <Branch nodes={root.children} marks={{ hit, path }} /> : null}
+    <div data-mindmap>
+      <div className="inline-flex items-center rounded-lg bg-inverse px-3.5 py-2 text-sm font-semibold leading-6 text-inverse-fg">{root.text}</div>
+      {root.children?.length ? <Branch nodes={root.children} marks={{ hit, path }} depth={0} /> : null}
     </div>
   );
 }

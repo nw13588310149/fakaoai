@@ -3,41 +3,46 @@
 import { useState } from 'react';
 import type { KpProgress, KpStatus } from '@fakao/core';
 import type { ContentDeck, ContentKp } from '@fakao/content';
-import { daysUntil, filterKps, STATUS_LABEL } from '@/lib/logic';
-import type { DeckIndex, KpFilter } from '@/lib/logic';
-import type { Saved } from '@/lib/progress-store';
+import { journey } from '@/lib/journey';
+import type { JourneyNode, JourneyStage, NodeState } from '@/lib/journey';
 /* 只引入类型：lib/library.ts 要读服务器上的文件 */
 import type { KpFreq } from '@/lib/library';
+import { daysUntil, filterKps } from '@/lib/logic';
+import type { DeckIndex, KpFilter } from '@/lib/logic';
+import type { Saved } from '@/lib/progress-store';
 import { formatRoute } from '@/lib/route';
-import { KpBody } from './question';
-import { Badge, Button, buttonClass, Card, Chip, cx, Empty, Icon, Page, PageTitle } from './ui';
-import type { Tone } from './ui';
-
-const STATUS_TONE: Record<KpStatus, Tone> = {
-  UNSEEN: 'slate',
-  EXPOSED: 'slate',
-  STRUGGLING: 'rose',
-  VERIFYING: 'indigo',
-  MASTERED: 'emerald',
-  SKIPPED: 'slate',
-};
-const DOT: Record<KpStatus, string> = {
-  UNSEEN: 'bg-slate-300',
-  EXPOSED: 'bg-slate-400',
-  STRUGGLING: 'bg-rose-500',
-  VERIFYING: 'bg-indigo-500',
-  MASTERED: 'bg-emerald-500',
-  SKIPPED: 'bg-slate-200',
-};
+import { percent } from '@/lib/today';
+import { Stars } from './fx';
+import { KpBody, ReviewBadge } from './question';
+import { BackLink, Badge, Button, Card, Chip, cx, Empty, FOCUS, Icon, Page, PageTitle, ProgressBar, SearchInput } from './ui';
+import type { IconName, Tone } from './ui';
 
 const FILTERS: { id: KpFilter; label: string }[] = [
   { id: 'all', label: '全部' },
-  { id: 'open', label: '没消灭' },
-  { id: 'done', label: '已消灭' },
+  { id: 'open', label: '没掌握' },
+  { id: 'done', label: '已掌握' },
   { id: 'wrong', label: '错过的' },
 ];
 
-const statusText = (p: KpProgress | undefined): string => (p ? (p.status === 'MASTERED' && p.confirmed ? '真掌握' : STATUS_LABEL[p.status]) : STATUS_LABEL.UNSEEN);
+const STATUS_TEXT: Record<KpStatus, string> = {
+  UNSEEN: '还没学',
+  EXPOSED: '做过，还没掌握',
+  STRUGGLING: '答错了，等再考',
+  VERIFYING: '对了一次，待确认',
+  MASTERED: '已掌握',
+  SKIPPED: '这一轮不练',
+};
+const statusText = (p: KpProgress | undefined): string => (p ? (p.status === 'MASTERED' && p.confirmed ? '已掌握，抽查过关' : STATUS_TEXT[p.status]) : STATUS_TEXT.UNSEEN);
+
+/* 状态用图标加文字表示，不只靠颜色 */
+const STATE_ICON: Record<NodeState, { icon: IconName; color: string }> = {
+  new: { icon: 'book', color: 'bg-sunken text-ink-4' },
+  open: { icon: 'clock', color: 'bg-warn-soft text-warn' },
+  weak: { icon: 'close', color: 'bg-bad-soft text-bad' },
+  done: { icon: 'check', color: 'bg-ok-soft text-ok' },
+  skipped: { icon: 'more', color: 'bg-sunken text-ink-4' },
+};
+const STATE_TONE: Record<NodeState, Tone> = { new: 'neutral', open: 'warn', weak: 'bad', done: 'ok', skipped: 'neutral' };
 
 interface KpsProps {
   deck: ContentDeck | null;
@@ -48,168 +53,327 @@ interface KpsProps {
   selectedId: string | null;
   /** 考点编号 → 考频样本里考过几题、哪几年。没有统计（或者是自己的题库）是 null */
   freq: Record<string, KpFreq> | null;
-  /** 挑战这一关：只出这个考点的题 */
+  /** 练这个考点：只出这个考点的题 */
   onPractice: (kpId: string) => void;
+  /** 地址是 #/kps/科目 时的科目名：只看这一科 */
+  group?: string;
+  /** 练这一科：这一科里还没掌握的考点，每个出一道 */
+  onSubject: (title: string) => void;
 }
 
-/** 考点页（地图的列表视图）：电脑上左边列表、右边详情；手机上列表和详情各占一页 */
-export function Kps({ deck, index, saved, now, selectedId, freq, onPractice }: KpsProps) {
+/** 考点列表（可以只看一个科目）和考点精讲。电脑上左边列表、右边精讲；手机上各占一页 */
+export function Kps({ deck, index, saved, now, selectedId, freq, onPractice, group, onSubject }: KpsProps) {
   const [filter, setFilter] = useState<KpFilter>('all');
+  const [query, setQuery] = useState('');
+  /* 手动展开、收起过的科目；筛选、搜索、换科目时清掉，重新按「有命中就展开」算 */
+  const [manual, setManual] = useState<Record<string, boolean>>({});
+  const [lastGroup, setLastGroup] = useState(group);
+  if (lastGroup !== group) {
+    setLastGroup(group);
+    setManual({});
+  }
+
   if (!deck || !index) {
     return (
       <Page>
-        <PageTitle title="考点" />
-        <Empty title="还没有题库">先到「资料」里选一份题库，或者导入自己的资料。</Empty>
+        <PageTitle title="考点" back={{ href: formatRoute({ name: 'practice' }), label: '刷题' }} />
+        <Empty title="还没有题库">先到「刷题」里选一份题库，或者导入自己的资料。</Empty>
       </Page>
     );
   }
+
   const round = saved?.round ?? null;
   const selected = selectedId ? index.kp.get(selectedId) : undefined;
-  const shown = filterKps(deck, round, filter);
-  const count = (id: KpFilter): number => filterKps(deck, round, id).length;
+  const stages = journey(deck, round, now);
+  const groupKnown = group ? stages.some((s) => s.title === group) : true;
+  const visible = group && groupKnown ? stages.filter((s) => s.title === group) : stages;
+  const inScope = new Set(visible.flatMap((s) => s.nodes.map((n) => n.kp.id)));
+  const count = (id: KpFilter): number => filterKps(deck, round, id).filter((k) => inScope.has(k.id)).length;
+  const q = query.trim().toLowerCase();
+  const filtering = filter !== 'all' || q !== '';
+  const pass = new Set(filterKps(deck, round, filter).map((k) => k.id));
+  const hit = (kp: ContentKp): boolean => pass.has(kp.id) && (!q || kp.title.toLowerCase().includes(q));
+  const rows = visible.map((stage) => ({ stage, nodes: stage.nodes.filter((n) => hit(n.kp)) }));
+  const total = rows.reduce((n, r) => n + r.nodes.length, 0);
+  const scopeDone = visible.reduce((n, s) => n + s.done, 0);
+  const scopeTotal = visible.reduce((n, s) => n + s.total, 0);
+
+  const stageOfSelected = selectedId ? stages.find((s) => s.nodes.some((n) => n.kp.id === selectedId))?.title : undefined;
+  const firstOpen = visible.find((s) => s.nodes.some((n) => n.state !== 'done' && n.state !== 'skipped'))?.title ?? visible[0]?.title;
+  const isOpen = (r: { stage: JourneyStage; nodes: JourneyNode[] }): boolean => {
+    const set = manual[r.stage.title];
+    if (set !== undefined) return set;
+    if (filtering) return r.nodes.length > 0;
+    if (visible.length === 1) return true;
+    return r.stage.title === (stageOfSelected ?? firstOpen);
+  };
+  const reset = (): void => {
+    setFilter('all');
+    setQuery('');
+    setManual({});
+  };
 
   const list = (
     <div>
       <PageTitle
-        title="考点"
-        sub={`${deck.title} · ${deck.kps.length} 个考点，${deck.questions.length} 道题`}
-        action={
-          <a href={formatRoute({ name: 'today' })} className={buttonClass('secondary', 'sm')}>
-            <Icon name="map" className="h-4 w-4" />
-            地图
-          </a>
-        }
+        title={group && groupKnown ? group : '全部考点'}
+        sub={`${deck.title} · ${inScope.size} 个考点`}
+        back={{ href: formatRoute({ name: 'practice' }), label: '刷题' }}
       />
-      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="筛选">
+
+      <Card className="mb-4" data-scope-progress>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-[15px] font-semibold text-ink">{group && groupKnown ? '这一科的进度' : '整体进度'}</h2>
+          <span className="num text-2xl font-bold text-ink">{percent(scopeDone, scopeTotal)}%</span>
+        </div>
+        <ProgressBar done={scopeDone} total={scopeTotal} thick className="mt-2.5" label="掌握进度" />
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+          <p className="num text-[13px] text-ink-3">
+            已掌握 {scopeDone} 个 / 共 {scopeTotal} 个考点
+          </p>
+          {group && groupKnown && scopeDone < scopeTotal ? (
+            <Button size="sm" data-practice-subject onClick={() => onSubject(group)}>
+              <Icon name="play" filled className="h-3.5 w-3.5" />
+              练这一科
+            </Button>
+          ) : null}
+        </div>
+      </Card>
+
+      <SearchInput
+        value={query}
+        onChange={(v) => {
+          setQuery(v);
+          setManual({});
+        }}
+        label="按考点名搜索"
+        placeholder="搜考点名"
+      />
+      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="筛选">
         {FILTERS.map((f) => (
-          <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)}>
+          <Chip
+            key={f.id}
+            active={filter === f.id}
+            onClick={() => {
+              setFilter(f.id);
+              setManual({});
+            }}
+          >
             {f.label}
-            <span className={cx('tabular-nums', filter === f.id ? 'text-indigo-100' : 'text-slate-400')}>{count(f.id)}</span>
+            <span className={cx('num text-xs', filter === f.id ? 'text-white/80' : 'text-ink-4')}>{count(f.id)}</span>
           </Chip>
         ))}
       </div>
-      {shown.length ? (
-        <div className="space-y-4">
-          {deck.tiers.map((tier) => {
-            const kps = shown.filter((k) => k.tier === tier.id);
-            if (!kps.length) return null;
-            return (
-              <section key={tier.id}>
-                <h2 className="mb-2 flex items-baseline gap-2 px-1 text-sm font-extrabold text-slate-900">
-                  {tier.label}
-                  <span className="text-xs font-normal text-slate-500">
-                    确定地答对 {tier.passes} 道{tier.distinctTypes ? '不同题型的题' : ''}算掌握
-                  </span>
-                </h2>
-                <ul className="divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200/80 bg-white">
-                  {kps.map((kp) => {
-                    const p = round?.progress[kp.id];
-                    const on = kp.id === selectedId;
-                    return (
-                      <li key={kp.id}>
-                        <a
-                          href={formatRoute({ name: 'kp', id: kp.id })}
-                          data-kp-row={kp.id}
-                          aria-current={on ? 'true' : undefined}
-                          className={cx('flex items-center gap-3 px-4 py-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600', on ? 'bg-indigo-50' : 'hover:bg-slate-50')}
-                        >
-                          <span aria-hidden className={cx('h-2.5 w-2.5 shrink-0 rounded-full', DOT[p?.status ?? 'UNSEEN'])} />
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-[15px] font-semibold leading-6 text-slate-900">{kp.title}</span>
-                            <span className="text-xs text-slate-500">
-                              {statusText(p)}
-                              {p?.errorCount ? <span className="ml-2 font-semibold text-rose-700">错 {p.errorCount} 次</span> : null}
-                              {freq?.[kp.id]?.count ? <span className="ml-2 text-amber-800">近三年考过</span> : null}
-                            </span>
-                          </span>
-                          <Icon name="next" className="h-4 w-4 text-slate-400" />
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
+
+      {group && !groupKnown ? (
+        <div className="mt-4">
+          <Empty title="找不到这个科目" icon="search" action={<a href={formatRoute({ name: 'kps' })} className="text-sm font-medium text-brand-ink hover:underline">看全部考点</a>}>
+            可能题库换过了。
+          </Empty>
         </div>
-      ) : (
-        <p className="rounded-2xl bg-white px-5 py-8 text-center text-sm leading-6 text-slate-500 ring-1 ring-slate-200/80">这一类现在没有考点。</p>
-      )}
+      ) : null}
+
+      <div className="mt-4">
+        {deck.kps.length === 0 ? (
+          <Empty title="这份题库还没有考点">先到「刷题」里换一份题库，或者导入自己的资料。</Empty>
+        ) : total === 0 ? (
+          <Empty
+            title={q ? '没有搜到这个考点' : '这一类现在没有考点'}
+            icon="search"
+            action={
+              <Button variant="secondary" onClick={reset}>
+                清除筛选和搜索
+              </Button>
+            }
+          >
+            {q ? `没有考点的名字里带「${query.trim()}」，换个词试试。` : '换一个筛选看看。'}
+          </Empty>
+        ) : (
+          <div className="space-y-3">
+            {rows.map((r, i) => {
+              if (filtering && !r.nodes.length) return null;
+              const open = isOpen(r);
+              const s = r.stage;
+              const panelId = `kps-group-${i}`;
+              const single = visible.length === 1;
+              return (
+                <section key={s.title} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card" data-kp-group={s.title}>
+                  {single ? null : (
+                    <h2>
+                      <button
+                        type="button"
+                        aria-expanded={open}
+                        aria-controls={panelId}
+                        onClick={() => setManual((m) => ({ ...m, [s.title]: !open }))}
+                        className="group flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-sunken/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:px-5"
+                      >
+                        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-ink">{s.title}</span>
+                        {filtering ? <Badge tone="brand">命中 {r.nodes.length}</Badge> : null}
+                        <span className="hidden w-24 sm:block">
+                          <ProgressBar done={s.done} total={s.total} tone={s.total > 0 && s.done >= s.total ? 'ok' : 'brand'} />
+                        </span>
+                        <span className="num shrink-0 text-[13px] text-ink-3">
+                          {s.done}/{s.total}
+                        </span>
+                        <Icon name="down" className={cx('h-4 w-4 shrink-0 text-ink-4 transition-transform duration-200', open ? 'rotate-180' : '')} />
+                      </button>
+                    </h2>
+                  )}
+                  {open ? (
+                    <ul id={panelId} className={cx('animate-fade divide-y divide-line', single ? '' : 'border-t border-line')}>
+                      {r.nodes.map((n) => (
+                        <li key={n.kp.id}>
+                          <KpRow node={n} progress={round?.progress[n.kp.id]} on={n.kp.id === selectedId} frequent={freq?.[n.kp.id]?.count ?? 0} />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 
+  const detail = selected ? (
+    <div key={selected.id} className="animate-rise">
+      <KpDetail
+        kp={selected}
+        deck={deck}
+        index={index}
+        progress={round?.progress[selected.id]}
+        node={stages.flatMap((s) => s.nodes).find((n) => n.kp.id === selected.id)}
+        now={now}
+        freq={freq?.[selected.id] ?? null}
+        backTo={stageOfSelected}
+        onPractice={() => onPractice(selected.id)}
+      />
+    </div>
+  ) : selectedId ? (
+    <div>
+      <BackLink href={formatRoute({ name: 'kps' })}>全部考点</BackLink>
+      <Empty title="找不到这个考点" icon="search" action={<a href={formatRoute({ name: 'kps' })} className="text-sm font-medium text-brand-ink hover:underline">回考点列表</a>}>
+        可能题库换过了。
+      </Empty>
+    </div>
+  ) : null;
+
   return (
-    <Page wide>
-      <div className="grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
+    <Page width={selectedId ? 'wide' : 'normal'}>
+      <div className={cx(selectedId ? 'grid gap-6 lg:grid-cols-[minmax(360px,420px)_minmax(0,1fr)] lg:items-start' : '')}>
         <div className={cx(selectedId ? 'hidden lg:block' : '')}>{list}</div>
-        <div className={cx(selectedId ? '' : 'hidden lg:block')}>
-          {selected ? (
-            <KpDetail kp={selected} deck={deck} index={index} progress={round?.progress[selected.id]} now={now} freq={freq?.[selected.id] ?? null} onPractice={() => onPractice(selected.id)} />
-          ) : (
-            <div className="rounded-2xl border-2 border-dashed border-slate-300 px-6 py-16 text-center text-sm leading-6 text-slate-500 lg:mt-[4.25rem]">
-              {selectedId ? '找不到这个考点，可能题库换过了。' : '选一个考点，看它的结论、导图和原文。'}
-              {selectedId ? (
-                <a href={formatRoute({ name: 'kps' })} className="mt-3 block font-medium text-indigo-700 hover:underline">
-                  回考点列表
-                </a>
-              ) : null}
-            </div>
-          )}
-        </div>
+        {selectedId ? <div className="scroll-thin lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:pr-1">{detail}</div> : null}
       </div>
     </Page>
   );
 }
 
-function KpDetail({ kp, deck, index, progress, now, freq, onPractice }: { kp: ContentKp; deck: ContentDeck; index: DeckIndex; progress: KpProgress | undefined; now: number; freq: KpFreq | null; onPractice: () => void }) {
+/** 列表里的一个考点 */
+function KpRow({ node, progress, on, frequent }: { node: JourneyNode; progress: KpProgress | undefined; on: boolean; frequent: number }) {
+  const { kp, state } = node;
+  const look = STATE_ICON[state];
+  return (
+    <a
+      href={formatRoute({ name: 'kp', id: kp.id })}
+      data-kp-row={kp.id}
+      data-state={state}
+      aria-current={on ? 'true' : undefined}
+      className={cx('group flex min-h-16 items-center gap-3 px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:px-5', on ? 'bg-brand-soft/70' : 'hover:bg-sunken/60')}
+    >
+      <span aria-hidden className={cx('flex h-8 w-8 shrink-0 items-center justify-center rounded-full', look.color)}>
+        <Icon name={look.icon} className="h-4 w-4" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={cx('block text-[15px] font-medium leading-6', on ? 'text-brand-ink' : 'text-ink')}>{kp.title}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs leading-5 text-ink-3">
+          <span>{statusText(progress)}</span>
+          {progress?.errorCount ? <span className="num font-medium text-bad-ink">错 {progress.errorCount} 次</span> : null}
+          {frequent ? <span className="num">近三年考过 {frequent} 题</span> : null}
+        </span>
+      </span>
+      {state === 'done' ? <Stars count={node.stars} size="sm" /> : null}
+      <Icon name="next" className="h-4 w-4 shrink-0 text-ink-4 transition-transform group-hover:translate-x-0.5" />
+    </a>
+  );
+}
+
+function Fact({ label, value, tone = 'text-ink' }: { label: string; value: string; tone?: string }) {
+  return (
+    <div className="rounded-xl bg-sunken/70 px-3.5 py-3">
+      <dt className="text-xs text-ink-3">{label}</dt>
+      <dd className={cx('num mt-0.5 text-[15px] font-semibold leading-6', tone)}>{value}</dd>
+    </div>
+  );
+}
+
+/** 考点精讲：结论、口诀、导图、法条原文，和这个考点现在学到哪了 */
+function KpDetail({ kp, deck, index, progress, node, now, freq, backTo, onPractice }: { kp: ContentKp; deck: ContentDeck; index: DeckIndex; progress: KpProgress | undefined; node: JourneyNode | undefined; now: number; freq: KpFreq | null; backTo: string | undefined; onPractice: () => void }) {
   const questions = deck.questions.filter((q) => q.primaryKpId === kp.id).length;
   const status = progress?.status ?? 'UNSEEN';
-  let recheck = '消灭以后开始';
+  const state: NodeState = node?.state ?? 'new';
+  const tier = index.tier.get(kp.tier);
+  let recheck = '掌握以后开始';
   if (progress?.confirmed) recheck = '查过关了';
   else if (status === 'MASTERED' && progress?.recheckDue != null) {
     const days = daysUntil(progress.recheckDue, now);
     recheck = days > 0 ? `${days} 天后` : '现在该查了';
   }
-  const facts: [string, string][] = [
-    ['这一轮', statusText(progress)],
-    ['累计答错', `${progress?.errorCount ?? 0} 次`],
-    ['题量', `${questions} 道`],
-    ['抽查', recheck],
-  ];
   return (
     <div data-kp-detail={kp.id}>
-      <a href={formatRoute({ name: 'kps' })} className="-ml-2 mb-2 inline-flex h-10 items-center gap-1 rounded-lg px-2 text-sm text-slate-600 hover:bg-slate-200/70 focus-visible:outline-2 focus-visible:outline-indigo-600 lg:hidden">
-        <Icon name="back" className="h-4 w-4" />
-        考点
-      </a>
-      <div className="mb-3 flex items-center gap-3 lg:mb-0 lg:h-[4.25rem] lg:items-end lg:pb-4">
-        <Badge tone={STATUS_TONE[status]}>{statusText(progress)}</Badge>
+      <div className="flex items-center justify-between gap-2">
+        <BackLink href={formatRoute(backTo ? { name: 'kps', group: backTo } : { name: 'kps' })} className="lg:hidden">
+          {backTo ?? '全部考点'}
+        </BackLink>
+        <a href={formatRoute(backTo ? { name: 'kps', group: backTo } : { name: 'kps' })} aria-label="关闭精讲" title="关闭精讲" className={cx('ml-auto hidden h-10 w-10 items-center justify-center rounded-xl text-ink-3 transition-colors hover:bg-sunken hover:text-ink lg:inline-flex', FOCUS)}>
+          <Icon name="close" />
+        </a>
+      </div>
+
+      <Card>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge tone={STATE_TONE[state]}>{statusText(progress)}</Badge>
+          {kp.group ? <Badge>{kp.group}</Badge> : null}
+          {tier ? <Badge>{tier.label}</Badge> : null}
+          {freq?.count ? <Badge tone="brand">近三年考过</Badge> : null}
+          {state === 'done' && node ? <Stars count={node.stars} size="sm" /> : null}
+          <span className="ml-auto">
+            <ReviewBadge review={kp.review} />
+          </span>
+        </div>
+        <h1 className="mt-2.5 text-[22px] font-bold leading-8 tracking-tight text-ink sm:text-2xl">{kp.title}</h1>
+        <div className="mt-4">
+          <KpBody kp={kp} nodeIds={[]} index={index} bare />
+        </div>
         {questions ? (
-          <Button size="sm" className="ml-auto" data-practice onClick={onPractice}>
-            <Icon name="play" className="h-4 w-4" />
-            {status === 'MASTERED' ? '再练一遍' : '挑战这一关'}
+          <Button size="lg" className="mt-5 w-full sm:w-auto sm:min-w-48" data-practice onClick={onPractice}>
+            <Icon name="play" filled className="h-4 w-4" />
+            {status === 'MASTERED' ? '再练一遍' : '练这个考点'}
           </Button>
         ) : null}
-      </div>
-      <Card>
-        <KpBody kp={kp} nodeIds={[]} index={index} />
       </Card>
-      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {facts.map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3">
-            <dt className="text-xs text-slate-500">{label}</dt>
-            <dd className="mt-1 text-[15px] font-semibold leading-6 text-slate-900">{value}</dd>
-          </div>
-        ))}
+
+      <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <Fact label="这一轮" value={STATUS_TEXT[status]} tone={state === 'done' ? 'text-ok-ink' : state === 'weak' ? 'text-bad-ink' : 'text-ink'} />
+        <Fact label="累计答错" value={`${progress?.errorCount ?? 0} 次`} tone={progress?.errorCount ? 'text-bad-ink' : 'text-ink'} />
+        <Fact label="题量" value={`${questions} 道`} />
+        <Fact label="下次抽查" value={recheck} />
       </dl>
+
       {freq ? (
-        <div data-kp-freq className="mt-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3">
-          <p className="text-xs text-slate-500">近三年考没考过</p>
-          <p className="mt-1 text-[15px] font-semibold leading-6 text-slate-900">{freq.count ? `样本里考过 ${freq.count} 题（${freq.years.join('、')} 年）` : '样本里没有出现'}</p>
-          <p className="mt-1 text-xs leading-5 text-slate-500">按这个考点绑定的法条，在考生回忆版样本里统计，由 AI 标注、没有经过人工核对。样本只有三年客观题的一部分：能说明考过，不能说明没考过。</p>
-        </div>
+        <Card className="mt-4" data-kp-freq>
+          <div className="flex flex-wrap items-center gap-2">
+            <Icon name="trend" className="h-[18px] w-[18px] text-ink-3" />
+            <h2 className="text-[15px] font-semibold text-ink">近三年考没考过</h2>
+            <Badge tone="warn">回忆版样本 · AI 标注</Badge>
+          </div>
+          <p className="num mt-2 text-[15px] font-medium leading-6 text-ink">{freq.count ? `样本里考过 ${freq.count} 题（${freq.years.join('、')} 年）` : '样本里没有出现'}</p>
+          <p className="mt-1 text-xs leading-5 text-ink-3">按这个考点绑定的法条，在考生回忆版样本里统计，由 AI 标注、没有经过人工核对。样本只有三年客观题的一部分：能说明考过，不能说明没考过。</p>
+        </Card>
       ) : null}
-      <p className="mt-4 px-1 text-xs leading-5 text-slate-500">这个考点的题会在闯关时按顺序出现，这里不列题目，免得提前看到答案。已经消灭的考点再练时答错了，会回到待消灭。</p>
+
+      <p className="mt-4 px-1 text-xs leading-5 text-ink-4">这里不列题目，免得提前看到答案。已经掌握的考点再练时答错了，会回到待掌握。</p>
     </div>
   );
 }

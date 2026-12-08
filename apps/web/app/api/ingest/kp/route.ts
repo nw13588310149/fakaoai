@@ -6,10 +6,11 @@
  *   审稿：带着答案和解析，让强模型按资料原文和现行法律挑错，挑出来的丢掉。
  * 资料只发给模型处理，服务端不保存；日志里只记字数、用量和丢了几道题。
  */
+import { userOf } from '@/lib/auth';
 import { applyAudit, applyVerification, auditMessages, kpMessages, parseKp, verifyMessages } from '@/lib/ingest';
 import { INGEST_LIMITS } from '@/lib/ingest-shared';
 import type { Dropped, GeneratedKp } from '@/lib/ingest-shared';
-import { AUDIT_MODEL, AUDIT_THINKING, chatJson, createDailyLimiter, fail, INGEST_MODEL, record, VERIFY_MODEL, whoOf } from '@/lib/server';
+import { AUDIT_MODEL, AUDIT_THINKING, chatJson, createDailyLimiter, fail, INGEST_MODEL, needLogin, record, VERIFY_MODEL, whoOf } from '@/lib/server';
 import { estimateCostYuan } from '@/lib/tutor';
 import type { Usage } from '@/lib/tutor';
 
@@ -19,6 +20,7 @@ export const runtime = 'nodejs';
 const limiter = createDailyLimiter(Math.max(1, Number(process.env.INGEST_DAILY_KPS) || 80));
 
 export async function POST(request: Request): Promise<Response> {
+  if (!userOf(request)) return needLogin();
   let title = '';
   let section = '';
   try {

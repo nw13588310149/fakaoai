@@ -1,110 +1,122 @@
+'use client';
+
 import type { ReactNode } from 'react';
-import type { Level } from '@/lib/profile';
+import { motion } from 'motion/react';
 import { formatRoute, tabOf } from '@/lib/route';
 import type { Route, Tab } from '@/lib/route';
-import { Badge, cx, Icon } from './ui';
+import { Badge, cx, FOCUS, Icon, Logo, Wordmark } from './ui';
 import type { IconName } from './ui';
 
 const TABS: { tab: Tab; label: string; icon: IconName; route: Route }[] = [
-  { tab: 'today', label: '闯关', icon: 'map', route: { name: 'today' } },
-  { tab: 'review', label: '复习', icon: 'review', route: { name: 'review' } },
-  { tab: 'library', label: '资料', icon: 'folder', route: { name: 'library' } },
+  { tab: 'today', label: '今日', icon: 'home', route: { name: 'today' } },
+  { tab: 'practice', label: '刷题', icon: 'practice', route: { name: 'practice' } },
+  { tab: 'review', label: '错题', icon: 'wrong', route: { name: 'review' } },
   { tab: 'me', label: '我的', icon: 'user', route: { name: 'me' } },
 ];
 
 interface ShellProps {
   route: Route;
+  /** 正在练的题库的名字，显示在电脑版边栏底部 */
   deckTitle: string;
+  /** 这一轮掌握了几个、一共几个考点（没有题库时是 null） */
+  progress: { done: number; total: number } | null;
   preview: boolean;
-  /** 「复习」上的数字：该抽查的考点数 */
+  /** 「错题」入口上的数字：到期该抽查的考点数 */
   due: number;
-  level: Level;
-  streak: number;
+  /** 顶部栏（搜索、提醒、账号），放在正文上方，往下滚时停在顶上 */
+  topbar?: ReactNode;
   children: ReactNode;
 }
 
 /**
- * 四个入口的外壳：手机上是底部的导航条，电脑上是左边的侧栏。刷题和抽查时不用它，整屏只留题目。
- * 入口都是普通链接（地址里 # 后面的部分），返回键、新标签页打开都照常能用。
+ * 导航外壳。电脑（宽屏）：左边一条边栏，四个入口，当前入口是朱砂红底；手机：底部四个入口。两种都有顶部栏（右上角是搜索、提醒、账号）。
+ * 答题时不用这个外壳（整屏，不显示导航）。
  */
-export function Shell({ route, deckTitle, preview, due, level, streak, children }: ShellProps) {
+export function Shell({ route, deckTitle, progress, preview, due, topbar, children }: ShellProps) {
   const current = tabOf(route);
   return (
-    <div className="lg:pl-64">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r-2 border-slate-200 bg-white px-4 py-6 lg:flex">
-        <a href={formatRoute({ name: 'today' })} className="flex items-center gap-3 rounded-2xl px-2 py-1 focus-visible:outline-2 focus-visible:outline-indigo-600">
-          <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-[0_3px_0_0_#3730a3]">
-            <Icon name="check" className="h-6 w-6" />
-          </span>
-          <span className="whitespace-nowrap text-xl font-extrabold tracking-tight text-slate-900">法考消盲</span>
+    <div className="min-h-dvh lg:pl-60">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line bg-surface px-4 py-6 lg:flex">
+        <a href={formatRoute({ name: 'today' })} className={cx('flex items-center gap-3 rounded-xl px-2 py-1', FOCUS)}>
+          <Logo size={38} />
+          <Wordmark size="md" />
         </a>
-        {preview ? (
-          <p className="mt-2 px-2">
-            <Badge tone="amber">内部试用</Badge>
-          </p>
-        ) : null}
-        <nav className="mt-7 space-y-1.5" aria-label="主导航">
+
+        <nav className="mt-8 space-y-1.5" aria-label="主导航">
           {TABS.map((t) => {
             const on = current === t.tab;
             return (
               <a
                 key={t.tab}
                 href={formatRoute(t.route)}
+                data-nav={t.tab}
                 aria-current={on ? 'page' : undefined}
-                className={cx(
-                  'flex h-12 items-center gap-3 rounded-2xl px-3 text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-indigo-600',
-                  on ? 'bg-indigo-50 text-indigo-700 ring-2 ring-inset ring-indigo-200' : 'text-slate-600 hover:bg-slate-100',
-                )}
+                className={cx('relative flex h-11 items-center gap-3 rounded-xl px-3.5 text-[15px] font-medium transition-colors', FOCUS, on ? 'text-brand-fg' : 'text-ink-2 hover:bg-sunken hover:text-ink')}
               >
-                <Icon name={t.icon} className="h-6 w-6" />
-                <span className="flex-1">{t.label}</span>
-                {t.tab === 'review' && due > 0 ? <span className="rounded-full bg-amber-400 px-2 text-xs font-extrabold leading-5 text-slate-950">{due}</span> : null}
+                {on ? <motion.span layoutId="side-nav" transition={{ type: 'spring', stiffness: 480, damping: 38 }} className="pointer-events-none absolute inset-0 rounded-xl bg-brand shadow-cta" /> : null}
+                <Icon name={t.icon} className="relative" />
+                <span className="relative flex-1">{t.label}</span>
+                {t.tab === 'review' && due > 0 ? (
+                  <span aria-label={`${due} 个考点该复习了`} className={cx('num relative flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold', on ? 'bg-white/25 text-white' : 'bg-brand text-white')}>
+                    {due}
+                  </span>
+                ) : null}
               </a>
             );
           })}
         </nav>
-        <div className="mt-auto space-y-2">
-          <a href={formatRoute({ name: 'me' })} className="flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-3 ring-1 ring-inset ring-slate-200 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-extrabold text-white">{level.level}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-bold text-slate-900">{level.title}</span>
-              <span className="flex items-center gap-1 text-xs text-slate-500">
-                <Icon name="flame" className={cx('h-3.5 w-3.5', streak ? 'text-orange-500' : 'text-slate-300')} />
-                连续 {streak} 天
-              </span>
-            </span>
-          </a>
+
+        <div className="mt-auto space-y-3">
+          {preview ? <Badge tone="warn">内部试用</Badge> : null}
           {deckTitle ? (
-            <a href={formatRoute({ name: 'library' })} className="block rounded-2xl px-3 py-2 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600">
-              <span className="block text-xs text-slate-500">正在闯</span>
-              <span className="mt-0.5 block truncate text-sm font-semibold text-slate-800">{deckTitle}</span>
+            <a href={formatRoute({ name: 'library' })} className={cx('group block rounded-xl border border-line px-3.5 py-3 transition-colors hover:border-line-strong hover:bg-sunken/60', FOCUS)}>
+              <span className="flex items-center justify-between text-xs text-ink-3">
+                正在练的题库
+                <Icon name="next" className="h-3.5 w-3.5 text-ink-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <span className="mt-0.5 block truncate text-sm font-semibold text-ink">{deckTitle}</span>
+              {progress && progress.total > 0 ? (
+                <span className="mt-2 flex items-center gap-2">
+                  <span className="h-1 flex-1 overflow-hidden rounded-full bg-sunken">
+                    <span className="block h-full rounded-full bg-brand transition-[width] duration-700" style={{ width: `${Math.min(100, (progress.done / progress.total) * 100)}%` }} />
+                  </span>
+                  <span className="num text-[11px] text-ink-3">
+                    {progress.done}/{progress.total}
+                  </span>
+                </span>
+              ) : null}
             </a>
           ) : null}
         </div>
       </aside>
 
-      <div className="pb-24 lg:pb-0">{children}</div>
+      <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+        {topbar}
+        {children}
+      </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-slate-200 bg-white/95 backdrop-blur lg:hidden" aria-label="主导航" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <ul className="mx-auto grid h-16 max-w-2xl grid-cols-4">
+      <nav aria-label="主导航" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur-sm lg:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <ul className="mx-auto grid max-w-lg grid-cols-4">
           {TABS.map((t) => {
             const on = current === t.tab;
             return (
               <li key={t.tab}>
                 <a
                   href={formatRoute(t.route)}
+                  data-nav={t.tab}
                   aria-current={on ? 'page' : undefined}
-                  className={cx('relative flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600', on ? 'text-indigo-700' : 'text-slate-400')}
+                  className={cx('relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand', on ? 'text-brand' : 'text-ink-3')}
                 >
-                  <span className={cx('flex h-8 w-14 items-center justify-center rounded-full transition-colors', on ? 'bg-indigo-100' : '')}>
-                    <Icon name={t.icon} className="h-6 w-6" />
+                  {on ? <motion.span layoutId="tab-nav" transition={{ type: 'spring', stiffness: 520, damping: 40 }} className="pointer-events-none absolute top-0 h-0.5 w-8 rounded-full bg-brand" /> : null}
+                  <span className="relative">
+                    <Icon name={t.icon} className={cx('h-[22px] w-[22px] transition-transform', on ? 'scale-105' : '')} />
+                    {t.tab === 'review' && due > 0 ? (
+                      <span aria-label={`${due} 个考点该复习了`} className="num absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-surface">
+                        {due}
+                      </span>
+                    ) : null}
                   </span>
-                  {t.label}
-                  {t.tab === 'review' && due > 0 ? (
-                    <span aria-label={`${due} 个考点该抽查了`} className="absolute right-[calc(50%-26px)] top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-extrabold leading-none text-slate-950 ring-2 ring-white">
-                      {due}
-                    </span>
-                  ) : null}
+                  <span>{t.label}</span>
                 </a>
               </li>
             );
