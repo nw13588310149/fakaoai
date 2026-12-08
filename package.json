@@ -6,7 +6,16 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "node --test packages/core/test/engine.test.ts packages/content/test/content.test.ts"
+    "test": "node --test packages/core/test/engine.test.ts packages/content/test/content.test.ts apps/web/test/logic.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @fakao/web",
+    "trial": "node apps/web/scripts/trial.mjs",
+    "dev": "npm run dev -w @fakao/web",
+    "build": "npm run build -w @fakao/web",
+    "start": "npm run start -w @fakao/web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
   },
   "engines": {
     "node": ">=24"

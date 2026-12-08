@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  /* 只用系统字体：不从外网加载字体，国内打开不会卡 */
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+html {
+  background: #f4f6fb;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: #f4f6fb;
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

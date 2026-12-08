@@ -1,0 +1,25 @@
+{
+  "name": "@fakao/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "网页：手机和电脑共用一套响应式界面。刷题规则全部来自 @fakao/core，这里只管显示和存进度。",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fakao/content": "*",
+    "@fakao/core": "*",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5"
+  }
+}
