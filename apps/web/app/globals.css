@@ -142,7 +142,8 @@
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.force-dark {
   color-scheme: dark;
   --color-paper: #0e0f12;
   --color-surface: #17181c;
@@ -329,6 +330,63 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * 登录页的入场（只在登录页用）：背景先从黑里慢慢显出来，再依次出品牌、标题、说明和要点、表单。
+ * 每个元素用 --d 定自己晚多少毫秒出场。动画做完后元素上不留 transform（用 backwards，理由见 .mygw/MEMORY.md）。
+ * .force-dark（在上面深色变量那一段）：登录页的背景是深色的视频，所以不管用户选的是什么主题，这一页里的组件都用深色配色。
+ */
+@keyframes login-reveal {
+  from { opacity: 0; transform: scale(1.07); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes login-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes login-line {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+@keyframes login-card {
+  from { opacity: 0; transform: translateY(30px) scale(0.985); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes login-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.login-reveal {
+  animation: login-reveal 2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.login-up {
+  animation: login-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.login-line {
+  display: block;
+  animation: login-line 0.95s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.login-card {
+  animation: login-card 0.95s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.login-rule {
+  transform-origin: left center;
+  animation: login-rule 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+/* 系统开了「减少动态效果」：不做入场，内容直接在那里（不然每个元素还要先等完自己的 --d 才出现） */
+@media (prefers-reduced-motion: reduce) {
+  .login-reveal,
+  .login-up,
+  .login-line,
+  .login-card,
+  .login-rule {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
