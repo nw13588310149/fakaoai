@@ -5,7 +5,7 @@
  * 公共题库：模型能看到的材料按题号从服务端的题库里取，没审过的题在不开内部试用时问不到。
  * 考生自己的题库：服务端没有，由浏览器把这道题和它的考点带来（context），过校验后才用。
  */
-import { deck } from '@/lib/deck';
+import { findQuestion } from '@/lib/decks';
 import { createDailyLimiter, fail, MODEL_BASE, record, TUTOR_MODEL, upstreamMessage, whoOf } from '@/lib/server';
 import { buildTutorMessages, createSseParser, estimateCostYuan, parseInlineContext, sanitizeHistory, TUTOR_LIMITS } from '@/lib/tutor';
 import type { Usage } from '@/lib/tutor';
@@ -49,9 +49,9 @@ export async function POST(request: Request): Promise<Response> {
 
   const inline = body.context === undefined ? null : parseInlineContext(body.context);
   if (body.context !== undefined && !inline) return fail(400, 'bad_context', '这道题的内容不完整，没法追问。');
-  const material = inline ?? { deck, question: deck.questions.find((q) => q.id === body.questionId) };
+  const material = inline ?? findQuestion(body.deckId, body.questionId);
+  if (!material) return fail(404, 'no_question', '找不到这道题。');
   const question = material.question;
-  if (!question) return fail(404, 'no_question', '找不到这道题。');
   const selected = Array.isArray(body.selected)
     ? body.selected.filter((id): id is string => typeof id === 'string' && question.options.some((o) => o.id === id))
     : [];
@@ -117,7 +117,7 @@ export async function POST(request: Request): Promise<Response> {
           await record('tutor-log.jsonl', {
             at: now.toISOString(),
             who,
-            deck: inline ? 'private' : deck.id,
+            deck: inline ? 'private' : 'id' in material.deck ? material.deck.id : '',
             questionId: question.id,
             kpId: question.primaryKpId,
             model: TUTOR_MODEL,

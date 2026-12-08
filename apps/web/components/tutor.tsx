@@ -33,6 +33,8 @@ const SUGGEST_WRONG = ['我为什么错了？', '这几个选项怎么区分？'
 const SUGGEST_RIGHT = ['有没有容易混的情形？', '举个生活里的例子', '这个考点怎么记？'];
 
 interface TutorProps {
+  /** 公共题库的编号：服务端按它和题号找题 */
+  deckId: string;
   questionId: string;
   selected: string[];
   guessed: boolean;
@@ -42,7 +44,7 @@ interface TutorProps {
 }
 
 /** 答完一道题以后的 AI 追问。模型只看得到这道题、它的考点和原文，回答标明是 AI 生成的 */
-export function Tutor({ questionId, selected, guessed, wrong, context }: TutorProps) {
+export function Tutor({ deckId, questionId, selected, guessed, wrong, context }: TutorProps) {
   const [status, setStatus] = useState<TutorStatus | null | undefined>(undefined);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -77,7 +79,7 @@ export function Tutor({ questionId, selected, guessed, wrong, context }: TutorPr
       const res = await fetch('/api/tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ questionId, selected, guessed, history, question, context }),
+        body: JSON.stringify({ deckId, questionId, selected, guessed, history, question, context }),
         signal: controller.signal,
       });
       if (!res.ok || !res.body) {

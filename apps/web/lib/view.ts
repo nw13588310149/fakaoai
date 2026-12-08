@@ -1,9 +1,17 @@
 import type { Event } from '@fakao/core';
+import type { Gain } from './profile.ts';
+
+/**
+ * 一局是哪一种：
+ *   round 正常闯关，引擎决定下一道出什么；
+ *   recheck 隔天抽查，到期的考点一个一个来；
+ *   practice 在地图上点了某一关「挑战这一关」，只出这个考点的题（过没过关还是引擎算）。
+ */
+export type RunKind = 'round' | 'recheck' | 'practice';
 
 /** 交卷以后要显示的东西 */
 export interface Feedback {
-  /** round = 正常刷题；recheck = 隔天抽查 */
-  kind: 'round' | 'recheck';
+  kind: RunKind;
   questionId: string;
   kpId: string;
   selected: string[];
@@ -15,22 +23,44 @@ export interface Feedback {
   events: Event[];
   /** 抽查的结果：过没过、下次什么时候查 */
   recheck?: { ok: boolean; nextDue?: number };
+  /** 这一题拿到的经验值、连对数、这个考点现在几颗星 */
+  gain: Gain;
+  combo: number;
+  stars: number;
 }
 
-export type QuestionReason = 'retry' | 'verify' | 'new' | 'squeeze' | 'recheck';
+export type QuestionReason = 'retry' | 'verify' | 'new' | 'squeeze' | 'recheck' | 'practice';
 
-/** 刷题和抽查时屏幕上是哪一步（地址是 #/play 或 #/recheck 时才有） */
+/** 一局的战绩：边答边记，结算页用 */
+export interface RunStats {
+  kind: RunKind;
+  /** 专练的是哪一关 */
+  kpId?: string;
+  /** 每道题的结果，按顺序 */
+  results: ('right' | 'guess' | 'wrong')[];
+  mastered: number;
+  xp: number;
+  bestCombo: number;
+  /** 开局时的总经验值：结算页从这里涨到现在 */
+  xpBefore: number;
+  /** 这一局新拿到的成就编号 */
+  badges: string[];
+}
+
+export const newRun = (kind: RunKind, xpBefore: number, kpId?: string): RunStats => ({ kind, kpId, results: [], mastered: 0, xp: 0, bestCombo: 0, xpBefore, badges: [] });
+
+/** 刷题时屏幕上是哪一步（地址是 #/play 或 #/recheck 时才有） */
 export type PlayView =
-  | { name: 'question'; kind: 'round' | 'recheck'; questionId: string; kpId: string; reason: QuestionReason }
+  | { name: 'question'; kind: RunKind; questionId: string; kpId: string; reason: QuestionReason }
   | { name: 'feedback'; fb: Feedback }
-  | { name: 'sessionEnd'; why: 'parked' | 'length' }
+  /** 一局结束的结算。why：length 做满了 / parked 剩下的考点这一局都错了两次 / done 抽查或专练做完了 */
+  | { name: 'summary'; why: 'length' | 'parked' | 'done' }
   | { name: 'cleared' };
 
-/** 这一步是刷题还是抽查 */
-export function kindOf(view: PlayView): 'round' | 'recheck' {
-  if (view.name === 'question') return view.kind;
-  if (view.name === 'feedback') return view.fb.kind;
-  return 'round';
+/** 这一步是闯关还是抽查（决定地址是 #/play 还是 #/recheck）。结算页和清零页跟着这一局走 */
+export function routeKindOf(view: PlayView, run: RunStats | null): 'round' | 'recheck' {
+  const kind = view.name === 'question' ? view.kind : view.name === 'feedback' ? view.fb.kind : (run?.kind ?? 'round');
+  return kind === 'recheck' ? 'recheck' : 'round';
 }
 
 /** 报错的原因 */

@@ -8,10 +8,12 @@ import { applyBackup, deletePrivateDeck, listPrivateDecks, makeBackup, parseBack
 import { buildDemo } from '../lib/demo.ts';
 import { assembleDeck } from '../lib/ingest-shared.ts';
 import { filterKps, nodeText, removeQuestion } from '../lib/logic.ts';
+import { applyAnswer, emptyProfile, gainFor, loadProfile, saveProfile } from '../lib/profile.ts';
 import { DEFAULT_SETTINGS, loadActiveDeckId, loadSettings, localProgressStore, parseSaved, parseSettings, saveActiveDeckId } from '../lib/progress-store.ts';
 import type { Saved } from '../lib/progress-store.ts';
 import { formatRoute, parseRoute, tabOf } from '../lib/route.ts';
 import type { Route } from '../lib/route.ts';
+import { addWrong, loadWrongBook, saveWrongBook } from '../lib/wrong-book.ts';
 
 const deck = sample as unknown as ContentDeck;
 const T0 = Date.UTC(2026, 11, 8, 12);
@@ -62,22 +64,26 @@ const myDeck = (now = T0): ContentDeck =>
     now,
   );
 
-test('页面地址：解析和生成对得上，不认识的地址回到「今天」', () => {
-  const routes: Route[] = [{ name: 'today' }, { name: 'kps' }, { name: 'kp', id: 'ke-chexiao' }, { name: 'kp', id: '带 空格/斜杠' }, { name: 'library' }, { name: 'import' }, { name: 'me' }, { name: 'play' }, { name: 'recheck' }];
+test('页面地址：解析和生成对得上，不认识的地址回到地图', () => {
+  const routes: Route[] = [{ name: 'today' }, { name: 'kps' }, { name: 'kp', id: 'ke-chexiao' }, { name: 'kp', id: '带 空格/斜杠' }, { name: 'review' }, { name: 'library' }, { name: 'import' }, { name: 'me' }, { name: 'play' }, { name: 'recheck' }];
   for (const route of routes) assert.deepEqual(parseRoute(formatRoute(route)), route);
   assert.deepEqual(parseRoute(''), { name: 'today' });
   assert.deepEqual(parseRoute('#/没有这一页'), { name: 'today' });
   assert.deepEqual(parseRoute('#/kp'), { name: 'kps' }, '没写是哪个考点就回列表');
   assert.deepEqual(parseRoute('#/kp/%E0%A4%A'), { name: 'kp', id: '%E0%A4%A' }, '编码坏了也不报错');
-  assert.equal(tabOf({ name: 'kp', id: 'x' }), 'kps');
+  assert.equal(tabOf({ name: 'kp', id: 'x' }), 'today', '考点列表和详情是地图的另一种看法');
+  assert.equal(tabOf({ name: 'review' }), 'review');
   assert.equal(tabOf({ name: 'import' }), 'library');
   assert.equal(tabOf({ name: 'play' }), null, '刷题时不显示导航');
 });
 
 test('设置和进度：来路不明的数据要检查过才用', () => {
   assert.deepEqual(parseSettings(null), DEFAULT_SETTINGS);
-  assert.deepEqual(parseSettings({ sessionSize: 5 }), { sessionSize: 5 });
-  assert.deepEqual(parseSettings({ sessionSize: 7 }), DEFAULT_SETTINGS, '只认给出的几个档');
+  assert.deepEqual(parseSettings({ sessionSize: 5 }), { ...DEFAULT_SETTINGS, sessionSize: 5 }, '老版本存的设置只有一局题数，其余用默认值');
+  assert.deepEqual(parseSettings({ sessionSize: 7, dailyGoal: 45 }), DEFAULT_SETTINGS, '只认给出的几个档');
+  assert.deepEqual(parseSettings({ sessionSize: 12, dailyGoal: 100, sound: false, haptics: false, examDate: '2027-09-18', onboarded: true }), { sessionSize: 12, dailyGoal: 100, sound: false, haptics: false, examDate: '2027-09-18', onboarded: true });
+  assert.equal(parseSettings({ examDate: '明年九月' }).examDate, null);
+  assert.equal(parseSettings({ onboarded: 'yes' }).onboarded, false);
 
   const saved: Saved = { v: 1, deckId: deck.id, round: startRound(deck, deck.tiers), clockOffset: 0 };
   assert.deepEqual(parseSaved(JSON.parse(JSON.stringify(saved)), deck.id), saved);
@@ -150,7 +156,7 @@ test('自己的题库：只收合规的私有题库，存得进、读得出、�
   assert.equal(localProgressStore.load(mine.id), null, '进度跟着题库一起删');
 });
 
-test('备份：导出再导入，题库、进度、设置都回来；不认识的文件不收', () => {
+test('备份：导出再导入，题库、进度、错题本、学习档案、设置都回来；不认识的文件不收', () => {
   stored.clear();
   const mine = myDeck();
   savePrivateDeck(mine);
@@ -159,10 +165,18 @@ test('备份：导出再导入，题库、进度、设置都回来；不认识�
   const myProgress: Saved = { v: 1, deckId: mine.id, round: startRound(mine, mine.tiers), clockOffset: 0 };
   localProgressStore.save(publicProgress);
   localProgressStore.save(myProgress);
+  const outcome = { correct: true, guessed: false, mastered: true, recheckOk: false, cleared: false, combo: 1 };
+  const profile = applyAnswer(emptyProfile(), outcome, gainFor(outcome), T0);
+  saveProfile(profile);
+  const book = addWrong([], { q: deck.questions[0].id, kp: deck.questions[0].primaryKpId, at: T0, selected: ['A'] });
+  saveWrongBook(deck.id, book);
+  const settings = { ...DEFAULT_SETTINGS, sessionSize: 12, dailyGoal: 100, onboarded: true };
 
-  const backup = makeBackup(new Date(T0), { sessionSize: 12 }, mine.id, [deck.id, mine.id, '没有进度的题库']);
+  const backup = makeBackup(new Date(T0), settings, mine.id, [deck.id, mine.id, '没有进度的题库']);
   assert.equal(backup.decks.length, 1, '只带自己的题库，公共题库不导出');
   assert.equal(backup.progress.length, 2);
+  assert.equal(backup.profile.xp, 30);
+  assert.deepEqual(Object.keys(backup.wrong), [deck.id]);
 
   const parsed = parseBackup(JSON.parse(JSON.stringify(backup)));
   assert.ok(parsed);
@@ -171,8 +185,15 @@ test('备份：导出再导入，题库、进度、设置都回来；不认识�
   assert.deepEqual(listPrivateDecks(), [mine]);
   assert.deepEqual(localProgressStore.load(deck.id), publicProgress);
   assert.deepEqual(localProgressStore.load(mine.id), myProgress);
-  assert.deepEqual(loadSettings(), { sessionSize: 12 });
+  assert.deepEqual(loadSettings(), settings);
   assert.equal(loadActiveDeckId(), mine.id);
+  assert.deepEqual(loadProfile(), profile);
+  assert.deepEqual(loadWrongBook(deck.id), book);
+
+  /* 0.2 版导出的备份没有档案和错题本，设置也只有一局题数：照样能导 */
+  const old = parseBackup({ app: 'fakao', v: 1, exportedAt: '2026-12-01T00:00:00.000Z', settings: { sessionSize: 5 }, active: null, decks: [mine], progress: [myProgress] });
+  assert.ok(old);
+  assert.deepEqual([old.profile.xp, Object.keys(old.wrong).length, old.settings.sessionSize, old.settings.dailyGoal], [0, 0, 5, DEFAULT_SETTINGS.dailyGoal]);
 
   assert.equal(parseBackup({ app: '别的应用', v: 1 }), null);
   assert.equal(parseBackup({ app: 'fakao', v: 9 }), null);
@@ -187,5 +208,14 @@ test('演示状态：消灭一个考点的那一屏', () => {
   assert.ok(mastered?.view?.name === 'feedback');
   assert.equal(mastered.view.fb.correct, true);
   assert.ok(mastered.view.fb.events.some((e) => e.kind === 'mastered'));
+  assert.equal(mastered.view.fb.stars, 1, '消灭了拿一颗星');
+  assert.ok(mastered.view.fb.gain.parts.some((p) => p.label === '消灭考点'));
   assert.equal(buildDemo('home', deck, T0)?.view, null, '不在刷题页的演示不带刷题步骤');
+
+  const session = buildDemo('session', deck, T0);
+  assert.deepEqual(session?.view, { name: 'summary', why: 'length' });
+  assert.equal(session.run.results.length, 8);
+  assert.equal(session.run.results[1], 'wrong', '演示里第二道故意答错');
+  assert.equal(session.profile.xp, session.run.xp, '档案里的经验值就是这一局拿的');
+  assert.equal(session.profile.totals.answered, 8);
 });

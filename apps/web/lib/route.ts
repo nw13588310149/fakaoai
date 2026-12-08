@@ -1,9 +1,13 @@
 /* 页面地址：用地址里 # 后面的部分区分页面（#/kps、#/kp/编号 ……）。数据都在浏览器里，这样不用请求服务器，返回键也能用。 */
 
 export type Route =
+  /** 闯关地图（首页） */
   | { name: 'today' }
+  /** 考点列表和考点详情 */
   | { name: 'kps' }
   | { name: 'kp'; id: string }
+  /** 复习：该抽查的、薄弱的考点、错题本 */
+  | { name: 'review' }
   | { name: 'library' }
   | { name: 'import' }
   /** 法条库：没有 id 是法律列表，有 id 是某一部法 */
@@ -30,6 +34,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'kps' };
     case 'kp':
       return parts[1] ? { name: 'kp', id: parts[1] } : { name: 'kps' };
+    case 'review':
+      return { name: 'review' };
     case 'library':
       return { name: 'library' };
     case 'import':
@@ -54,15 +60,16 @@ export function formatRoute(route: Route): string {
   return `#/${route.name}`;
 }
 
-/** 底部导航的四个入口，以及每个页面算在哪个入口下面 */
-export type Tab = 'today' | 'kps' | 'library' | 'me';
+/** 导航的四个入口（闯关、复习、资料、我的），以及每个页面算在哪个入口下面 */
+export type Tab = 'today' | 'review' | 'library' | 'me';
 export function tabOf(route: Route): Tab | null {
   switch (route.name) {
     case 'today':
-      return 'today';
     case 'kps':
     case 'kp':
-      return 'kps';
+      return 'today';
+    case 'review':
+      return 'review';
     case 'library':
     case 'import':
     case 'law':

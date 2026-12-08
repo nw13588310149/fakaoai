@@ -10,7 +10,7 @@ import type { Saved } from '@/lib/progress-store';
 import type { KpFreq } from '@/lib/library';
 import { formatRoute } from '@/lib/route';
 import { KpBody } from './question';
-import { Badge, Card, Chip, cx, Empty, Icon, Page, PageTitle } from './ui';
+import { Badge, Button, buttonClass, Card, Chip, cx, Empty, Icon, Page, PageTitle } from './ui';
 import type { Tone } from './ui';
 
 const STATUS_TONE: Record<KpStatus, Tone> = {
@@ -48,16 +48,18 @@ interface KpsProps {
   selectedId: string | null;
   /** 考点编号 → 考频样本里考过几题、哪几年。没有统计（或者是自己的题库）是 null */
   freq: Record<string, KpFreq> | null;
+  /** 挑战这一关：只出这个考点的题 */
+  onPractice: (kpId: string) => void;
 }
 
-/** 考点页：电脑上左边列表、右边详情；手机上列表和详情各占一页 */
-export function Kps({ deck, index, saved, now, selectedId, freq }: KpsProps) {
+/** 考点页（地图的列表视图）：电脑上左边列表、右边详情；手机上列表和详情各占一页 */
+export function Kps({ deck, index, saved, now, selectedId, freq, onPractice }: KpsProps) {
   const [filter, setFilter] = useState<KpFilter>('all');
   if (!deck || !index) {
     return (
       <Page>
         <PageTitle title="考点" />
-        <Empty title="还没有题库">先到「资料」里导入自己的资料。</Empty>
+        <Empty title="还没有题库">先到「资料」里选一份题库，或者导入自己的资料。</Empty>
       </Page>
     );
   }
@@ -68,7 +70,16 @@ export function Kps({ deck, index, saved, now, selectedId, freq }: KpsProps) {
 
   const list = (
     <div>
-      <PageTitle title="考点" sub={`${deck.title} · ${deck.kps.length} 个考点，${deck.questions.length} 道题`} />
+      <PageTitle
+        title="考点"
+        sub={`${deck.title} · ${deck.kps.length} 个考点，${deck.questions.length} 道题`}
+        action={
+          <a href={formatRoute({ name: 'today' })} className={buttonClass('secondary', 'sm')}>
+            <Icon name="map" className="h-4 w-4" />
+            地图
+          </a>
+        }
+      />
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="筛选">
         {FILTERS.map((f) => (
           <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)}>
@@ -84,13 +95,13 @@ export function Kps({ deck, index, saved, now, selectedId, freq }: KpsProps) {
             if (!kps.length) return null;
             return (
               <section key={tier.id}>
-                <h2 className="mb-2 flex items-baseline gap-2 px-1 text-sm font-semibold text-slate-900">
+                <h2 className="mb-2 flex items-baseline gap-2 px-1 text-sm font-extrabold text-slate-900">
                   {tier.label}
                   <span className="text-xs font-normal text-slate-500">
                     确定地答对 {tier.passes} 道{tier.distinctTypes ? '不同题型的题' : ''}算掌握
                   </span>
                 </h2>
-                <ul className="divide-y divide-slate-200 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80">
+                <ul className="divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200/80 bg-white">
                   {kps.map((kp) => {
                     const p = round?.progress[kp.id];
                     const on = kp.id === selectedId;
@@ -104,7 +115,7 @@ export function Kps({ deck, index, saved, now, selectedId, freq }: KpsProps) {
                         >
                           <span aria-hidden className={cx('h-2.5 w-2.5 shrink-0 rounded-full', DOT[p?.status ?? 'UNSEEN'])} />
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[15px] leading-6 text-slate-900">{kp.title}</span>
+                            <span className="block text-[15px] font-semibold leading-6 text-slate-900">{kp.title}</span>
                             <span className="text-xs text-slate-500">
                               {statusText(p)}
                               {p?.errorCount ? <span className="ml-2 font-semibold text-rose-700">错 {p.errorCount} 次</span> : null}
@@ -133,7 +144,7 @@ export function Kps({ deck, index, saved, now, selectedId, freq }: KpsProps) {
         <div className={cx(selectedId ? 'hidden lg:block' : '')}>{list}</div>
         <div className={cx(selectedId ? '' : 'hidden lg:block')}>
           {selected ? (
-            <KpDetail kp={selected} deck={deck} index={index} progress={round?.progress[selected.id]} now={now} freq={freq?.[selected.id] ?? null} />
+            <KpDetail kp={selected} deck={deck} index={index} progress={round?.progress[selected.id]} now={now} freq={freq?.[selected.id] ?? null} onPractice={() => onPractice(selected.id)} />
           ) : (
             <div className="rounded-2xl border-2 border-dashed border-slate-300 px-6 py-16 text-center text-sm leading-6 text-slate-500 lg:mt-[4.25rem]">
               {selectedId ? '找不到这个考点，可能题库换过了。' : '选一个考点，看它的结论、导图和原文。'}
@@ -150,7 +161,7 @@ export function Kps({ deck, index, saved, now, selectedId, freq }: KpsProps) {
   );
 }
 
-function KpDetail({ kp, deck, index, progress, now, freq }: { kp: ContentKp; deck: ContentDeck; index: DeckIndex; progress: KpProgress | undefined; now: number; freq: KpFreq | null }) {
+function KpDetail({ kp, deck, index, progress, now, freq, onPractice }: { kp: ContentKp; deck: ContentDeck; index: DeckIndex; progress: KpProgress | undefined; now: number; freq: KpFreq | null; onPractice: () => void }) {
   const questions = deck.questions.filter((q) => q.primaryKpId === kp.id).length;
   const status = progress?.status ?? 'UNSEEN';
   let recheck = '消灭以后开始';
@@ -171,28 +182,34 @@ function KpDetail({ kp, deck, index, progress, now, freq }: { kp: ContentKp; dec
         <Icon name="back" className="h-4 w-4" />
         考点
       </a>
-      <div className="hidden h-[4.25rem] items-end pb-4 lg:flex">
+      <div className="mb-3 flex items-center gap-3 lg:mb-0 lg:h-[4.25rem] lg:items-end lg:pb-4">
         <Badge tone={STATUS_TONE[status]}>{statusText(progress)}</Badge>
+        {questions ? (
+          <Button size="sm" className="ml-auto" data-practice onClick={onPractice}>
+            <Icon name="play" className="h-4 w-4" />
+            {status === 'MASTERED' ? '再练一遍' : '挑战这一关'}
+          </Button>
+        ) : null}
       </div>
       <Card>
         <KpBody kp={kp} nodeIds={[]} index={index} />
       </Card>
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {facts.map(([label, value]) => (
-          <div key={label} className="rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200/80">
+          <div key={label} className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3">
             <dt className="text-xs text-slate-500">{label}</dt>
             <dd className="mt-1 text-[15px] font-semibold leading-6 text-slate-900">{value}</dd>
           </div>
         ))}
       </dl>
       {freq ? (
-        <div data-kp-freq className="mt-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200/80">
+        <div data-kp-freq className="mt-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3">
           <p className="text-xs text-slate-500">近三年考没考过</p>
           <p className="mt-1 text-[15px] font-semibold leading-6 text-slate-900">{freq.count ? `样本里考过 ${freq.count} 题（${freq.years.join('、')} 年）` : '样本里没有出现'}</p>
           <p className="mt-1 text-xs leading-5 text-slate-500">按这个考点绑定的法条，在考生回忆版样本里统计，由 AI 标注、没有经过人工核对。样本只有三年客观题的一部分：能说明考过，不能说明没考过。</p>
         </div>
       ) : null}
-      <p className="mt-4 px-1 text-xs leading-5 text-slate-500">这个考点的题会在刷题时按顺序出现，这里不列题目，免得提前看到答案。</p>
+      <p className="mt-4 px-1 text-xs leading-5 text-slate-500">这个考点的题会在闯关时按顺序出现，这里不列题目，免得提前看到答案。已经消灭的考点再练时答错了，会回到待消灭。</p>
     </div>
   );
 }

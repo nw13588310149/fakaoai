@@ -1,7 +1,8 @@
 /*
  * 只在服务端用：读项目根目录下的资料库 data/（法条原文、官方公布的考试信息、考频统计）。
  * 资料库的结构和来源见 docs/05-资料库交接说明.md 和 data/sources.json。这里只读，不改。
- * 回忆版真题（data/exams/）的题目文字不在这里读，也不发给浏览器：产品里只用它统计出来的「哪一年考了哪一条」（data/freq/）。
+ * 回忆版真题（data/exams/）的题目文字不在这里读：这里只用它统计出来的「哪一年考了哪一条」（data/freq/）。
+ * 整理成题库的那部分真题在 packages/content/decks/exam-recall.json，由 lib/decks.ts 按审核状态筛过再给浏览器。
  * 资料库不在（比如只拿到了代码）时，这些函数返回空，页面上对应的入口不显示。
  */
 import { readFileSync } from 'node:fs';
