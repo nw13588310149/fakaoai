@@ -1,0 +1,93 @@
+{
+  "updatedAt": "2026-12-08",
+  "about": "本文件是「fakao 资料库」的来源台账。每一份落盘资料都能在这里找到出处、抓取日期和可信度。项目约定：文档里的数字要挂出处，标明来源是官方、媒体还是机构宣传稿。",
+  "tierLegend": {
+    "A": "官方原文（司法部、全国人大、中国政府网、最高人民法院、最高人民检察院官网发布的文本）",
+    "B": "官方文本的政府/法院/检察院站点转载（内容为官方原文，载体不是首发机关）",
+    "C": "机构整理稿（培训机构、媒体、题库站、出版社商品页），可能有加工或错误",
+    "D": "考生回忆版（法考真题的唯一流通形态，官方从不公布，题干与答案均非官方）"
+  },
+  "statutes": [
+    { "id": "minfadian", "name": "中华人民共和国民法典", "articles": 1260, "url": "https://www.court.gov.cn/zixun/xiangqing/233181.html", "site": "最高人民法院网", "tier": "A", "version": "2021-01-01 施行" },
+    { "id": "xianfa", "name": "中华人民共和国宪法", "articles": 143, "url": "http://www.gov.cn/guoqing/2018-03/22/content_5276318.htm", "site": "中国政府网", "tier": "A", "version": "2018-03-11 修正" },
+    { "id": "xingfa", "name": "中华人民共和国刑法", "articles": 451, "url": "https://jyj.nmg.gov.cn/zwgk/xxgkml/xzgfxwj/gjflfggz/202109/t20210917_1887887.html", "site": "内蒙古自治区监狱管理局", "tier": "B", "version": "刑法修正案（十二）修正，2024-03-01 施行", "note": "第199条已被《刑法修正案（九）》删除，编号保留无内容，故 451 条为完整" },
+    { "id": "xingsufa", "name": "中华人民共和国刑事诉讼法", "articles": 308, "url": "http://www.kunmingjn.jcy.gov.cn/jwgk/jwzn/202011/t20201124_3053564.shtml", "site": "昆明市晋宁区人民检察院", "tier": "B", "version": "2018 修正" },
+    { "id": "minsufa", "name": "中华人民共和国民事诉讼法", "articles": 306, "url": "https://www.jxdy.gov.cn/dyxxxgk/c145432h/202512/84a38fa343af490d8d8050eb38902405.shtml", "site": "大余县人民政府", "tier": "B", "version": "2023-09-01 修正，2024-01-01 施行" },
+    { "id": "xingzhengsusong", "name": "中华人民共和国行政诉讼法", "articles": 103, "url": "http://www.spp.gov.cn/spp/fl/201802/t20180207_365256.shtml", "site": "最高人民检察院网", "tier": "A", "version": "2017 修正" },
+    { "id": "xingzhengchufa", "name": "中华人民共和国行政处罚法", "articles": 86, "url": "http://www.zhangzi.gov.cn/zzxxgk/zfxxgk/bmxxgk/xzfgzbm/gtzyj/zrgknr/CX/cxghlyxzcf/202401/t20240118_2857023.html", "site": "长子县人民政府", "tier": "B", "version": "2021-07-15 施行" },
+    { "id": "gongsifa", "name": "中华人民共和国公司法", "articles": 266, "url": "http://zjamr.zj.gov.cn/art/2024/8/6/art_1229810468_2526705.html", "site": "浙江省市场监督管理局", "tier": "B", "version": "2023-12-29 修订，2024-07-01 施行" },
+    { "id": "hetongbianjieshi", "name": "最高人民法院关于适用《民法典》合同编通则若干问题的解释", "articles": 69, "url": "https://www.court.gov.cn/zixun/xiangqing/419382.html", "site": "最高人民法院网", "tier": "A", "version": "法释〔2023〕13号，2023-12-05 施行" },
+    { "id": "danbaozhidu", "name": "最高人民法院关于适用《民法典》有关担保制度的解释", "articles": 71, "url": "https://www.huichang.gov.cn/hcxxxgk/hc2685/202311/383739fe274e4d128f4a82a847ce1695.shtml", "site": "会昌县人民政府", "tier": "B", "version": "法释〔2020〕28号，2021-01-01 施行" }
+  ],
+  "exams": {
+    "disclaimer": "法考真题官方从不公布（司法部公告明确「不公布试题及参考答案」），市面流通的全部是考生回忆版。本库真题一律标 tier D，题干、选项、答案都可能与原卷有出入，只能当语料，不能当权威答案。",
+    "years": {
+      "2024": {
+        "objective": { "count": 75, "tier": "D", "mainSources": ["https://m.163.com/dy/article/JCPNR6120530W1MT.html"], "sites": ["网易号（法考锦鲤）", "环球青藤 hqwx.com", "中国教育在线 eol.cn"], "note": "试卷一原文无答案；9月22日第2批次 40 题多数带答案与简析" },
+        "subjective": { "count": 0, "status": "未找到可用文本源", "tried": "微信公众号（壳页）、小红书（长图，不可提取）、renrendoc/人人文库（收费或 JS 渲染）、hqwx/eol 2024 主观题页（仅下载引流）" }
+      },
+      "2025": {
+        "objective": { "count": 85, "tier": "D", "mainSources": ["https://m.163.com/dy/article/K9H171QF0530W1MT.html"], "sites": ["网易号（法考锦鲤）", "环球青藤 hqwx.com"], "note": "9月13日 19 题 + 9月14日 22 题；另有 hqwx 卷一/卷二各若干题，原文无答案" },
+        "subjective": { "count": 6, "detail": "刑法 6 问、民综 9 问、理论法论述 1 题、商法 6 问、刑诉 6 问；行政法选做题未找到", "tier": "D", "sources": ["https://www.eol.cn/kaoshi/gwy/flzyzg/202609/t20260929_2778848.shtml", "https://www.hqwx.com/web_news/html/2026-7/17841826004854.html", "https://www.hqwx.com/web_news/html/2026-7/17840947403810.html"] }
+      },
+      "2026": {
+        "objective": { "count": 81, "tier": "D", "sites": ["环球青藤 hqwx.com", "中国教育在线 eol.cn"], "note": "第1批次（9月12日）与第2批次（9月13日）分科目页，大部分带【答案】+解析" },
+        "subjective": { "count": 1, "status": "只拿到各科设问要点，完整案情正文未获取", "tier": "D" }
+      }
+    }
+  },
+  "syllabus": {
+    "disclaimer": "《国家统一法律职业资格考试大纲》由司法部制定、法律出版社出版，正文为纸质书，无公开电子版。这里只有：官方出版消息、出版社公布的逐章目录（章级骨架）、官方公告的科目与题型分值。大纲正文的考点细目没有公开来源。",
+    "officialNotice": {
+      "2024": "未找到司法部/新华社通稿；出版信息来自法律出版社渠道（2024-05-13 正式出版）",
+      "2025": "http://sft.shandong.gov.cn/articles/ch04359/202505/975eea1a-6af8-4f06-ba0d-203d6f618462mobile.shtml",
+      "2026": "http://sft.shandong.gov.cn/articles/ch04359/202605/ab34da4a-1411-4b61-bf52-0c388744fbccmobile.shtml"
+    },
+    "tocSource": {
+      "2026": "https://detail.youzan.com/show/goods?alias=2x7rnuj1qz8nhps（法律出版社旗舰店商品页逐字目录）",
+      "note": "2024/2025 目录同样来自出版社渠道"
+    },
+    "examStructure": {
+      "objective": "两卷，每卷 100 题、150 分：单选 50 题×1 分，多选与不定项 50 题×2 分，总分 300 分",
+      "subjective": "一卷 180 分，240 分钟，考查 10 项（不含中国法律史、三国法）",
+      "paper1": "习近平法治思想、法理学、宪法、中国法律史、国际法、司法制度和法律职业道德、刑法、刑事诉讼法、行政法与行政诉讼法",
+      "paper2": "民法、知识产权法、商法、经济法、环境资源法、劳动与社会保障法、国际私法、国际经济法、民事诉讼法（含仲裁制度）",
+      "source": "司法部年度考试公告（2026 年第 6 号、2025 年第 4 号、2024 年第 4 号），三年表述逐字相同",
+      "sourceUrl2026": "http://www.moj.gov.cn/pub/sfbgw/zwxxgk/fdzdgknr/fdzdgknrtzwj/202606/t20260605_536058.html"
+    },
+    "scoreLines": {
+      "note": "三年四档线完全没变，逐年均有省级司法厅/司法局转载的司法部公告佐证，详见 .mygw/tasks/web/fakao-syllabus/syllabus-YYYY.md",
+      "objective": { "national": 180, "tibet": 140, "tier2": 150, "tier3": 160 },
+      "subjective": { "national": 108, "tibet": 85, "tier2": 90, "tier3": 95 }
+    },
+    "schedule": {
+      "2024": { "signup": "6/14–6/30", "objective": "9/21–22", "objectiveScore": "9/26", "subjective": "10/20" },
+      "2025": { "signup": "6/16–6/30", "objective": "9/13–14", "objectiveScore": "9/19", "subjective": "10/12" },
+      "2026": { "signup": "6/15–6/29", "objective": "9/12–13", "objectiveScore": "9/19", "subjective": "10/18" }
+    },
+    "missing": [
+      "三年大纲正文（考点细目）：纸质书，无公开电子版",
+      "官方分科分值：不存在。公告只给总分与题型分，机构估算互相矛盾，只能当参考",
+      "2024 年大纲的司法部/新华社出版通稿"
+    ]
+  },
+  "derived": [
+    {
+      "path": "data/freq/objective.json",
+      "what": "考频统计：2024–2026 年回忆版客观题逐题标注的学科、法律、条文号、考点名，以及按学科、按条文的汇总。不含题干和选项",
+      "from": "data/exams/2024.json、2025.json、2026.json（tier D），对照 data/law/*.json",
+      "how": "node scripts/tag-exams.mjs：模型（deepseek-flash）标注，条文对照过法条原文，没有人工核对",
+      "tier": "D",
+      "generatedAt": "2026-12-08",
+      "note": "只能说明「考过」，不能说明「没考过」：样本是三年约 600 道客观题里的 240 道。产品里只用这个文件，不用 data/exams/ 的题目文字"
+    }
+  ],
+  "failedSources": [
+    { "target": "国家法律法规数据库 flk.npc.gov.cn 全文下载", "status": "接口可用（搜索、元数据、细则），但正文文件 download_url 指向内网 OBS（flkoss.obs-bj2-internal.cucloud.cn），公网换 host 返回 403；hitDisplay 只回命中的零星段落", "kept": "保留作元数据与条文核对用，脚本 scripts/../.mygw/tasks/web/flk.js" },
+    { "target": "小红书真题帖", "status": "长图，OCR 不可提取" },
+    { "target": "renrendoc / 人人文库", "status": "收费或 JS 渲染" },
+    { "target": "微信公众号文章", "status": "返回 65 字壳页" },
+    { "target": "北大法宝 pkulaw / chinalawinfo", "status": "需登录，chinalawinfo 返回 567" },
+    { "target": "中国裁判文书网 wenshu.court.gov.cn", "status": "首页可达，检索需登录，未深入" }
+  ]
+}
