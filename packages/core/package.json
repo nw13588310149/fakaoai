@@ -1,0 +1,14 @@
+{
+  "name": "@fakao/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "刷题引擎：按选项归因、掌握判定、越刷越少的轮次、隔天抽查。没有任何依赖，不做读写和网络请求。",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "node --test test/engine.test.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

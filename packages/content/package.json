@@ -1,0 +1,14 @@
+{
+  "name": "@fakao/content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "内容格式和校验：题库的文字、导图、法条、审核状态，以及样本题库。没有第三方依赖，不做读写和网络请求。",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "node --test test/content.test.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

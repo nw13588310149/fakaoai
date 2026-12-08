@@ -1,0 +1,486 @@
+{
+  "id": "civil-general-sample",
+  "title": "民法典总则编（原创样本）",
+  "visibility": "public",
+  "lawVersion": "民法典（2021-01-01 起施行）",
+  "lawSources": [
+    {
+      "law": "民法典",
+      "version": "2020-05-28 通过，2021-01-01 起施行",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/233181.html",
+      "fetchedAt": "2026-12-08"
+    }
+  ],
+  "notes": "全部内容由 AI 按法条起草，还没有懂法考的人审过，只能内部试用。档位是临时填的，等真题考频统计出来再定。条文原文取自最高人民法院网 2020 年发布的全文，之后有没有修改待核实。",
+  "tiers": [
+    { "id": "must", "label": "必拿", "weight": 4, "passes": 2, "distinctTypes": true, "skippable": false },
+    { "id": "core", "label": "常考", "weight": 3, "passes": 2, "distinctTypes": false, "skippable": false },
+    { "id": "opt", "label": "选学", "weight": 2, "passes": 1, "distinctTypes": false, "skippable": true },
+    { "id": "skip", "label": "可放", "weight": 1, "passes": 1, "distinctTypes": false, "skippable": true }
+  ],
+  "kps": [
+    {
+      "id": "xianzhi-xingwei",
+      "tier": "must",
+      "title": "限制民事行为能力人实施的行为",
+      "summary": "限制民事行为能力人实施的纯获利益的行为、和年龄智力相适应的行为直接有效；其他行为要经法定代理人同意或者追认才有效。追认之前，相对人可以催告，善意相对人可以撤销。",
+      "mindmap": {
+        "id": "root",
+        "text": "限制民事行为能力人实施的行为",
+        "children": [
+          { "id": "n-who", "text": "谁是限制民事行为能力人：八周岁以上的未成年人；不能完全辨认自己行为的成年人" },
+          {
+            "id": "n-valid",
+            "text": "可以独立实施，直接有效",
+            "children": [
+              { "id": "n-benefit", "text": "纯获利益的行为" },
+              { "id": "n-fit", "text": "和年龄、智力、精神健康状况相适应的行为" }
+            ]
+          },
+          { "id": "n-pending", "text": "其他行为：经法定代理人同意或者追认后有效" },
+          { "id": "n-urge", "text": "相对人可以催告：三十日内追认，未作表示视为拒绝" },
+          { "id": "n-revoke", "text": "善意相对人可以撤销：在追认前，以通知方式" }
+        ]
+      },
+      "lawRefs": [
+        { "law": "民法典", "article": "第十八条", "text": "成年人为完全民事行为能力人，可以独立实施民事法律行为。\n十六周岁以上的未成年人，以自己的劳动收入为主要生活来源的，视为完全民事行为能力人。" },
+        { "law": "民法典", "article": "第十九条", "text": "八周岁以上的未成年人为限制民事行为能力人，实施民事法律行为由其法定代理人代理或者经其法定代理人同意、追认；但是，可以独立实施纯获利益的民事法律行为或者与其年龄、智力相适应的民事法律行为。" },
+        { "law": "民法典", "article": "第二十二条", "text": "不能完全辨认自己行为的成年人为限制民事行为能力人，实施民事法律行为由其法定代理人代理或者经其法定代理人同意、追认；但是，可以独立实施纯获利益的民事法律行为或者与其智力、精神健康状况相适应的民事法律行为。" },
+        { "law": "民法典", "article": "第一百四十四条", "text": "无民事行为能力人实施的民事法律行为无效。" },
+        { "law": "民法典", "article": "第一百四十五条", "text": "限制民事行为能力人实施的纯获利益的民事法律行为或者与其年龄、智力、精神健康状况相适应的民事法律行为有效；实施的其他民事法律行为经法定代理人同意或者追认后有效。\n相对人可以催告法定代理人自收到通知之日起三十日内予以追认。法定代理人未作表示的，视为拒绝追认。民事法律行为被追认前，善意相对人有撤销的权利。撤销应当以通知的方式作出。" }
+      ],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "ke-chexiao",
+      "tier": "must",
+      "title": "可撤销的民事法律行为",
+      "summary": "重大误解、受欺诈、受胁迫、显失公平的民事法律行为不是无效，而是可以请求人民法院或者仲裁机构撤销。第三人欺诈的，对方知道或者应当知道才能撤销；胁迫不管来自对方还是第三人，都能撤销。",
+      "mindmap": {
+        "id": "root",
+        "text": "可撤销的民事法律行为",
+        "children": [
+          { "id": "n-misunderstand", "text": "重大误解：行为人有权请求撤销" },
+          {
+            "id": "n-fraud",
+            "text": "欺诈",
+            "children": [
+              { "id": "n-fraud-party", "text": "对方欺诈：受欺诈方有权请求撤销" },
+              { "id": "n-fraud-third", "text": "第三人欺诈：对方知道或者应当知道的，受欺诈方才有权请求撤销" }
+            ]
+          },
+          { "id": "n-duress", "text": "胁迫：不管是对方还是第三人胁迫，受胁迫方都有权请求撤销" },
+          { "id": "n-unfair", "text": "显失公平：一方利用对方处于危困状态、缺乏判断能力等情形，行为成立时显失公平" },
+          { "id": "n-how", "text": "怎么撤销、撤销之后：请求人民法院或者仲裁机构撤销；被撤销后自始没有法律约束力" }
+        ]
+      },
+      "lawRefs": [
+        { "law": "民法典", "article": "第一百四十七条", "text": "基于重大误解实施的民事法律行为，行为人有权请求人民法院或者仲裁机构予以撤销。" },
+        { "law": "民法典", "article": "第一百四十八条", "text": "一方以欺诈手段，使对方在违背真实意思的情况下实施的民事法律行为，受欺诈方有权请求人民法院或者仲裁机构予以撤销。" },
+        { "law": "民法典", "article": "第一百四十九条", "text": "第三人实施欺诈行为，使一方在违背真实意思的情况下实施的民事法律行为，对方知道或者应当知道该欺诈行为的，受欺诈方有权请求人民法院或者仲裁机构予以撤销。" },
+        { "law": "民法典", "article": "第一百五十条", "text": "一方或者第三人以胁迫手段，使对方在违背真实意思的情况下实施的民事法律行为，受胁迫方有权请求人民法院或者仲裁机构予以撤销。" },
+        { "law": "民法典", "article": "第一百五十一条", "text": "一方利用对方处于危困状态、缺乏判断能力等情形，致使民事法律行为成立时显失公平的，受损害方有权请求人民法院或者仲裁机构予以撤销。" },
+        { "law": "民法典", "article": "第一百五十五条", "text": "无效的或者被撤销的民事法律行为自始没有法律约束力。" }
+      ],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "chexiaoquan-xiaomie",
+      "tier": "core",
+      "title": "撤销权的消灭",
+      "summary": "撤销权要在期限内行使：一般是知道或者应当知道撤销事由之日起一年，重大误解是九十日，受胁迫的从胁迫行为终止之日起一年；不管知不知道，行为发生之日起满五年也消灭。知道撤销事由后表示放弃的，同样消灭。",
+      "mindmap": {
+        "id": "root",
+        "text": "撤销权的消灭",
+        "children": [
+          { "id": "n-1y", "text": "一般情形：自知道或者应当知道撤销事由之日起一年" },
+          { "id": "n-90d", "text": "重大误解：自知道或者应当知道撤销事由之日起九十日" },
+          { "id": "n-duress", "text": "受胁迫：自胁迫行为终止之日起一年" },
+          { "id": "n-waive", "text": "知道撤销事由后，明确表示或者以自己的行为表明放弃" },
+          { "id": "n-5y", "text": "最长期限：自民事法律行为发生之日起五年" }
+        ]
+      },
+      "lawRefs": [{ "law": "民法典", "article": "第一百五十二条", "text": "有下列情形之一的，撤销权消灭：\n（一）当事人自知道或者应当知道撤销事由之日起一年内、重大误解的当事人自知道或者应当知道撤销事由之日起九十日内没有行使撤销权；\n（二）当事人受胁迫，自胁迫行为终止之日起一年内没有行使撤销权；\n（三）当事人知道撤销事由后明确表示或者以自己的行为表明放弃撤销权。\n当事人自民事法律行为发生之日起五年内没有行使撤销权的，撤销权消灭。" }],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "wuquan-daili",
+      "tier": "core",
+      "title": "无权代理",
+      "summary": "没有代理权、超越代理权或者代理权终止后仍然以被代理人名义实施的行为，未经被代理人追认，对被代理人不发生效力。相对人可以催告追认；善意相对人在追认前可以撤销，没被追认时可以要求行为人履行债务或者赔偿。",
+      "mindmap": {
+        "id": "root",
+        "text": "无权代理",
+        "children": [
+          { "id": "n-types", "text": "三种情形：没有代理权、超越代理权、代理权终止后" },
+          { "id": "n-effect", "text": "效力：未经被代理人追认，对被代理人不发生效力" },
+          { "id": "n-urge", "text": "相对人可以催告：三十日内追认，未作表示视为拒绝" },
+          { "id": "n-revoke", "text": "善意相对人可以撤销：在追认前，以通知方式" },
+          {
+            "id": "n-liability",
+            "text": "没有被追认时，行为人的责任",
+            "children": [
+              { "id": "n-good", "text": "相对人善意：可以请求行为人履行债务，或者请求赔偿；赔偿不超过被代理人追认时相对人所能获得的利益" },
+              { "id": "n-bad", "text": "相对人知道或者应当知道无权代理：相对人和行为人按各自的过错承担责任" }
+            ]
+          }
+        ]
+      },
+      "lawRefs": [
+        { "law": "民法典", "article": "第一百七十一条", "text": "行为人没有代理权、超越代理权或者代理权终止后，仍然实施代理行为，未经被代理人追认的，对被代理人不发生效力。\n相对人可以催告被代理人自收到通知之日起三十日内予以追认。被代理人未作表示的，视为拒绝追认。行为人实施的行为被追认前，善意相对人有撤销的权利。撤销应当以通知的方式作出。\n行为人实施的行为未被追认的，善意相对人有权请求行为人履行债务或者就其受到的损害请求行为人赔偿。但是，赔偿的范围不得超过被代理人追认时相对人所能获得的利益。\n相对人知道或者应当知道行为人无权代理的，相对人和行为人按照各自的过错承担责任。" },
+        { "law": "民法典", "article": "第一百七十二条", "text": "行为人没有代理权、超越代理权或者代理权终止后，仍然实施代理行为，相对人有理由相信行为人有代理权的，代理行为有效。" }
+      ],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "shixiao-zhongzhi-zhongduan",
+      "tier": "core",
+      "title": "诉讼时效的中止和中断",
+      "summary": "中止是暂停：时效期间最后六个月内出现不能行使请求权的障碍，时效停下来，障碍消除之日起满六个月才届满。中断是重来：提出履行请求、义务人同意履行、起诉或者申请仲裁，时效期间重新计算。",
+      "mindmap": {
+        "id": "root",
+        "text": "诉讼时效的中止和中断",
+        "children": [
+          {
+            "id": "n-suspend",
+            "text": "中止（暂停）",
+            "children": [
+              { "id": "n-suspend-when", "text": "时间：诉讼时效期间的最后六个月内" },
+              { "id": "n-suspend-cause", "text": "事由：不可抗力、没有法定代理人、继承人或者遗产管理人未确定、权利人被控制等障碍，不能行使请求权" },
+              { "id": "n-suspend-effect", "text": "后果：自中止时效的原因消除之日起满六个月，诉讼时效期间届满" }
+            ]
+          },
+          {
+            "id": "n-interrupt",
+            "text": "中断（重来）",
+            "children": [
+              { "id": "n-interrupt-cause", "text": "事由：权利人提出履行请求；义务人同意履行；提起诉讼或者申请仲裁；有同等效力的其他情形" },
+              { "id": "n-interrupt-effect", "text": "后果：从中断、有关程序终结时起，诉讼时效期间重新计算" }
+            ]
+          }
+        ]
+      },
+      "lawRefs": [
+        { "law": "民法典", "article": "第一百八十八条", "text": "向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。\n诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。但是，自权利受到损害之日起超过二十年的，人民法院不予保护，有特殊情况的，人民法院可以根据权利人的申请决定延长。" },
+        { "law": "民法典", "article": "第一百九十四条", "text": "在诉讼时效期间的最后六个月内，因下列障碍，不能行使请求权的，诉讼时效中止：\n（一）不可抗力；\n（二）无民事行为能力人或者限制民事行为能力人没有法定代理人，或者法定代理人死亡、丧失民事行为能力、丧失代理权；\n（三）继承开始后未确定继承人或者遗产管理人；\n（四）权利人被义务人或者其他人控制；\n（五）其他导致权利人不能行使请求权的障碍。\n自中止时效的原因消除之日起满六个月，诉讼时效期间届满。" },
+        { "law": "民法典", "article": "第一百九十五条", "text": "有下列情形之一的，诉讼时效中断，从中断、有关程序终结时起，诉讼时效期间重新计算：\n（一）权利人向义务人提出履行请求；\n（二）义务人同意履行义务；\n（三）权利人提起诉讼或者申请仲裁；\n（四）与提起诉讼或者申请仲裁具有同等效力的其他情形。" }
+      ],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "shixiao-jieman",
+      "tier": "opt",
+      "title": "诉讼时效届满的后果",
+      "summary": "诉讼时效届满，权利还在，只是义务人可以拒绝履行。人民法院不能主动适用时效；届满后义务人同意履行的不能再反悔，已经自愿履行的不能要回来。时效的期间不能约定，时效利益不能预先放弃。",
+      "mindmap": {
+        "id": "root",
+        "text": "诉讼时效届满的后果",
+        "children": [
+          { "id": "n-defense", "text": "义务人可以提出不履行义务的抗辩，权利本身没有消灭" },
+          { "id": "n-court", "text": "人民法院不得主动适用诉讼时效的规定" },
+          { "id": "n-agree", "text": "届满后义务人同意履行的，不得再以时效届满为由抗辩" },
+          { "id": "n-paid", "text": "义务人已经自愿履行的，不得请求返还" },
+          { "id": "n-fixed", "text": "期间、计算方法、中止和中断的事由由法律规定，当事人约定无效；预先放弃时效利益无效" }
+        ]
+      },
+      "lawRefs": [
+        { "law": "民法典", "article": "第一百九十二条", "text": "诉讼时效期间届满的，义务人可以提出不履行义务的抗辩。\n诉讼时效期间届满后，义务人同意履行的，不得以诉讼时效期间届满为由抗辩；义务人已经自愿履行的，不得请求返还。" },
+        { "law": "民法典", "article": "第一百九十三条", "text": "人民法院不得主动适用诉讼时效的规定。" },
+        { "law": "民法典", "article": "第一百九十七条", "text": "诉讼时效的期间、计算方法以及中止、中断的事由由法律规定，当事人约定无效。\n当事人对诉讼时效利益的预先放弃无效。" }
+      ],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "taier-liyi",
+      "tier": "skip",
+      "title": "胎儿利益保护",
+      "summary": "涉及遗产继承、接受赠与等胎儿利益保护的，胎儿视为具有民事权利能力；胎儿娩出时为死体的，民事权利能力自始不存在。",
+      "mindmap": {
+        "id": "root",
+        "text": "胎儿利益保护",
+        "children": [
+          { "id": "n-scope", "text": "范围：遗产继承、接受赠与等涉及胎儿利益保护的事项" },
+          { "id": "n-deemed", "text": "效果：胎儿视为具有民事权利能力" },
+          { "id": "n-stillborn", "text": "例外：娩出时为死体的，民事权利能力自始不存在" }
+        ]
+      },
+      "lawRefs": [
+        { "law": "民法典", "article": "第十三条", "text": "自然人从出生时起到死亡时止，具有民事权利能力，依法享有民事权利，承担民事义务。" },
+        { "law": "民法典", "article": "第十六条", "text": "涉及遗产继承、接受赠与等胎儿利益保护的，胎儿视为具有民事权利能力。但是，胎儿娩出时为死体的，其民事权利能力自始不存在。" }
+      ],
+      "source": { "kind": "statute" },
+      "review": { "status": "pending", "aiGenerated": true }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-xz-01",
+      "type": "single",
+      "primaryKpId": "xianzhi-xingwei",
+      "stem": "十五岁的初中生小张没有经过父母同意，在商场买了一台一万二千元的笔记本电脑。这笔交易和他的年龄、智力不相适应。关于这个买卖行为，下列哪一说法是正确的？",
+      "options": [
+        { "id": "A", "text": "有效，因为小张已满八周岁", "correct": false, "kpId": "xianzhi-xingwei", "nodeId": "n-who", "why": "八周岁以上的未成年人是限制民事行为能力人（第十九条），不能独立实施和年龄、智力不相适应的行为。" },
+        { "id": "B", "text": "无效，因为小张是未成年人", "correct": false, "kpId": "xianzhi-xingwei", "nodeId": "n-pending", "why": "当然无效的是无民事行为能力人实施的行为（第一百四十四条）。限制民事行为能力人实施的这类行为，经法定代理人同意或者追认后有效（第一百四十五条第一款）。" },
+        { "id": "C", "text": "经小张的法定代理人同意或者追认后有效", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-pending", "why": "第一百四十五条第一款：纯获利益、和年龄智力相适应以外的行为，经法定代理人同意或者追认后有效。" },
+        { "id": "D", "text": "在追认之前，商场不管是否知情，都有权撤销", "correct": false, "kpId": "xianzhi-xingwei", "nodeId": "n-revoke", "why": "第一百四十五条第二款：追认前有撤销权的只是善意相对人。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-xz-02",
+      "type": "multi",
+      "primaryKpId": "xianzhi-xingwei",
+      "stem": "限制民事行为能力人实施的下列哪些行为，不需要法定代理人同意或者追认就有效？",
+      "options": [
+        { "id": "A", "text": "十岁的小学生接受姑姑赠送的一套图书，赠与不附任何义务", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-benefit", "why": "不附义务的赠与对他来说是纯获利益的行为，可以独立实施（第十九条、第一百四十五条第一款）。" },
+        { "id": "B", "text": "十二岁的学生在文具店花十元买了一个笔记本", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-fit", "why": "小额的日常交易和他的年龄、智力相适应，可以独立实施（第十九条、第一百四十五条第一款）。" },
+        { "id": "C", "text": "十四岁的学生没有经过父母同意，把一部价值八千元的手机卖给同学", "correct": false, "kpId": "xianzhi-xingwei", "nodeId": "n-pending", "why": "处分价值较大的财产，既不是纯获利益，也和他的年龄、智力不相适应，要经法定代理人同意或者追认后才有效（第一百四十五条第一款）。" },
+        { "id": "D", "text": "不能完全辨认自己行为的成年人接受他人无偿赠送的现金，赠与不附任何义务", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-benefit", "why": "不能完全辨认自己行为的成年人是限制民事行为能力人，可以独立实施纯获利益的行为（第二十二条、第一百四十五条第一款）。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-xz-03",
+      "type": "judge",
+      "primaryKpId": "xianzhi-xingwei",
+      "stem": "判断：限制民事行为能力人实施了需要追认的行为，相对人催告其法定代理人追认，法定代理人自收到通知之日起三十日内没有作出表示的，视为同意追认。",
+      "options": [
+        { "id": "T", "text": "正确", "correct": false, "kpId": "xianzhi-xingwei", "nodeId": "n-urge", "why": "第一百四十五条第二款：法定代理人未作表示的，视为拒绝追认，不是视为同意。" },
+        { "id": "F", "text": "错误", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-urge", "why": "第一百四十五条第二款：法定代理人未作表示的，视为拒绝追认。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-xz-04",
+      "type": "indefinite",
+      "primaryKpId": "xianzhi-xingwei",
+      "stem": "十六岁的高中生小李没有自己的劳动收入，没有经过父母同意，和车行签订合同购买一辆三万元的摩托车。这笔交易和他的年龄、智力不相适应。车行签约时不知道也不应当知道小李是未成年人。关于这份合同，下列说法正确的是？",
+      "options": [
+        { "id": "A", "text": "车行可以催告小李的法定代理人自收到通知之日起三十日内予以追认", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-urge", "why": "第一百四十五条第二款：相对人可以催告法定代理人自收到通知之日起三十日内予以追认。" },
+        { "id": "B", "text": "在小李的法定代理人追认之前，车行有权撤销这份合同", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-revoke", "why": "车行不知道也不应当知道小李是未成年人，是善意相对人，在追认前有撤销的权利（第一百四十五条第二款）。" },
+        { "id": "C", "text": "车行要撤销这份合同，应当向人民法院提起诉讼", "correct": false, "kpId": "xianzhi-xingwei", "nodeId": "n-revoke", "why": "第一百四十五条第二款：撤销应当以通知的方式作出，不需要起诉。" },
+        { "id": "D", "text": "小李的法定代理人追认后，这份合同有效", "correct": true, "kpId": "xianzhi-xingwei", "nodeId": "n-pending", "why": "第一百四十五条第一款：经法定代理人同意或者追认后有效。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-cx-01",
+      "type": "single",
+      "primaryKpId": "ke-chexiao",
+      "stem": "甲受第三人丙的欺骗，在违背真实意思的情况下和乙签订了买卖合同。乙对丙的欺诈行为不知道，也不应当知道。关于这份合同，下列哪一说法是正确的？",
+      "options": [
+        { "id": "A", "text": "甲有权以受欺诈为由请求人民法院撤销合同", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-fraud-third", "why": "第一百四十九条：第三人实施欺诈的，要对方知道或者应当知道该欺诈行为，受欺诈方才有权请求撤销。乙不知道也不应当知道。" },
+        { "id": "B", "text": "合同因欺诈而无效", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-how", "why": "欺诈的后果是可以请求撤销（第一百四十八条、第一百四十九条），不是无效。" },
+        { "id": "C", "text": "甲不能以受欺诈为由请求撤销合同", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-fraud-third", "why": "第一百四十九条：乙对丙的欺诈不知道也不应当知道，不符合第三人欺诈的撤销条件。" },
+        { "id": "D", "text": "甲通知乙撤销合同，通知到达乙时合同被撤销", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-how", "why": "撤销要请求人民法院或者仲裁机构作出（第一百四十八条、第一百四十九条），不能靠通知；而且本题也不符合撤销条件。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-cx-02",
+      "type": "multi",
+      "primaryKpId": "ke-chexiao",
+      "stem": "下列哪些情形中，当事人有权请求人民法院或者仲裁机构撤销民事法律行为？",
+      "options": [
+        { "id": "A", "text": "甲以揭发乙的隐私相要挟，迫使乙把房屋低价卖给自己，乙请求撤销", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-duress", "why": "第一百五十条：一方以胁迫手段，使对方在违背真实意思的情况下实施的行为，受胁迫方有权请求撤销。" },
+        { "id": "B", "text": "丙以伤害乙的家人相威胁，迫使乙和不知情的甲签订合同，乙请求撤销", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-duress", "why": "第一百五十条：第三人胁迫的，受胁迫方同样有权请求撤销，法条没有要求对方知情。" },
+        { "id": "C", "text": "甲谎称一辆发生过重大事故的车没有出过事故，乙信以为真买下，乙请求撤销", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-fraud-party", "why": "第一百四十八条：一方以欺诈手段，使对方在违背真实意思的情况下实施的行为，受欺诈方有权请求撤销。" },
+        { "id": "D", "text": "乙和甲正常协商签订合同后，因为市场价格下跌觉得买贵了，乙请求撤销", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-unfair", "why": "显失公平要求一方利用对方处于危困状态、缺乏判断能力等情形（第一百五十一条）。正常交易后的价格涨跌不属于任何一种撤销事由。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-cx-03",
+      "type": "judge",
+      "primaryKpId": "ke-chexiao",
+      "stem": "判断：一方利用对方处于危困状态，致使民事法律行为成立时显失公平的，该民事法律行为无效。",
+      "options": [
+        { "id": "T", "text": "正确", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-unfair", "why": "第一百五十一条：这种情形下受损害方有权请求撤销，行为不是当然无效。" },
+        { "id": "F", "text": "错误", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-unfair", "why": "第一百五十一条：受损害方有权请求人民法院或者仲裁机构予以撤销，不是无效。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-cx-04",
+      "type": "indefinite",
+      "primaryKpId": "ke-chexiao",
+      "stem": "关于可撤销的民事法律行为，下列说法正确的是？",
+      "options": [
+        { "id": "A", "text": "基于重大误解实施的民事法律行为，行为人有权请求撤销", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-misunderstand", "why": "第一百四十七条：基于重大误解实施的行为，行为人有权请求人民法院或者仲裁机构予以撤销。" },
+        { "id": "B", "text": "受欺诈方向对方发出撤销通知，通知到达时行为即被撤销", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-how", "why": "第一百四十八条：受欺诈方是请求人民法院或者仲裁机构予以撤销，不是通知对方就能撤销。" },
+        { "id": "C", "text": "民事法律行为被撤销后，自始没有法律约束力", "correct": true, "kpId": "ke-chexiao", "nodeId": "n-how", "why": "第一百五十五条：无效的或者被撤销的民事法律行为自始没有法律约束力。" },
+        { "id": "D", "text": "第三人实施胁迫的，只有对方知道或者应当知道，受胁迫方才有权请求撤销", "correct": false, "kpId": "ke-chexiao", "nodeId": "n-duress", "why": "第一百五十条对第三人胁迫没有这个限制。「对方知道或者应当知道」是第三人欺诈的条件（第一百四十九条）。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-xm-01",
+      "type": "single",
+      "primaryKpId": "chexiaoquan-xiaomie",
+      "stem": "甲因重大误解和乙订立合同。甲在下列哪一期间内没有行使撤销权，撤销权就消灭？",
+      "options": [
+        { "id": "A", "text": "自知道或者应当知道撤销事由之日起九十日", "correct": true, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-90d", "why": "第一百五十二条第一款第一项：重大误解的当事人自知道或者应当知道撤销事由之日起九十日内没有行使撤销权的，撤销权消灭。" },
+        { "id": "B", "text": "自知道或者应当知道撤销事由之日起一年", "correct": false, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-1y", "why": "一年是欺诈、显失公平等一般情形的期间。重大误解是九十日（第一百五十二条第一款第一项）。" },
+        { "id": "C", "text": "自民事法律行为发生之日起九十日", "correct": false, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-90d", "why": "九十日从知道或者应当知道撤销事由之日起算，不是从行为发生之日起算（第一百五十二条第一款第一项）。" },
+        { "id": "D", "text": "自胁迫行为终止之日起一年", "correct": false, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-duress", "why": "这是受胁迫情形的期间（第一百五十二条第一款第二项），本题是重大误解。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-xm-02",
+      "type": "multi",
+      "primaryKpId": "chexiaoquan-xiaomie",
+      "stem": "下列哪些情形下，撤销权消灭？",
+      "options": [
+        { "id": "A", "text": "受欺诈的当事人自知道受欺诈之日起满一年没有行使撤销权", "correct": true, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-1y", "why": "第一百五十二条第一款第一项：自知道或者应当知道撤销事由之日起一年内没有行使撤销权的，撤销权消灭。" },
+        { "id": "B", "text": "受胁迫的当事人自合同订立之日起满一年没有行使撤销权，而胁迫行为还在持续", "correct": false, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-duress", "why": "受胁迫的，一年从胁迫行为终止之日起算（第一百五十二条第一款第二项）。胁迫还在持续，这一年还没有开始计算。" },
+        { "id": "C", "text": "当事人知道撤销事由后，以自己的行为表明放弃撤销权", "correct": true, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-waive", "why": "第一百五十二条第一款第三项：当事人知道撤销事由后明确表示或者以自己的行为表明放弃撤销权的，撤销权消灭。" },
+        { "id": "D", "text": "当事人自民事法律行为发生之日起满五年没有行使撤销权", "correct": true, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-5y", "why": "第一百五十二条第二款：自民事法律行为发生之日起五年内没有行使撤销权的，撤销权消灭。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-xm-03",
+      "type": "judge",
+      "primaryKpId": "chexiaoquan-xiaomie",
+      "stem": "判断：当事人一直不知道撤销事由的，不管民事法律行为发生后过了多少年，撤销权都不消灭。",
+      "options": [
+        { "id": "T", "text": "正确", "correct": false, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-5y", "why": "第一百五十二条第二款：自民事法律行为发生之日起五年内没有行使撤销权的，撤销权消灭，不以知道撤销事由为前提。" },
+        { "id": "F", "text": "错误", "correct": true, "kpId": "chexiaoquan-xiaomie", "nodeId": "n-5y", "why": "第一百五十二条第二款规定了五年的最长期限，从民事法律行为发生之日起算。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-wq-01",
+      "type": "single",
+      "primaryKpId": "wuquan-daili",
+      "stem": "乙的代理权已经终止，仍然以甲的名义和丙签订买卖合同（本题不构成表见代理）。丙催告甲追认，甲自收到通知之日起三十日内没有作任何表示。下列哪一说法是正确的？",
+      "options": [
+        { "id": "A", "text": "视为甲追认，合同对甲发生效力", "correct": false, "kpId": "wuquan-daili", "nodeId": "n-urge", "why": "第一百七十一条第二款：被代理人未作表示的，视为拒绝追认。" },
+        { "id": "B", "text": "视为甲拒绝追认，合同对甲不发生效力", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-urge", "why": "第一百七十一条第一款、第二款：被代理人未作表示的视为拒绝追认；未经追认，对被代理人不发生效力。" },
+        { "id": "C", "text": "合同是否对甲发生效力，取决于丙是否善意", "correct": false, "kpId": "wuquan-daili", "nodeId": "n-effect", "why": "对被代理人是否发生效力，取决于被代理人是否追认（第一百七十一条第一款）。相对人是否善意，影响的是撤销权和向行为人主张责任。" },
+        { "id": "D", "text": "合同自成立时起就对甲发生效力，不需要甲追认", "correct": false, "kpId": "wuquan-daili", "nodeId": "n-effect", "why": "第一百七十一条第一款：代理权终止后仍然实施代理行为，未经被代理人追认的，对被代理人不发生效力。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-wq-02",
+      "type": "multi",
+      "primaryKpId": "wuquan-daili",
+      "stem": "甲没有代理权，却以乙的名义和丙订立合同（本题不构成表见代理），乙还没有表示是否追认。下列哪些说法是正确的？",
+      "options": [
+        { "id": "A", "text": "丙不知道也不应当知道甲没有代理权的，在乙追认前有权撤销，撤销应当以通知的方式作出", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-revoke", "why": "第一百七十一条第二款：行为被追认前，善意相对人有撤销的权利；撤销应当以通知的方式作出。" },
+        { "id": "B", "text": "丙可以催告乙自收到通知之日起三十日内予以追认", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-urge", "why": "第一百七十一条第二款：相对人可以催告被代理人自收到通知之日起三十日内予以追认。" },
+        { "id": "C", "text": "未经乙追认，这份合同对乙不发生效力", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-effect", "why": "第一百七十一条第一款：未经被代理人追认的，对被代理人不发生效力。" },
+        { "id": "D", "text": "丙明知甲没有代理权的，在乙追认前也有权撤销", "correct": false, "kpId": "wuquan-daili", "nodeId": "n-revoke", "why": "第一百七十一条第二款：有撤销权的是善意相对人。丙明知甲没有代理权，不是善意相对人。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-wq-03",
+      "type": "indefinite",
+      "primaryKpId": "wuquan-daili",
+      "stem": "甲超越代理权，以乙的名义和丙签订合同（本题不构成表见代理），乙明确拒绝追认。关于丙的权利，下列说法正确的是？",
+      "options": [
+        { "id": "A", "text": "丙不知道也不应当知道甲越权的，有权请求甲履行合同债务", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-good", "why": "第一百七十一条第三款：行为未被追认的，善意相对人有权请求行为人履行债务。" },
+        { "id": "B", "text": "丙不知道也不应当知道甲越权的，有权请求甲赔偿损害，但赔偿范围不得超过乙追认时丙所能获得的利益", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-good", "why": "第一百七十一条第三款：善意相对人也可以就其受到的损害请求行为人赔偿，赔偿的范围不得超过被代理人追认时相对人所能获得的利益。" },
+        { "id": "C", "text": "丙知道甲越权的，丙和甲按照各自的过错承担责任", "correct": true, "kpId": "wuquan-daili", "nodeId": "n-bad", "why": "第一百七十一条第四款：相对人知道或者应当知道行为人无权代理的，相对人和行为人按照各自的过错承担责任。" },
+        { "id": "D", "text": "不管丙是否知情，丙都有权请求乙承担合同责任", "correct": false, "kpId": "wuquan-daili", "nodeId": "n-effect", "why": "乙拒绝追认，行为对乙不发生效力（第一百七十一条第一款），丙不能要求乙承担合同责任。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-sx-01",
+      "type": "single",
+      "primaryKpId": "shixiao-zhongzhi-zhongduan",
+      "stem": "甲对乙的债权，诉讼时效期间还剩两个月时，当地发生地震，甲因不可抗力不能行使请求权。地震的影响消除后，甲的诉讼时效期间什么时候届满？",
+      "options": [
+        { "id": "A", "text": "自地震影响消除之日起满两个月", "correct": false, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-suspend-effect", "why": "不是把剩下的两个月接着算完。第一百九十四条第二款：自中止时效的原因消除之日起满六个月，诉讼时效期间届满。" },
+        { "id": "B", "text": "自地震影响消除之日起满六个月", "correct": true, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-suspend-effect", "why": "障碍发生在时效期间的最后六个月内，诉讼时效中止（第一百九十四条第一款）；自中止时效的原因消除之日起满六个月，诉讼时效期间届满（第二款）。" },
+        { "id": "C", "text": "自地震影响消除之日起重新计算三年", "correct": false, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-interrupt-effect", "why": "重新计算是中断的后果（第一百九十五条）。不可抗力是中止事由，不是中断事由。" },
+        { "id": "D", "text": "地震发生时就已经届满", "correct": false, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-suspend-when", "why": "障碍发生在时效期间的最后六个月内，诉讼时效中止，不会在障碍存续期间届满（第一百九十四条）。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-sx-02",
+      "type": "multi",
+      "primaryKpId": "shixiao-zhongzhi-zhongduan",
+      "stem": "下列哪些情形会导致诉讼时效中断？",
+      "options": [
+        { "id": "A", "text": "权利人向义务人发函要求还款", "correct": true, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-interrupt-cause", "why": "第一百九十五条第一项：权利人向义务人提出履行请求的，诉讼时效中断。" },
+        { "id": "B", "text": "义务人向权利人出具还款计划，表示同意履行", "correct": true, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-interrupt-cause", "why": "第一百九十五条第二项：义务人同意履行义务的，诉讼时效中断。" },
+        { "id": "C", "text": "权利人向人民法院提起诉讼", "correct": true, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-interrupt-cause", "why": "第一百九十五条第三项：权利人提起诉讼或者申请仲裁的，诉讼时效中断。" },
+        { "id": "D", "text": "在诉讼时效期间的最后六个月内，权利人因不可抗力不能行使请求权", "correct": false, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-suspend-cause", "why": "这是中止事由（第一百九十四条第一款第一项），后果是时效暂停，不是重新计算。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-sx-03",
+      "type": "judge",
+      "primaryKpId": "shixiao-zhongzhi-zhongduan",
+      "stem": "判断：三年诉讼时效期间的第一年里，权利人因不可抗力有两个月不能行使请求权，之后障碍消除。这种情况下诉讼时效中止。",
+      "options": [
+        { "id": "T", "text": "正确", "correct": false, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-suspend-when", "why": "第一百九十四条第一款：只有在诉讼时效期间的最后六个月内出现障碍，才发生中止。障碍在第一年里发生并消除，不中止。" },
+        { "id": "F", "text": "错误", "correct": true, "kpId": "shixiao-zhongzhi-zhongduan", "nodeId": "n-suspend-when", "why": "第一百九十四条第一款：中止以障碍发生在诉讼时效期间的最后六个月内为条件。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-jm-01",
+      "type": "single",
+      "primaryKpId": "shixiao-jieman",
+      "stem": "甲对乙的债权诉讼时效期间已经届满。乙不知道这一点，向甲还清了全部欠款，事后得知时效已过，要求甲返还。下列哪一说法是正确的？",
+      "options": [
+        { "id": "A", "text": "甲应当返还，因为诉讼时效期间届满后甲的债权已经消灭", "correct": false, "kpId": "shixiao-jieman", "nodeId": "n-defense", "why": "诉讼时效期间届满的后果是义务人可以提出不履行义务的抗辩（第一百九十二条第一款），债权本身没有消灭。" },
+        { "id": "B", "text": "甲不需要返还，因为乙已经自愿履行", "correct": true, "kpId": "shixiao-jieman", "nodeId": "n-paid", "why": "第一百九十二条第二款：义务人已经自愿履行的，不得请求返还。" },
+        { "id": "C", "text": "甲应当返还，因为乙履行时不知道时效已过", "correct": false, "kpId": "shixiao-jieman", "nodeId": "n-paid", "why": "第一百九十二条第二款只要求义务人已经自愿履行，没有以义务人知道时效届满为条件。" },
+        { "id": "D", "text": "应当由人民法院主动审查时效是否届满，再决定是否返还", "correct": false, "kpId": "shixiao-jieman", "nodeId": "n-court", "why": "第一百九十三条：人民法院不得主动适用诉讼时效的规定。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-jm-02",
+      "type": "multi",
+      "primaryKpId": "shixiao-jieman",
+      "stem": "关于诉讼时效，下列哪些说法是正确的？",
+      "options": [
+        { "id": "A", "text": "诉讼时效期间届满的，义务人可以提出不履行义务的抗辩", "correct": true, "kpId": "shixiao-jieman", "nodeId": "n-defense", "why": "第一百九十二条第一款：诉讼时效期间届满的，义务人可以提出不履行义务的抗辩。" },
+        { "id": "B", "text": "当事人在合同中约定「本合同项下债权的诉讼时效期间为五年」，这个约定有效", "correct": false, "kpId": "shixiao-jieman", "nodeId": "n-fixed", "why": "第一百九十七条第一款：诉讼时效的期间由法律规定，当事人约定无效。" },
+        { "id": "C", "text": "当事人订立合同时约定「债务人放弃时效抗辩」，这种预先放弃无效", "correct": true, "kpId": "shixiao-jieman", "nodeId": "n-fixed", "why": "第一百九十七条第二款：当事人对诉讼时效利益的预先放弃无效。" },
+        { "id": "D", "text": "被告没有提出时效抗辩的，人民法院不得主动以时效届满为由驳回原告的请求", "correct": true, "kpId": "shixiao-jieman", "nodeId": "n-court", "why": "第一百九十三条：人民法院不得主动适用诉讼时效的规定。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-te-01",
+      "type": "single",
+      "primaryKpId": "taier-liyi",
+      "stem": "甲去世时，妻子已经怀孕。关于胎儿在遗产继承中的地位，下列哪一说法是正确的？",
+      "options": [
+        { "id": "A", "text": "胎儿还没有出生，不具有民事权利能力，不能参与继承", "correct": false, "kpId": "taier-liyi", "nodeId": "n-deemed", "why": "自然人的民事权利能力一般从出生时开始（第十三条），但涉及遗产继承等胎儿利益保护的，胎儿视为具有民事权利能力（第十六条）。" },
+        { "id": "B", "text": "涉及遗产继承的，胎儿视为具有民事权利能力", "correct": true, "kpId": "taier-liyi", "nodeId": "n-deemed", "why": "第十六条：涉及遗产继承、接受赠与等胎儿利益保护的，胎儿视为具有民事权利能力。" },
+        { "id": "C", "text": "胎儿在一切民事活动中都视为具有民事权利能力", "correct": false, "kpId": "taier-liyi", "nodeId": "n-scope", "why": "第十六条限于涉及遗产继承、接受赠与等胎儿利益保护的事项，不是一切民事活动。" },
+        { "id": "D", "text": "胎儿娩出时为死体的，不影响它已经取得的民事权利能力", "correct": false, "kpId": "taier-liyi", "nodeId": "n-stillborn", "why": "第十六条：胎儿娩出时为死体的，其民事权利能力自始不存在。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    },
+    {
+      "id": "q-te-02",
+      "type": "judge",
+      "primaryKpId": "taier-liyi",
+      "stem": "判断：胎儿接受赠与后，娩出时为死体的，其民事权利能力自始不存在。",
+      "options": [
+        { "id": "T", "text": "正确", "correct": true, "kpId": "taier-liyi", "nodeId": "n-stillborn", "why": "第十六条：胎儿娩出时为死体的，其民事权利能力自始不存在。" },
+        { "id": "F", "text": "错误", "correct": false, "kpId": "taier-liyi", "nodeId": "n-stillborn", "why": "第十六条明确规定，胎儿娩出时为死体的，其民事权利能力自始不存在。" }
+      ],
+      "review": { "status": "pending", "aiGenerated": true }
+    }
+  ]
+}
