@@ -39,14 +39,22 @@ export interface LawSource {
 }
 
 export interface ContentSource {
-  /** statute 按法条写 / case 按公开案例写 / user 用户自带的资料 */
-  kind: 'statute' | 'case' | 'user';
+  /** statute 按法条写 / case 按公开案例写 / user 用户自带的资料 / exam 按真题整理（法条库里没有对应条文的科目，比如法理学、国际法） */
+  kind: 'statute' | 'case' | 'user' | 'exam';
   /** 用户资料里的原文摘录：自带资料生成的内容必须能指回原文 */
   excerpt?: string;
 }
 
+/** 一道题的出处。recall = 考生回忆版真题：官方不公布真题，题干和选项可能和原卷有出入，界面要标出来 */
+export interface QuestionOrigin {
+  kind: 'recall';
+  year: number;
+}
+
 export interface ContentKp extends KnowledgePoint {
   title: string;
+  /** 所属的科目或章节，比如「刑法」：界面按它把考点分成几站。不写就按档位分 */
+  group?: string;
   /** 一句话结论，急救卡最上面显示 */
   summary: string;
   mindmap: MindmapNode;
@@ -65,6 +73,8 @@ export interface ContentOption extends Option {
 export interface ContentQuestion extends Omit<Question, 'options' | 'aiGenerated'> {
   stem: string;
   options: ContentOption[];
+  /** 不写 = 自己出的题（或者 AI 按资料出的题） */
+  origin?: QuestionOrigin;
   review: Review;
 }
 

@@ -4,7 +4,7 @@ import { flattenMindmap } from './mindmap.ts';
 import type { ContentDeck, Review } from './types.ts';
 
 const STATUSES = ['pending', 'approved', 'rejected'];
-const SOURCE_KINDS = ['statute', 'case', 'user'];
+const SOURCE_KINDS = ['statute', 'case', 'user', 'exam'];
 const blank = (value: unknown): boolean => typeof value !== 'string' || !value.trim();
 
 function checkReview(review: Review | undefined, where: string, problems: DeckProblem[]): void {
@@ -19,7 +19,8 @@ function checkReview(review: Review | undefined, where: string, problems: DeckPr
  * 内容进库前的检查。先看结构（缺了列表就没法往下查），再过引擎的 validateDeck，最后查内容层面的要求：
  *   每个选项要有文字、有「为什么」、对得上所属考点导图里的一个节点（答错时标红的依据）；
  *   导图节点编号在一个考点里不能重复；按法条写的考点要绑定法条；
- *   考点和题都要写明审核状态和是不是 AI 生成的；公共库不能用用户自带的资料。
+ *   考点和题都要写明审核状态和是不是 AI 生成的；公共库不能用用户自带的资料；
+ *   来自回忆版真题的题要写明是哪一年的。
  * error = 不能进库；warn = 能用，但有缺口。
  */
 export function validateContent(deck: ContentDeck): DeckProblem[] {
@@ -79,7 +80,8 @@ export function validateContent(deck: ContentDeck): DeckProblem[] {
     nodesOf.set(kp.id, nodeIds);
 
     const kind = kp.source?.kind;
-    if (typeof kind !== 'string' || !SOURCE_KINDS.includes(kind)) error(kp.id, '来源要是 statute、case、user 之一');
+    if (typeof kind !== 'string' || !SOURCE_KINDS.includes(kind)) error(kp.id, '来源要是 statute、case、user、exam 之一');
+    if (kp.group !== undefined && blank(kp.group)) error(kp.id, '写了所属科目就不能是空的');
     if (kind === 'user' && deck.visibility === 'public') error(kp.id, '公共库不能用用户自带的资料');
     if (kind === 'user' && blank(kp.source.excerpt)) error(kp.id, '自带资料生成的考点要附原文摘录');
 
@@ -94,6 +96,7 @@ export function validateContent(deck: ContentDeck): DeckProblem[] {
 
   for (const q of deck.questions) {
     if (blank(q.stem)) error(q.id, '没有题干');
+    if (q.origin !== undefined && (q.origin?.kind !== 'recall' || !Number.isInteger(q.origin.year) || q.origin.year < 2002)) error(q.id, '出处要写明是哪一年的回忆版真题');
     for (const o of q.options) {
       if (blank(o.text)) error(q.id, `选项 ${o.id} 没有文字`);
       if (blank(o.why)) error(q.id, `选项 ${o.id} 没有写为什么对或错`);
