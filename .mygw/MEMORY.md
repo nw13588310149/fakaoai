@@ -8,7 +8,7 @@
 
 计划用 Next.js + TypeScript + Tailwind，后期加 PostgreSQL（见 `docs/02-产品设计与技术架构方案.md`）。开发以 `docs/04-架构方案-第二版.md` 为准（01、02 是最初的记录，03 是联网核实）。
 
-现状（2026-12-08）：有刷题引擎 `packages/core`、内容包 `packages/content`（内容格式、校验、样本题库 `decks/civil-general.json`）和网页雏形 `apps/web`（Next.js 16，手机和电脑共用一套响应式界面：刷题闭环、急救卡、隔天抽查、进度存浏览器本地；AI 追问还没做）。在项目根目录先 `npm install`，再 `npm test`（28 项）、`npm run typecheck`、`npm run trial`（构建并启动内部试用，打印手机该打开的地址）。怎么跑、做了什么、没做什么见 `docs/04` 第 12 节。已经是 git 仓库；本机没配 git 的姓名和邮箱，仓库里用的是占位身份 `fakao-local`。
+现状（2026-12-08）：有刷题引擎 `packages/core`、内容包 `packages/content`（内容格式、校验、样本题库 `decks/civil-general.json`）和网页雏形 `apps/web`（Next.js 16，手机和电脑共用一套响应式界面：刷题闭环、急救卡、隔天抽查、进度存浏览器本地、AI 追问）。在项目根目录先 `npm install`，再 `npm test`（33 项）、`npm run typecheck`、`npm run trial`（构建并启动内部试用，打印手机该打开的地址）。怎么跑、做了什么、没做什么见 `docs/04` 第 12 节。已经是 git 仓库；本机没配 git 的姓名和邮箱，仓库里用的是占位身份 `fakao-local`。
 
 ## 约定
 
@@ -25,6 +25,7 @@
 - 2026-12-08 网页里带 `'use client'` 的组件和它们引用的文件，不要导入题库 JSON 或 `apps/web/lib/deck.ts`：题库在服务端（`app/page.tsx`）筛好再当参数传给页面，否则没审过的题会被打进发给浏览器的代码。改过这一块要用正式构建（`npm run build`）再到 `apps/web/.next/static` 里搜一遍待审题干确认。
 - 2026-12-08 `apps/web` 用的是 Next.js 16，写法和旧版本有差别，动手前查随包的文档 `node_modules/next/dist/docs/`。`apps/web/AGENTS.md` 是 `next dev` 自动生成的，删了会再生成。
 - 2026-12-08 改了界面要用真浏览器点一遍：先用 `HOST=127.0.0.1` 跑 `npm run trial`，再 `node .mygw/tasks/browser.mjs e2e`（整条流程，116 处核对）和 `node .mygw/tasks/browser.mjs shots`（各界面 390 和 1440 宽的截图，存 `.mygw/tasks/shots/`）。界面上的文字改了，脚本里按文字找按钮的地方要跟着改。
+- 2026-12-08 AI 追问的密钥写在 `apps/web/.env.local`（不进版本库，配置项见 `.env.example`），只在服务端用；不要写进代码、文档、记忆库和提交信息。给模型的材料由服务端按题号从题库取（`apps/web/lib/tutor.ts`），浏览器端组件只引入它的类型。模型接口的写法以 DeepSeek 官方文档为准（追问要传 `thinking: {type: "disabled"}`）。要真的调用模型来测，跑 `browser.mjs e2e` 前设 `E2E_TUTOR=1`。
 
 ## 做过的事
 
@@ -35,6 +36,7 @@
 - 2026-12-08 用户说「继续刚才的项目」。做了 `packages/content`：内容格式、`validateContent`、`publishable`、`reviewStats`、导图工具，8 项测试，连引擎共 22 项全过。按法条起草了民法典总则编样本：7 个考点 21 道题，全部标待审，档位是临时填的（没有考频统计），条文原文取自最高人民法院网。样本科目用户没定，是按 `docs/04` 的建议先做的。`docs/04` 第 3、4、5、10、11 节跟着改了。没做类型检查（没装 TypeScript，只跑了测试）。下一步：网页雏形 `apps/web`，要装依赖，等用户点头。
 - 2026-12-08 用户要找可以拿来改的开源框架，要同时支持 PC 和手机。查了 GitHub（原始结果在 `.mygw/tasks/web/` 的 `gr1.txt`、`gr2.txt`、`glic1.txt`、`glic2.txt`、`gf2.txt`、`gf3.txt`）。结论：没有许可证合适又玩法对口的成品。建议用 Next.js + Tailwind + shadcn/ui 做响应式网页，页面结构借 MIT 的 `sanidhyy/duolingo-clone`（要换掉它的 Clerk、Stripe、Neon），规则用自己的引擎；本地优先和 FSRS 的做法参考 MIT 的 `designfuchen/word-atlas`；上架 App 用 Capacitor，小程序用 Taro，都只换界面。不能用：`mindskip/xzs`、`cuixueshe/earthworm`、`lingdojo/kana-dojo`、`ankitects/anki`（AGPL），`CaviraOSS/PageLM`（禁商用），`kesixin/dati`（没有许可证）。调研还没写成 docs 文档。等用户定：「手机端」指手机网页、微信小程序还是上架的 App。
 - 2026-12-08 用户说「由你决定，开始构建」。先 `git init` 提交了基线，再做了 `apps/web` 网页雏形：首页、答题、答对反馈、答错急救卡（导图标红）、一局结束、清零和再来一轮、隔天抽查、本地进度、审核闸门、键盘操作、`npm run trial`。验证：28 项测试、类型检查、构建都过；用本机 Chrome 无界面模式把整条流程点了一遍，116 处核对全过；看了 390 和 1440 宽的截图。`docs/04` 加了第 12 节。没做：AI 追问（要模型密钥）、真实手机和微信里的测试、账号、报错按钮。
+- 2026-12-08 用户给了 DeepSeek 密钥，说「直接帮我接好并完善」。接通了 AI 追问：服务端接口 `apps/web/app/api/tutor/route.ts`（流式、每人每天 30 次、用量和问答记到 `apps/web/var/tutor-log.jsonl`）、提示词和计算 `lib/tutor.ts`、界面 `components/tutor.tsx`。验证：33 项测试、类型检查、构建都过；用真实模型问了三问（答对并写了条文号、能接着上文答、无关的问题会拒绝），三次共约 0.002 元；整条流程 116 处核对全过。`docs/04` 第 12 节更新了。还缺：模型备案号没核实、没开内容安全审核、真机没测。密钥是用户在对话里直接发的，已提醒他可以考虑换一个。
 
 ## 踩过的坑
 
@@ -49,3 +51,5 @@
 - 2026-12-08 Next 的开发服务器默认不让别的设备访问（要配 `allowedDevOrigins`），所以给手机试用走正式构建（`npm run trial`）。监听 0.0.0.0 时 Windows 可能弹窗问要不要允许 Node.js 访问网络，我自己验证时只监听 127.0.0.1。
 - 2026-12-08 第一版把题库 JSON 直接导进了浏览器端组件，正式构建虽然不显示待审题，但题目全文在发给浏览器的代码里。改成服务端筛好再传参数，并在构建产物里搜题干确认没有了。
 - 2026-12-08 TypeScript 最新是 7.x，项目锁在 5.9（Next 16 搭配它构建和类型检查都正常），7.x 没试过。
+- 2026-12-08 PowerShell 5.1 里 `命令 | Select-Object -First N` 取够 N 行就会把前面的命令掐掉，跑得久的脚本会被中途结束；要看开头就先存进变量再取。
+- 2026-12-08 用户会在我干活时把窗口切到别的目录，之后相对路径就指到别处，文件工具也够不到这个项目（报「路径越界」）。收到切换目录的消息后先 `Get-Location` 确认。用户没切回来又继续派这个项目的活时，我是在当时的绑定目录里写好文件，再用一个只认本项目目录的小脚本同步过来的。

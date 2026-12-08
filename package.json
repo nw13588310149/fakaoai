@@ -6,7 +6,7 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "node --test packages/core/test/engine.test.ts packages/content/test/content.test.ts apps/web/test/logic.test.ts",
+    "test": "node --test packages/core/test/engine.test.ts packages/content/test/content.test.ts apps/web/test/logic.test.ts apps/web/test/tutor.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @fakao/web",
     "trial": "node apps/web/scripts/trial.mjs",
     "dev": "npm run dev -w @fakao/web",

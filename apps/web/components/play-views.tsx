@@ -9,6 +9,7 @@ import type { DeckIndex } from '@/lib/logic';
 import { SESSION_SIZE } from '@/lib/view';
 import type { Feedback, QuestionReason } from '@/lib/view';
 import { KpBody, KpCard, OptionList, Stem } from './question';
+import { Tutor } from './tutor';
 import { ActionBar, Badge, Button, Card, cx, Page, ProgressBar } from './ui';
 
 export function TopBar({ done, total, left, label, onHome }: { done: number; total: number; left: number; label?: string; onHome: () => void }) {
@@ -157,20 +158,23 @@ export function FeedbackView({
 
           <div className={cx('mt-4 grid gap-4', rescue ? 'lg:grid-cols-2 lg:items-start' : '')}>
             {rescue ? <div className="space-y-4 lg:order-2">{cards}</div> : null}
-            <Card className={rescue ? 'lg:order-1' : ''}>
-              <Stem question={question} />
-              <div className="mt-5">
-                <OptionList question={question} selected={fb.selected} misjudgedIds={fb.misjudgedIds} />
-              </div>
-            </Card>
-            {!rescue && primary ? (
-              <details className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80">
-                <summary className="cursor-pointer select-none px-5 py-4 text-sm font-medium text-slate-700">看看这个考点的结论和导图：{primary.title}</summary>
-                <div className="border-t border-slate-200 p-5 sm:p-6">
-                  <KpBody kp={primary} nodeIds={[]} index={index} />
+            <div className={cx('space-y-4', rescue ? 'lg:order-1' : '')}>
+              <Card>
+                <Stem question={question} />
+                <div className="mt-5">
+                  <OptionList question={question} selected={fb.selected} misjudgedIds={fb.misjudgedIds} />
                 </div>
-              </details>
-            ) : null}
+              </Card>
+              {!rescue && primary ? (
+                <details className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80">
+                  <summary className="cursor-pointer select-none px-5 py-4 text-sm font-medium text-slate-700">看看这个考点的结论和导图：{primary.title}</summary>
+                  <div className="border-t border-slate-200 p-5 sm:p-6">
+                    <KpBody kp={primary} nodeIds={[]} index={index} />
+                  </div>
+                </details>
+              ) : null}
+              <Tutor key={fb.questionId} questionId={fb.questionId} selected={fb.selected} guessed={fb.guessed} wrong={rescue} />
+            </div>
           </div>
         </div>
       </Page>
