@@ -1,6 +1,6 @@
 {
   "name": "@fakao/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "网页：手机和电脑共用一套响应式界面。刷题规则全部来自 @fakao/core，这里只管显示和存进度。",
   "scripts": {

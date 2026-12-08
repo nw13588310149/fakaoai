@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
+/* 页面标题不在这里写：它跟着当前在哪一页变，由 components/app.tsx 输出 */
 export const metadata: Metadata = {
-  title: '法考消盲',
+  applicationName: '法考消盲',
   description: '只盯该拿分的考点，错了当场看懂，掌握一个少一个，清零为止。',
 };
 

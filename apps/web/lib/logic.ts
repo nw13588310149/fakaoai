@@ -1,7 +1,7 @@
 /* 界面用到的纯计算：不碰浏览器，也不含刷题规则（规则全在 @fakao/core）。这里的函数都有测试。 */
 import { remaining, startRound } from '@fakao/core';
 import type { KpStatus, Option, QuestionType, RoundState } from '@fakao/core';
-import { pathToNode } from '@fakao/content';
+import { flattenMindmap, pathToNode } from '@fakao/content';
 import type { ContentDeck, ContentKp, ContentQuestion } from '@fakao/content';
 
 export const DAY = 24 * 60 * 60 * 1000;
@@ -37,6 +37,12 @@ export function highlight(kp: ContentKp, nodeIds: readonly string[]): { hit: Set
     for (const step of route) path.add(step);
   }
   return { hit, path };
+}
+
+/** 导图上某个节点的文字，找不到返回空串。用来在选项下面写明「这个选项考的是导图上的哪一节」 */
+export function nodeText(kp: ContentKp | undefined, nodeId: string | undefined): string {
+  if (!kp || !nodeId) return '';
+  return flattenMindmap(kp.mindmap).find((n) => n.id === nodeId)?.text ?? '';
 }
 
 /** 一道题判错的选项，按考点分组：考点 → 要标红的导图节点。这道题的主考点排最前 */
@@ -80,6 +86,38 @@ export function mistakes(round: RoundState, deck: ContentDeck): { kp: ContentKp;
 /** 还有几天到期（已经到期返回 0） */
 export function daysUntil(due: number, now: number): number {
   return Math.max(0, Math.ceil((due - now) / DAY));
+}
+
+/** 考点页的筛选：全部 / 还没消灭的 / 已经消灭的 / 错过的 */
+export type KpFilter = 'all' | 'open' | 'done' | 'wrong';
+export function filterKps(deck: ContentDeck, round: RoundState | null, filter: KpFilter): ContentKp[] {
+  if (filter === 'all') return deck.kps;
+  return deck.kps.filter((kp) => {
+    const p = round?.progress[kp.id];
+    if (filter === 'wrong') return (p?.errorCount ?? 0) > 0;
+    const done = p?.status === 'MASTERED';
+    if (filter === 'done') return done;
+    return !done && p?.status !== 'SKIPPED';
+  });
+}
+
+/**
+ * 从题库里去掉一道题（考生报错后，自己的题库里这道题立刻下线）。
+ * 一个考点的题都没了，就连考点一起去掉，其他题里牵涉到这个考点的也跟着去掉。
+ */
+export function removeQuestion(deck: ContentDeck, questionId: string): ContentDeck {
+  let kps = deck.kps;
+  let questions = deck.questions.filter((q) => q.id !== questionId);
+  for (;;) {
+    const used = new Set(questions.map((q) => q.primaryKpId));
+    const keptKps = kps.filter((kp) => used.has(kp.id));
+    const ids = new Set(keptKps.map((kp) => kp.id));
+    const keptQuestions = questions.filter((q) => ids.has(q.primaryKpId) && q.options.every((o) => ids.has(o.kpId)));
+    if (keptKps.length === kps.length && keptQuestions.length === questions.length) break;
+    kps = keptKps;
+    questions = keptQuestions;
+  }
+  return { ...deck, kps, questions };
 }
 
 /**

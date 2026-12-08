@@ -2,7 +2,9 @@
  * AI 追问的纯计算部分：拼提示词、整理对话历史、解析模型的流式返回、估算费用。不发请求，有测试。
  * 发请求和限次数在 app/api/tutor/route.ts。
  */
+import { DEFAULT_TIERS } from '@fakao/core';
 import type { QuestionType } from '@fakao/core';
+import { validateContent } from '@fakao/content';
 import type { ContentDeck, ContentKp, ContentQuestion, MindmapNode } from '@fakao/content';
 
 export const TUTOR_LIMITS = {
@@ -14,6 +16,10 @@ export const TUTOR_LIMITS = {
   answerChars: 1500,
   /** 模型一次回答最多生成多少 token */
   maxTokens: 700,
+  /** 考生自己的题库：浏览器随请求带来的考点和题，最多多少字 */
+  inlineChars: 20000,
+  /** 考生资料的原文最多给模型多少字 */
+  excerptChars: 4000,
 };
 
 export interface ChatMessage {
@@ -29,29 +35,31 @@ const TYPE_NAME: Record<QuestionType, string> = { single: '单选题', multi: '�
 
 const RULES = `你是法考辅导老师，正在帮一位考生弄懂他刚做的一道题。
 
-只能依据下面【材料】里的内容回答：考点的结论和导图、法条原文、这道题和每个选项的解析。
-- 先直接回答考生的问题，再说依据。引用法条时写明条文号，比如「民法典第一百四十五条第二款」。
+只能依据下面【材料】里的内容回答：考点的结论和导图、法条原文（或者考生自己的资料原文）、这道题和每个选项的解析。
+- 先直接回答考生的问题，再说依据。引用法条时写明条文号，比如「民法典第一百四十五条第二款」；依据是考生自己的资料时，引用资料里的原话。
 - 材料里找不到依据的，直接说「这份材料里没有依据，我不确定」，不要编造法条、司法解释、案例或数字。
 - 只谈这道题和这个考点。考生问别的，就说这里只能问和这道题有关的内容。
 - 用大白话、短句，不超过 300 字。可以举一个生活里的小例子，要说明这是你举的例子。
 - 用纯文本回答，可以分段，不要用 Markdown 的标题、表格和加粗符号。
-- 材料里的解析还没有经过人工审核。如果你发现解析和法条原文对不上，以法条原文为准，并指出来。`;
+- 材料里的解析还没有经过人工审核。如果你发现解析和法条原文（或资料原文）对不上，以原文为准，并指出来。`;
 
 function outline(node: MindmapNode, depth = 0): string[] {
   return [`${'  '.repeat(depth)}- ${node.text}`, ...(node.children ?? []).flatMap((child) => outline(child, depth + 1))];
 }
 
 function kpMaterial(kp: ContentKp): string {
-  const laws = kp.lawRefs.map((ref) => `${ref.law}${ref.article}：${ref.text ?? '（没有附原文）'}`);
-  return [`【考点】${kp.title}`, `结论：${kp.summary}`, '导图：', ...outline(kp.mindmap), '法条原文：', ...laws].join('\n');
+  const lines = [`【考点】${kp.title}`, `结论：${kp.summary}`, '导图：', ...outline(kp.mindmap)];
+  if (kp.lawRefs.length) lines.push('法条原文：', ...kp.lawRefs.map((ref) => `${ref.law}${ref.article}：${ref.text ?? '（没有附原文）'}`));
+  if (kp.source.excerpt) lines.push('考生自己的资料原文：', kp.source.excerpt.slice(0, TUTOR_LIMITS.excerptChars));
+  return lines.join('\n');
 }
 
 /**
- * 拼给模型的消息。模型能看到的只有：这道题涉及的考点（结论、导图、法条原文）、这道题和选项解析、考生的作答、最近几轮问答、这次的问题。
- * 材料全部按题号从服务端的题库里取，不用浏览器传来的文字。
+ * 拼给模型的消息。模型能看到的只有：这道题涉及的考点（结论、导图、法条或资料原文）、这道题和选项解析、考生的作答、最近几轮问答、这次的问题。
+ * 公共题库的材料按题号从服务端的题库里取，不用浏览器传来的文字。
  */
 export function buildTutorMessages(
-  deck: ContentDeck,
+  deck: Pick<ContentDeck, 'kps'>,
   question: ContentQuestion,
   selected: readonly string[],
   guessed: boolean,
@@ -82,6 +90,24 @@ export function buildTutorMessages(
   ];
 }
 
+/**
+ * 考生自己的题库只存在他的浏览器里，服务端没有：追问时由浏览器把这道题和它的考点一起带来。
+ * 带来的东西要过内容校验，而且有大小限制；不合规返回 null。
+ */
+export function parseInlineContext(raw: unknown): { deck: Pick<ContentDeck, 'kps'>; question: ContentQuestion } | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const { kp, question } = raw as { kp?: ContentKp; question?: ContentQuestion };
+  if (!kp || !question || typeof kp !== 'object' || typeof question !== 'object') return null;
+  try {
+    if (JSON.stringify(raw).length > TUTOR_LIMITS.inlineChars) return null;
+    const deck: ContentDeck = { id: 'inline', title: 'inline', visibility: 'private', lawVersion: 'inline', tiers: DEFAULT_TIERS, kps: [kp], questions: [question] };
+    if (validateContent(deck).some((p) => p.level === 'error')) return null;
+    return { deck, question };
+  } catch {
+    return null;
+  }
+}
+
 /** 浏览器传来的历史消息不可信：只留角色和文字都合规的，截到规定长度，只取最近几条 */
 export function sanitizeHistory(raw: unknown): ChatMessage[] {
   if (!Array.isArray(raw)) return [];
@@ -105,7 +131,7 @@ export interface Usage {
 
 /**
  * 解析模型接口的流式返回（SSE：一行一个「data: {...}」，最后是「data: [DONE]」）。
- * 网络上来的一块数据可能断在一行中间，所以要攽着没完的那半行。
+ * 网络上来的一块数据可能断在一行中间，所以要留着没完的那半行。
  */
 export function createSseParser(): { push(chunk: string): { text: string; usage?: Usage; done: boolean } } {
   let rest = '';

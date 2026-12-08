@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { ContentKp, ContentQuestion } from '@fakao/content';
 /* 只引入类型：lib/tutor.ts 里有给模型的提示词，不要打进浏览器的代码 */
 import type { ChatMessage } from '@/lib/tutor';
 import { Badge, Button, Card, cx } from './ui';
 
-interface Status {
+export interface TutorStatus {
   enabled: boolean;
   provider: string;
   model: string;
@@ -16,10 +17,10 @@ interface Status {
 }
 
 /* 开没开通只问一次服务端，整个页面共用；没问到（断网）下次再问 */
-let statusRequest: Promise<Status | null> | null = null;
-function loadStatus(): Promise<Status | null> {
+let statusRequest: Promise<TutorStatus | null> | null = null;
+export function loadTutorStatus(): Promise<TutorStatus | null> {
   statusRequest ??= fetch('/api/tutor')
-    .then((r) => (r.ok ? (r.json() as Promise<Status>) : null))
+    .then((r) => (r.ok ? (r.json() as Promise<TutorStatus>) : null))
     .catch(() => null)
     .then((s) => {
       if (!s) statusRequest = null;
@@ -31,9 +32,18 @@ function loadStatus(): Promise<Status | null> {
 const SUGGEST_WRONG = ['我为什么错了？', '这几个选项怎么区分？', '举个生活里的例子'];
 const SUGGEST_RIGHT = ['有没有容易混的情形？', '举个生活里的例子', '这个考点怎么记？'];
 
-/** 答完一道题以后的 AI 追问。模型只看得到这道题、它的考点和法条原文（服务端按题号取），回答标明是 AI 生成的 */
-export function Tutor({ questionId, selected, guessed, wrong }: { questionId: string; selected: string[]; guessed: boolean; wrong: boolean }) {
-  const [status, setStatus] = useState<Status | null | undefined>(undefined);
+interface TutorProps {
+  questionId: string;
+  selected: string[];
+  guessed: boolean;
+  wrong: boolean;
+  /** 考生自己的题库：服务端没有这道题，要把题和它的考点一起带过去 */
+  context?: { kp: ContentKp; question: ContentQuestion };
+}
+
+/** 答完一道题以后的 AI 追问。模型只看得到这道题、它的考点和原文，回答标明是 AI 生成的 */
+export function Tutor({ questionId, selected, guessed, wrong, context }: TutorProps) {
+  const [status, setStatus] = useState<TutorStatus | null | undefined>(undefined);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +53,7 @@ export function Tutor({ questionId, selected, guessed, wrong }: { questionId: st
 
   useEffect(() => {
     let alive = true;
-    void loadStatus().then((s) => {
+    void loadTutorStatus().then((s) => {
       if (alive) setStatus(s);
     });
     return () => {
@@ -67,7 +77,7 @@ export function Tutor({ questionId, selected, guessed, wrong }: { questionId: st
       const res = await fetch('/api/tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ questionId, selected, guessed, history, question }),
+        body: JSON.stringify({ questionId, selected, guessed, history, question, context }),
         signal: controller.signal,
       });
       if (!res.ok || !res.body) {
@@ -129,7 +139,9 @@ export function Tutor({ questionId, selected, guessed, wrong }: { questionId: st
   return (
     <Card>
       {header}
-      <p className="mt-1 text-[13px] leading-6 text-slate-500">只回答和这道题、这个考点有关的问题，依据是上面的法条原文和解析。</p>
+      <p className="mt-1 text-[13px] leading-6 text-slate-500">
+        只回答和这道题、这个考点有关的问题，依据是{context ? '你的资料原文' : '法条原文'}和这道题的解析。
+      </p>
 
       {messages.length ? (
         <ol className="mt-4 space-y-3" aria-live="polite">
@@ -212,7 +224,7 @@ export function Tutor({ questionId, selected, guessed, wrong }: { questionId: st
       </form>
 
       <p className="mt-3 text-xs leading-5 text-slate-500">
-        回答由 {status.provider} 的 {status.model} 模型生成{status.filing ? `（备案号 ${status.filing}）` : ''}，可能有误，以法条原文为准。提问和回答会被记录，用来检查回答质量。
+        回答由 {status.provider} 的 {status.model} 模型生成{status.filing ? `（备案号 ${status.filing}）` : ''}，可能有误，以{context ? '资料' : '法条'}原文为准。提问和回答会被记录，用来检查回答质量。
         {left !== null ? ` 今天还能问 ${left} 次。` : ` 每天最多问 ${status.dailyLimit} 次。`}
       </p>
     </Card>

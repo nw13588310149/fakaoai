@@ -86,15 +86,15 @@ test('演示状态都能算出来，而且和名字对得上', () => {
   assert.equal(buildDemo('new', deck, T0)?.saved, null);
 
   const question = buildDemo('question', deck, T0);
-  assert.equal(question?.view.name, 'question');
+  assert.equal(question?.view?.name, 'question');
   assert.equal(question?.selected.length, 1);
 
   const right = buildDemo('right', deck, T0);
-  assert.ok(right?.view.name === 'feedback');
+  assert.ok(right?.view?.name === 'feedback');
   assert.equal(right.view.fb.correct, true);
 
   const rescue = buildDemo('rescue', deck, T0);
-  assert.ok(rescue?.view.name === 'feedback');
+  assert.ok(rescue?.view?.name === 'feedback');
   assert.equal(rescue.view.fb.correct, false);
   assert.ok(rescue.view.fb.groups[0].nodeIds.length > 0, '答错的演示要有可标红的节点');
 
@@ -106,7 +106,7 @@ test('演示状态都能算出来，而且和名字对得上', () => {
   const cleared = buildDemo('cleared', deck, T0);
   assert.ok(cleared?.saved);
   assert.equal(remaining(cleared.saved.round), 0);
-  assert.equal(cleared.view.name, 'cleared');
+  assert.equal(cleared.view?.name, 'cleared');
 
   const recheck = buildDemo('recheck', deck, T0);
   assert.ok(recheck?.saved);

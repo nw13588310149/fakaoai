@@ -6,6 +6,7 @@
 import { publishable, validateContent } from '@fakao/content';
 import type { ContentDeck } from '@fakao/content';
 import raw from '@fakao/content/decks/civil-general.json';
+import { kpFrequencies } from './library.ts';
 
 const full = raw as unknown as ContentDeck;
 
@@ -22,3 +23,6 @@ export const deck: ContentDeck = PREVIEW ? full : publishable(full);
 
 /** 给页面的这份题库本身的错误（有的话页面直接报出来，不让刷） */
 export const deckErrors = validateContent(deck).filter((p) => p.level === 'error');
+
+/** 每个考点在考频样本里考过几题、哪几年（按它绑定的法条统计）。没有考频统计时是 null。构建时算好，不含题目文字 */
+export const kpFreq = kpFrequencies(deck.kps);

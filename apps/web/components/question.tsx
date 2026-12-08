@@ -1,5 +1,5 @@
 import type { ContentKp, ContentQuestion } from '@fakao/content';
-import { highlight, TYPE_HINT, TYPE_LABEL } from '@/lib/logic';
+import { highlight, nodeText, TYPE_HINT, TYPE_LABEL } from '@/lib/logic';
 import type { DeckIndex } from '@/lib/logic';
 import { Mindmap } from './mindmap';
 import { Badge, Card, cx } from './ui';
@@ -16,15 +16,17 @@ interface OptionListProps {
   selected: string[];
   /** 传了 misjudgedIds 就是已经交卷：锁定选项，标出对错，显示每个选项为什么对或错 */
   misjudgedIds?: string[];
+  /** 交卷以后用：在判错的选项下面写明它考的是导图上的哪一节 */
+  index?: DeckIndex;
   onToggle?: (id: string) => void;
 }
 
-export function OptionList({ question, selected, misjudgedIds, onToggle }: OptionListProps) {
+export function OptionList({ question, selected, misjudgedIds, index, onToggle }: OptionListProps) {
   const done = misjudgedIds !== undefined;
   const single = question.type === 'single' || question.type === 'judge';
   return (
     <ul className="space-y-3" role={single ? 'radiogroup' : 'group'} aria-label="选项">
-      {question.options.map((o, index) => {
+      {question.options.map((o, position) => {
         const chosen = selected.includes(o.id);
         const wrong = done && misjudgedIds.includes(o.id);
         let look = 'bg-white ring-1 ring-slate-200 hover:bg-slate-50';
@@ -44,6 +46,7 @@ export function OptionList({ question, selected, misjudgedIds, onToggle }: Optio
             look = 'bg-white ring-1 ring-slate-200';
           }
         }
+        const node = wrong && index ? nodeText(index.kp.get(o.kpId), o.nodeId) : '';
         const mark = question.type === 'judge' ? null : (
           <span
             className={cx(
@@ -65,6 +68,11 @@ export function OptionList({ question, selected, misjudgedIds, onToggle }: Optio
                   {o.why}
                 </span>
               ) : null}
+              {node ? (
+                <span data-option-node className="mt-2 block rounded-lg bg-rose-100/70 px-2.5 py-1.5 text-xs leading-5 text-rose-900">
+                  错在导图的这一节：{node}
+                </span>
+              ) : null}
             </span>
           </>
         );
@@ -78,7 +86,7 @@ export function OptionList({ question, selected, misjudgedIds, onToggle }: Optio
                 data-option
                 role={single ? 'radio' : 'checkbox'}
                 aria-checked={chosen}
-                title={`按数字键 ${index + 1} 也能选`}
+                title={`按数字键 ${position + 1} 也能选`}
                 onClick={() => onToggle?.(o.id)}
                 className={cx('flex min-h-14 w-full gap-3 rounded-2xl px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600', look)}
               >
@@ -115,10 +123,12 @@ interface KpProps {
   nodeIds: string[];
   index: DeckIndex;
   title?: string;
+  /** 原文（法条或考生自己的资料）一开始就展开 */
+  openSource?: boolean;
 }
 
-/** 急救卡的内容：这个考点的一句话结论、标红失分节点的导图、法条原文 */
-export function KpBody({ kp, nodeIds, index, title }: KpProps) {
+/** 急救卡的内容：这个考点的一句话结论、标红失分节点的导图、法条原文或考生资料的原文 */
+export function KpBody({ kp, nodeIds, index, title, openSource }: KpProps) {
   const marks = highlight(kp, nodeIds);
   const tier = index.tier.get(kp.tier);
   return (
@@ -137,7 +147,7 @@ export function KpBody({ kp, nodeIds, index, title }: KpProps) {
         <Mindmap root={kp.mindmap} hit={marks.hit} path={marks.path} />
       </div>
       {kp.lawRefs.length ? (
-        <details className="mt-5 rounded-xl bg-slate-50 px-4 py-3">
+        <details className="mt-5 rounded-xl bg-slate-50 px-4 py-3" open={openSource}>
           <summary className="cursor-pointer select-none text-sm font-medium text-slate-700">法条原文（{kp.lawRefs.length} 条）</summary>
           <dl className="mt-3 space-y-3">
             {kp.lawRefs.map((ref) => (
@@ -150,6 +160,12 @@ export function KpBody({ kp, nodeIds, index, title }: KpProps) {
               </div>
             ))}
           </dl>
+        </details>
+      ) : null}
+      {kp.source.excerpt ? (
+        <details className="mt-5 rounded-xl bg-slate-50 px-4 py-3" open={openSource}>
+          <summary className="cursor-pointer select-none text-sm font-medium text-slate-700">你的资料原文（{kp.source.excerpt.length} 字）</summary>
+          <p className="mt-3 whitespace-pre-line text-[13px] leading-6 text-slate-600">{kp.source.excerpt}</p>
         </details>
       ) : null}
     </>
