@@ -58,6 +58,7 @@ interface Config {
   signupPoints: number;
   askCost: number;
   payNote: string;
+  examDate: string;
 }
 interface FeedbackItem {
   id: number;
@@ -757,6 +758,7 @@ function ConfigPane() {
   const [signup, setSignup] = useState('');
   const [cost, setCost] = useState('');
   const [payNote, setPayNote] = useState('');
+  const [examDate, setExamDate] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -770,6 +772,7 @@ function ConfigPane() {
       setSignup(String(r.data.signupPoints));
       setCost(String(r.data.askCost));
       setPayNote(r.data.payNote);
+      setExamDate(r.data.examDate ?? '');
       setLoaded(true);
     });
   }, []);
@@ -783,7 +786,7 @@ function ConfigPane() {
       return;
     }
     setBusy(true);
-    const r = await api<Config>('/api/admin/config', 'POST', { signupPoints, askCost, payNote });
+    const r = await api<Config>('/api/admin/config', 'POST', { signupPoints, askCost, payNote, examDate });
     setBusy(false);
     setNote(r.ok ? { ok: true, text: '保存了，马上生效。' } : { ok: false, text: r.message });
   };
@@ -800,6 +803,9 @@ function ConfigPane() {
             <input name="askCost" inputMode="numeric" value={cost} onChange={(e) => setCost(e.target.value)} className={field} />
           </Labeled>
         </div>
+        <Labeled label="统一法考日期" hint="全国法考统一时间（留空表示待公布）。全站首页、欢迎页、学习计划与登录页都直接从服务器读取这里计算倒计时。">
+          <input type="date" name="examDate" value={examDate} onChange={(e) => setExamDate(e.target.value)} className={cx(field, 'sm:max-w-[14rem]')} />
+        </Labeled>
         <Labeled label="收款说明" hint="用户下单后看到的一段话：怎么付款（比如微信、支付宝转给谁）、付完怎么联系你。最多 600 字。不要写密码这类不能公开的东西，所有登录的用户都看得到。">
           <textarea name="payNote" rows={5} maxLength={600} value={payNote} onChange={(e) => setPayNote(e.target.value)} className={cx(inputClass, 'mt-1.5 resize-y')} />
         </Labeled>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Me } from '@/lib/account';
 import type { Reminder } from '@/lib/record';
 import { formatRoute } from '@/lib/route';
+import { resolveTheme, useThemeMode } from '@/lib/theme';
 import type { SyncInfo } from './account';
 import { Button, buttonClass, cx, Dialog, FOCUS, Icon, IconButton, Logo, Wordmark } from './ui';
 import type { IconName } from './ui';
@@ -39,10 +40,18 @@ const MENU: { href: string; label: string; icon: IconName }[] = [
  * 窄屏上左边显示标志（边栏不在），搜索收成一个图标。
  */
 export function TopBar({ account, sync, levelTitle, level, reminders, onRemind, onSearch, onSyncNow, onLogout }: TopBarProps) {
+  const [themeMode, setThemeMode] = useThemeMode();
+  const [mounted, setMounted] = useState(false);
   const [bell, setBell] = useState(false);
   const [menu, setMenu] = useState(false);
   const box = useRef<HTMLDivElement | null>(null);
   const user = account?.user ?? null;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted ? resolveTheme(themeMode) === 'dark' : false;
 
   /* 菜单开着时：点别处、按 Esc 关掉 */
   useEffect(() => {
@@ -83,6 +92,14 @@ export function TopBar({ account, sync, levelTitle, level, reminders, onRemind, 
             <kbd className="num shrink-0 rounded border border-line bg-sunken/60 px-1.5 py-0.5 text-[11px] text-ink-4">Ctrl K</kbd>
           </button>
           <IconButton label="搜索" icon="search" size="sm" className="md:hidden" onClick={onSearch} />
+
+          <IconButton
+            label={isDark ? '切换到浅色模式' : '切换到深色模式'}
+            icon={isDark ? 'sun' : 'moon'}
+            size="sm"
+            data-theme-quick
+            onClick={() => setThemeMode(isDark ? 'light' : 'dark')}
+          />
 
           <span className="relative">
             <IconButton label={reminders.length ? `提醒，${reminders.length} 条` : '提醒'} icon="bell" size="sm" data-bell={reminders.length} onClick={() => setBell(true)} />

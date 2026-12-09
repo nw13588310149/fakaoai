@@ -10,7 +10,7 @@ import { DAY, totals } from '@/lib/logic';
 import type { DeckIndex } from '@/lib/logic';
 import { NOTE_TEXT_MAX } from '@/lib/notes';
 import type { LawFav, Note } from '@/lib/notes';
-import { BADGES, daysToExam, levelOf, recentDays, streakOf } from '@/lib/profile';
+import { BADGES, levelOf, recentDays, streakOf } from '@/lib/profile';
 import type { Profile } from '@/lib/profile';
 import { DAILY_GOALS, SESSION_SIZES } from '@/lib/progress-store';
 import type { Saved, Settings } from '@/lib/progress-store';
@@ -39,6 +39,9 @@ interface MeProps {
   index: DeckIndex | null;
   saved: Saved | null;
   settings: Settings;
+  /** 服务端统一维护的法考日期与倒计时 */
+  examDate: string | null;
+  examDays: number | null;
   profile: Profile;
   now: number;
   preview: boolean;
@@ -126,16 +129,16 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
  * 计划、记录、收藏、设置都在这里，不占一级导航。
  */
 export function Me(props: MeProps) {
-  const { section, deck, saved, settings, profile, now, favs, account, sync, onAccount, onSyncNow } = props;
+  const { section, deck, saved, settings, examDays, profile, now, favs, account, sync, onAccount, onSyncNow } = props;
   const user = account?.user ?? null;
   const level = levelOf(profile.xp);
   const streak = streakOf(profile.days, now);
-  const exam = daysToExam(settings.examDate, now);
+  const exam = examDays;
   const got = BADGES.filter((b) => profile.badges[b.id]).length;
   const shown: MeSection = section ?? 'record';
   const subOf: Record<MeSection, string> = {
     record: '做题、正确率、掌握进度',
-    plan: exam !== null && exam >= 0 ? `距法考还有 ${exam} 天` : '定一个考试日期，算算节奏',
+    plan: exam !== null && exam >= 0 ? `距法考还有 ${exam} 天` : '查看这一轮的学习节奏',
     favorites: favs.length ? `${favs.length} 道题` : '答题时点星标收藏',
     badges: `拿到 ${got} / ${BADGES.length}`,
     settings: user ? '账号与安全、目标、外观、备份' : '目标、外观、数据备份',
@@ -390,8 +393,8 @@ function ExamList({ exams }: { exams: ExamRecord[] }) {
 
 /* ---------- 学习计划 ---------- */
 
-function PlanPane({ deck, saved, settings, profile, now, onSettings }: MeProps) {
-  const exam = daysToExam(settings.examDate, now);
+function PlanPane({ deck, saved, settings, examDate, examDays, profile, now, onSettings }: MeProps) {
+  const exam = examDays;
   const sum = saved ? totals(saved.round) : { total: deck?.kps.length ?? 0, done: 0, left: deck?.kps.length ?? 0 };
   const plan = studyPlan(sum.left, exam, profile.days, now);
   const stages = planStages(saved?.round ?? null, deck?.kps.length ?? 0);
@@ -404,7 +407,7 @@ function PlanPane({ deck, saved, settings, profile, now, onSettings }: MeProps) 
     plan.status === 'done'
       ? { tone: 'ok', title: '这一轮的考点都掌握了', text: '接下来按时做抽查，或者开始下一轮，把错过的再过一遍。' }
       : plan.status === 'noDate'
-        ? { tone: 'info', title: '还没设考试日期', text: '在下面填上考试日期，就能算出每天至少要掌握几个考点。' }
+        ? { tone: 'info', title: '新一年度考试日期暂未公布', text: '等待司法部年度公告发布后，服务器会自动更新全国统一倒计时。' }
         : plan.status === 'noPace'
           ? { tone: 'info', title: `每天至少掌握 ${plan.perDay} 个考点`, text: '最近 7 天还没有掌握过考点，学几天以后这里会告诉你赶不赶得上。' }
           : plan.status === 'onTrack'
@@ -477,8 +480,12 @@ function PlanPane({ deck, saved, settings, profile, now, onSettings }: MeProps) 
 
       <Block title="调整计划">
         <div className="space-y-5">
-          <Field label="考试日期" hint={exam === null ? '日期以司法部当年的公告为准。' : exam >= 0 ? `还有 ${exam} 天。日期以司法部当年的公告为准。` : '这个日期已经过了。'}>
-            <input type="date" aria-label="考试日期" value={settings.examDate ?? ''} onChange={(e) => onSettings({ ...settings, examDate: /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) ? e.target.value : null })} className={cx(inputClass, 'h-11 sm:max-w-[14rem]')} />
+          <Field label="统一法考日期" hint="全国法考日期统一，由服务器按司法部年度公告自动同步，无需手动填写。">
+            <div className="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink sm:max-w-md" data-server-exam-date={examDate ?? ''}>
+              <Icon name="calendarCheck" className="h-4 w-4 text-brand" />
+              <span className="num font-semibold">{examDate ?? '暂未公布'}</span>
+              {exam !== null && exam >= 0 ? <span className="num ml-auto text-xs font-medium text-brand-ink">还有 {exam} 天</span> : null}
+            </div>
           </Field>
           <Field label="每日目标" hint="每天想拿多少经验。答对一题 10，掌握一个考点再加 20。">
             <Segmented label="每日目标" value={settings.dailyGoal} options={DAILY_GOALS.map((g, i) => ({ value: g, label: `${g}`, hint: GOAL_HINT[i] }))} onChange={(dailyGoal) => onSettings({ ...settings, dailyGoal })} />
@@ -789,9 +796,6 @@ function SettingsPane({ deck, saved, settings, preview, demo, now, account, onAc
           </Field>
           <Field label="一组做几道题" hint="做满就结算一次。时间碎就选少一点。">
             <Segmented label="一组做几道题" value={settings.sessionSize} options={SESSION_SIZES.map((s) => ({ value: s, label: `${s} 道` }))} onChange={(sessionSize) => onSettings({ ...settings, sessionSize })} />
-          </Field>
-          <Field label="考试日期" hint="填了以后首页会显示还有几天。日期以司法部当年的公告为准。">
-            <input type="date" aria-label="考试日期" value={settings.examDate ?? ''} onChange={(e) => onSettings({ ...settings, examDate: /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) ? e.target.value : null })} className={cx(inputClass, 'h-11 sm:max-w-[14rem]')} />
           </Field>
         </div>
       </Block>

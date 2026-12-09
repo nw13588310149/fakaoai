@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { dueRechecks, nextQuestion, startRound, startSession } from '@fakao/core';
 import type { StartOptions } from '@fakao/core';
 import type { ContentDeck, ContentQuestion } from '@fakao/content';
-import { fetchMe, forgetSyncUser, hasAccountFlag, setAccountFlag, signOut as signOutAndClear, syncNow } from '@/lib/account';
+import { fetchExamCountdown, fetchMe, forgetSyncUser, hasAccountFlag, setAccountFlag, signOut as signOutAndClear, syncNow } from '@/lib/account';
 import type { Me as AccountState, SyncResult } from '@/lib/account';
 import { applyBackup, deletePrivateDeck, listPrivateDecks, makeBackup, parseBackup, savePrivateDeck } from '@/lib/deck-store';
 /* 只引入类型：lib/decks.ts 和 lib/library.ts 只能在服务端用 */
@@ -116,6 +116,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   const [problem, setProblem] = useState('');
   const [saved, setSaved] = useState<Saved | null>(null);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [serverExam, setServerExam] = useState<{ examDate: string | null; daysLeft: number | null }>({ examDate: null, daysLeft: null });
   const [profile, setProfile] = useState<Profile>(emptyProfile);
   /* 档案的最新值：同一次操作里可能连着记两笔（比如报错以后紧接着结算），要读到刚记的那一笔 */
   const profileRef = useRef<Profile>(profile);
@@ -218,6 +219,11 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     const initial = parseRoute(window.location.hash);
     const onHash = () => setRoute(parseRoute(window.location.hash));
     window.addEventListener('hashchange', onHash);
+
+    /* 从服务器统一读取全国法考日期与倒计时（不依赖本机手工填写） */
+    void fetchExamCountdown().then((r) => {
+      if (alive && r.ok) setServerExam({ examDate: r.data.examDate, daysLeft: r.data.daysLeft });
+    });
 
     /* 确认登录以后才开始（见下面的 fetchMe） */
     const begin = () => {
@@ -1045,13 +1051,16 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     );
   }
 
+  const examDate = demo ? settings.examDate : serverExam.examDate;
+  const examDays = demo || saved?.clockOffset ? daysToExam(examDate, now) : serverExam.daysLeft;
+
   if (!settings.onboarded) {
     return framed(
       <Welcome
         goal={settings.dailyGoal}
         onGoal={(dailyGoal) => setSettings({ ...settings, dailyGoal })}
-        examDate={settings.examDate}
-        onExamDate={(examDate) => setSettings({ ...settings, examDate })}
+        examDate={examDate}
+        examDays={examDays}
         userName={demo ? null : (account?.user?.name ?? null)}
         onDone={() => {
           updateSettings({ ...settings, onboarded: true });
@@ -1076,7 +1085,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     goal: settings.dailyGoal,
     xpToday: profile.days[dayKey(now)]?.xp ?? 0,
     wrongOpen: wrongBook.filter((e) => e.fixedAt === undefined).length,
-    examDays: daysToExam(settings.examDate, now),
+    examDays,
     streak: streakOf(profile.days, now).count,
     hour: new Date(now).getHours(),
   });
@@ -1143,6 +1152,8 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
           index={index}
           saved={saved}
           settings={settings}
+          examDate={examDate}
+          examDays={examDays}
           profile={profile}
           now={now}
           preview={preview}
@@ -1182,6 +1193,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
           notice={notice}
           profile={profile}
           settings={settings}
+          examDays={examDays}
           currentKpId={currentKpId}
           freq={freq}
           wrongBook={wrongBook}

@@ -48,9 +48,11 @@ export interface Config {
   askCost: number;
   /** 收款说明：用户下单后看到的一段话（怎么付款、付完找谁） */
   payNote: string;
+  /** 全国统一法考日期（YYYY-MM-DD），留空表示暂未公布 */
+  examDate: string;
 }
 
-export const DEFAULT_CONFIG: Config = { signupPoints: 20, askCost: 1, payNote: '' };
+export const DEFAULT_CONFIG: Config = { signupPoints: 20, askCost: 1, payNote: '', examDate: '2027-09-18' };
 
 const DEFAULT_PLANS: Plan[] = [
   { id: 'starter', name: '入门', price: 19900, points: 2000, blurb: '够一轮复习用', features: ['问答点不过期'], enabled: true, sort: 1 },
@@ -62,6 +64,18 @@ export const LIMITS = { price: 10_000_000, points: 10_000_000, name: 20, blurb: 
 const newId = (bytes = 9): string => randomBytes(bytes).toString('base64url');
 const int = (v: unknown, min: number, max: number): number | null => (typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : null);
 const text = (v: unknown, max: number): string => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max) : '');
+const isoDate = (v: unknown): string | null => {
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
+  if (s === '') return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(y, mo - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? s : null;
+};
 
 /* ---------- 可配置的参数 ---------- */
 
@@ -79,6 +93,7 @@ export function getConfig(): Config {
     signupPoints: int(stored.signupPoints, 0, LIMITS.points) ?? DEFAULT_CONFIG.signupPoints,
     askCost: int(stored.askCost, 0, 1000) ?? DEFAULT_CONFIG.askCost,
     payNote: typeof stored.payNote === 'string' ? stored.payNote : DEFAULT_CONFIG.payNote,
+    examDate: isoDate(stored.examDate) ?? DEFAULT_CONFIG.examDate,
   };
 }
 
@@ -98,6 +113,11 @@ export function setConfig(raw: unknown): string | null {
     next.askCost = v;
   }
   if (input.payNote !== undefined) next.payNote = text(input.payNote, LIMITS.payNote);
+  if (input.examDate !== undefined) {
+    const v = isoDate(input.examDate);
+    if (v === null) return '统一法考日期格式不对，请填 YYYY-MM-DD 或留空。';
+    next.examDate = v;
+  }
   const put = getDb().prepare('INSERT INTO config (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value');
   for (const [key, value] of Object.entries(next)) put.run(key, JSON.stringify(value));
   return null;

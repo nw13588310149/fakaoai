@@ -52,6 +52,13 @@ async function call<T>(url: string, method = 'GET', body?: unknown): Promise<Res
 export const api = call;
 
 export const fetchMe = (): Promise<Result<Me>> => call<Me>('/api/auth/session');
+
+export interface ExamCountdown {
+  examDate: string | null;
+  serverNow: number;
+  daysLeft: number | null;
+}
+export const fetchExamCountdown = (): Promise<Result<ExamCountdown>> => call<ExamCountdown>('/api/exam-date');
 export const login = (account: string, password: string): Promise<Result<Me>> => call<Me>('/api/auth/session', 'POST', { account, password });
 export const register = (account: string, password: string, name: string): Promise<Result<Me>> => call<Me>('/api/auth/account', 'POST', { account, password, name });
 export const logout = (): Promise<Result<{ ok: true }>> => call('/api/auth/session', 'DELETE');

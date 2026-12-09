@@ -52,17 +52,22 @@ test('套餐：默认两档（入门 199、旗舰 499），管理员能改、能
   }
 });
 
-test('配置：注册送多少点、问一次扣多少点、收款说明都能改，写得不对的不收', () => {
+test('配置：注册送多少点、问一次扣多少点、收款说明、统一法考日期都能改，写得不对的不收', () => {
   assert.deepEqual(getConfig(), DEFAULT_CONFIG);
-  assert.equal(setConfig({ signupPoints: 50, askCost: 2, payNote: '  微信转账后把订单号发给客服  ' }), null);
-  assert.deepEqual(getConfig(), { signupPoints: 50, askCost: 2, payNote: '微信转账后把订单号发给客服' });
+  assert.equal(setConfig({ signupPoints: 50, askCost: 2, payNote: '  微信转账后把订单号发给客服  ', examDate: '2027-09-19' }), null);
+  assert.deepEqual(getConfig(), { signupPoints: 50, askCost: 2, payNote: '微信转账后把订单号发给客服', examDate: '2027-09-19' });
   assert.equal(typeof setConfig({ signupPoints: -1 }), 'string');
   assert.equal(typeof setConfig({ askCost: 1.5 }), 'string');
+  assert.equal(typeof setConfig({ examDate: '2027-02-30' }), 'string');
+  assert.equal(typeof setConfig({ examDate: '明年九月' }), 'string');
   assert.equal(typeof setConfig('x'), 'string');
   assert.equal(getConfig().signupPoints, 50, '没收的不动原来的');
+  assert.equal(getConfig().examDate, '2027-09-19', '格式不对的日期不动原来的');
+  assert.equal(setConfig({ examDate: '' }), null, '留空表示暂未公布');
+  assert.equal(getConfig().examDate, '');
   assert.equal(setConfig({ payNote: '字'.repeat(LIMITS.payNote + 50) }), null);
   assert.equal(getConfig().payNote.length, LIMITS.payNote, '太长的截断');
-  setConfig({ signupPoints: DEFAULT_CONFIG.signupPoints, askCost: DEFAULT_CONFIG.askCost, payNote: '' });
+  setConfig({ signupPoints: DEFAULT_CONFIG.signupPoints, askCost: DEFAULT_CONFIG.askCost, payNote: '', examDate: DEFAULT_CONFIG.examDate });
 });
 
 test('问答点：加减都记流水，不够扣时一点都不动', () => {

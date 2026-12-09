@@ -1,64 +1,42 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import type { CSSProperties, FormEvent, ReactNode } from 'react';
-import { dropOthersData, fetchMe, login, register, setAccountFlag, signOut as signOutAndClear, syncNow } from '@/lib/account';
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { dropOthersData, fetchExamCountdown, fetchMe, login, register, setAccountFlag, signOut as signOutAccount, syncNow } from '@/lib/account';
 import type { Account } from '@/lib/account';
+import { resolveTheme, useThemeMode } from '@/lib/theme';
 import { Button, buttonClass, cx, FOCUS, Icon, inputClass, Logo, Notice, Tabs } from './ui';
 import type { IconName } from './ui';
 
 type Mode = 'login' | 'register';
 
-/* 背景：一段 8 秒的无声循环视频（深灰的墙前挂着一架慢慢摆动的天平，左边三分之一是天平，右边是空的）。封面是它的第一帧，视频没加载出来时先显示 */
-const VIDEO = '/assets/v1/login-equilibrium.mp4';
-const POSTER = '/assets/v1/login-equilibrium-poster.jpg';
+const EASE_EDITORIAL = [0.16, 1, 0.3, 1] as const;
 
-/* 登录后回到哪：地址里的 next 只认站内的页面（#/ 开头的，或者管理端 /admin），别的一律回首页 */
+/* 登录后回到哪：地址里的 next 只认站内的页面（#/ 开头），别的一律回首页 */
 function nextUrl(): string {
   const next = new URLSearchParams(window.location.search).get('next') ?? '';
-  if (next === '/admin') return '/admin';
   return /^#\/[\w\-/%.]*$/.test(next) ? `/${next}` : '/';
 }
 
 /* 手机号或邮箱写得像不像（只是提前提醒，算不算数由服务器定） */
 const looksLikeAccount = (text: string): boolean => /^1\d{10}$/.test(text.trim()) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim());
 
-const POINTS: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'refresh', title: '换设备接着练', text: '进度、错题、笔记跟着账号走' },
-  { icon: 'shield', title: '记录存在账号里', text: '清浏览器、换电脑都不会丢' },
-  { icon: 'sparkle', title: '注册送问答点', text: '答完题还不懂，可以问 AI' },
+const PILLARS: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'refresh', title: '心流接续', text: '手机与电脑无缝同步，进度与笔记随行' },
+  { icon: 'target', title: '只盯核心', text: '已掌握考点不再重复，时间留给高频重难点' },
+  { icon: 'shield', title: '安心留存', text: '云端加密守护每一次练习，换设备无损延续' },
 ];
 
-/* 入场的先后：每个元素晚多少毫秒出场（动画本身在 globals.css 的 login-* 里） */
-const at = (ms: number): CSSProperties => ({ '--d': `${ms}ms` }) as CSSProperties;
-/* 表单卡片在入场的第几毫秒开始浮出来 */
-const CARD_AT = 700;
-/*
- * 卡片里的内容还要等多少毫秒再开始出场。只有刚打开页面时不是 0：
- * 内容要等问完服务器才画出来，那时卡片多半还没开始浮出来，不等的话里面几块会在看不见的时候就做完了
- */
-const Lead = createContext(0);
-
-/* 表单里的每一块依次浮上来，一块比一块晚 70 毫秒 */
-function Step({ i, className, children }: { i: number; className?: string; children: ReactNode }) {
-  const lead = useContext(Lead);
-  /* 出场时间在这一块第一次画出来时定下，之后不跟着变 */
-  const [delay] = useState(() => lead + i * 70);
-  return (
-    <div className={cx('login-up', className)} style={at(delay)}>
-      {children}
-    </div>
-  );
-}
-
 /**
- * 登录页（地址 /login，带 ?mode=register 直接到注册，带 ?next= 登录后回到那一页）。
- * 整页以那段天平的视频为底：宽屏时视频铺满，天平在左边，左下角是标题和三条要点，右边空着的地方浮着表单；
- * 窄屏时视频在上半屏，表单从下面浮上来盖住一点。背景是深色的，所以这一页不跟主题走，始终用深色配色（.force-dark）。
- * 入场：背景先从黑里慢慢显出来，然后依次是品牌、标题（一行一行升上来）、说明和要点、表单。系统开了「减少动态效果」时不做入场、视频也不动。
- * 登录或注册成功后先把这台设备和账号里的数据对齐一次，再回到应用里。
+ * 沉浸式登录页（/login）：以《平衡之诗》无声循环动态雕塑为全屏视觉基底。
+ * 开场动效：先由深墨展陈幕布勾勒一根从微倾归于水平平衡的极简衡杆与朱砂支点，浮现「爱上法，爱上法考」，
+ * 随后幕布柔和退场，雕塑光影缓缓亮起、品牌文案与悬浮登录卡片分阶入场，全程与会话探测并行，消除灰条骨架闪烁。
  */
 export function LoginPage() {
+  const prefersReduced = useReducedMotion();
+  const [themeMode, setThemeMode] = useThemeMode();
+  const [mounted, setMounted] = useState(false);
   const [mode, setMode] = useState<Mode>('login');
   const [account, setAccount] = useState('');
   const [password, setPassword] = useState('');
@@ -68,59 +46,62 @@ export function LoginPage() {
   const [error, setError] = useState('');
   /* undefined = 还在问服务器；null = 没登录 */
   const [user, setUser] = useState<Account | null | undefined>(undefined);
+  const [examDays, setExamDays] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-  const [lead, setLead] = useState(0);
+  /* 沉浸式开场幕布：减少动态效果时直接跳过；正常情况下 ~920ms 后丝滑退场并进入主景 */
+  const [introOpen, setIntroOpen] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const accountRef = useRef<HTMLInputElement | null>(null);
-  const cardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    setMounted(true);
     if (new URLSearchParams(window.location.search).get('mode') === 'register') setMode('register');
     let alive = true;
     void fetchMe().then((r) => {
-      if (!alive) return;
-      /* 卡片的入场走到第几毫秒了（没在做入场就拿不到，那就不等）：里面的内容等卡片露出来一点再一块一块出场 */
-      const t = cardRef.current?.getAnimations?.()[0]?.currentTime;
-      setLead(typeof t === 'number' ? Math.max(0, Math.round(CARD_AT + 150 - t)) : 0);
-      setUser(r.ok ? r.data.user : null);
+      if (alive) setUser(r.ok ? r.data.user : null);
+    });
+    void fetchExamCountdown().then((r) => {
+      if (alive && r.ok && r.data.daysLeft !== null && r.data.daysLeft >= 0) setExamDays(r.data.daysLeft);
     });
     return () => {
       alive = false;
     };
   }, []);
 
-  /* 视频始终静音；系统开了「减少动态效果」就停在封面上；浏览器不让自动播放时也停在封面上 */
+  useEffect(() => {
+    if (prefersReduced) {
+      setIntroOpen(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setIntroOpen(false), 920);
+    return () => window.clearTimeout(timer);
+  }, [prefersReduced]);
+
+  /* 严格静音，并遵循系统的「减少动态效果」偏好 */
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
     v.muted = true;
     v.defaultMuted = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.volume = 0;
+    if (prefersReduced) {
       v.pause();
       setPaused(true);
       return;
     }
-    void v.play().catch(() => setPaused(true));
-  }, []);
-
-  /* 宽屏上等入场差不多做完，把光标放进账号框；手机上不放（一放就弹键盘，把画面挡了） */
-  const signedOut = user === null;
-  useEffect(() => {
-    if (!signedOut || !window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return;
-    const timer = window.setTimeout(() => accountRef.current?.focus({ preventScroll: true }), 1600);
-    return () => window.clearTimeout(timer);
-  }, [signedOut]);
+    void v.play().catch(() => {
+      /* 浏览器拦截自动播放时保持静态首帧封面即可 */
+    });
+  }, [prefersReduced]);
 
   const toggleMotion = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
       v.muted = true;
-      void v.play().then(
-        () => setPaused(false),
-        () => undefined,
-      );
+      v.volume = 0;
+      void v.play().catch(() => undefined);
+      setPaused(false);
     } else {
       v.pause();
       setPaused(true);
@@ -141,10 +122,9 @@ export function LoginPage() {
       setError(result.message);
       return;
     }
+    if (result.data.user) dropOthersData(result.data.user.id);
     setAccountFlag(true);
     setBusy('sync');
-    /* 这台设备上留着的如果是另一个账号的数据，先清掉，不混进现在这个账号 */
-    if (result.data.user) dropOthersData(result.data.user.id);
     /* 对齐没成功也让人进去：应用打开时会再对齐一次 */
     await syncNow();
     window.location.replace(nextUrl());
@@ -152,273 +132,446 @@ export function LoginPage() {
 
   const signOut = async () => {
     setBusy('logout');
-    const result = await signOutAndClear();
+    const result = await signOutAccount();
     setBusy('');
     if (!result.ok) {
       setError(result.message);
       return;
     }
-    setLead(0);
     setUser(null);
   };
 
-  const motionButton = (className: string) => (
-    <button
-      type="button"
-      onClick={toggleMotion}
-      aria-pressed={paused}
-      data-login-motion={paused ? 'paused' : 'playing'}
-      className={cx('inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 text-xs font-medium text-white/70 backdrop-blur-md transition-colors hover:border-white/30 hover:text-white', FOCUS, className)}
-    >
-      <Icon name={paused ? 'play' : 'stop'} className="h-3 w-3" filled />
-      {paused ? '播放背景' : '暂停背景'}
-    </button>
-  );
+  const revealed = !introOpen;
+  const isDark = mounted ? resolveTheme(themeMode) === 'dark' : true;
+  const toggleTheme = () => setThemeMode(isDark ? 'light' : 'dark');
 
   return (
-    <main data-login-page data-theme="dark" className="force-dark relative min-h-dvh overflow-x-hidden bg-[#0d0f10] text-white">
-      {/*
-        背景：封面先显出来，视频能播了再盖上去。宽屏铺满整屏，窄屏占上半屏。
-        画面比容器高一截、往上挪一截：天平原本挂在画面正中，挪上去以后下半部分空出来放标题，标题和摆动的圆盘、方块不会叠在一起
-      */}
-      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 h-[430px] overflow-hidden lg:inset-0 lg:h-auto">
-        <div className="login-reveal absolute inset-x-0 -top-[70px] h-[500px] lg:-top-[18%] lg:h-[118%]">
-          <img src={POSTER} alt="" className="absolute inset-0 h-full w-full object-cover object-[14%_42%] lg:object-[24%_50%]" />
-          <video
-            ref={videoRef}
-            src={VIDEO}
-            poster={POSTER}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            onCanPlay={() => setVideoReady(true)}
-            className={cx('absolute inset-0 h-full w-full object-cover object-[14%_42%] transition-opacity duration-1000 lg:object-[24%_50%]', videoReady ? 'opacity-100' : 'opacity-0')}
-          />
-        </div>
-        {/* 压暗：窄屏往下融进页面底色；宽屏左下（文字）和右边（表单）压暗一点，天平那一块不动 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-[#0d0f10] lg:from-black/35 lg:via-transparent lg:to-black/70" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent via-transparent to-[#0d0f10]/80 lg:block" />
-      </div>
+    <main className="relative min-h-dvh overflow-x-hidden bg-[#121415] text-white" data-login-page>
+      {/* 沉浸式初始加载开场幕布：极简天平由微倾归于水平，随后柔和退场揭开动态雕塑 */}
+      <AnimatePresence>
+        {introOpen ? (
+          <motion.div
+            key="login-curtain"
+            aria-hidden
+            data-login-intro
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.65, ease: EASE_EDITORIAL } }}
+            className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0c0e0f] px-6"
+          >
+            <div className="flex flex-col items-center">
+              {/* 动态平衡雕塑微缩符号：悬线垂落 -> 衡杆由倾斜缓缓归平 -> 左右暖白圆点与朱砂方点亮起 */}
+              <div className="relative flex h-16 w-40 items-center justify-center">
+                <motion.span
+                  initial={{ scaleY: 0, opacity: 0 }}
+                  animate={{ scaleY: 1, opacity: 0.55 }}
+                  transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
+                  className="absolute top-0 h-8 w-px origin-top bg-white/50"
+                />
+                <motion.div
+                  initial={{ rotate: -8, scaleX: 0.25, opacity: 0 }}
+                  animate={{ rotate: 0, scaleX: 1, opacity: 1 }}
+                  transition={{ duration: 0.68, ease: EASE_EDITORIAL }}
+                  className="relative flex w-32 items-center justify-between"
+                >
+                  <span className="h-[1.5px] w-full bg-gradient-to-r from-white/50 via-white/85 to-white/50" />
+                  <motion.span
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.2, duration: 0.32, ease: EASE_EDITORIAL }}
+                    className="absolute -left-1.5 top-2.5 h-3 w-3 rounded-full bg-[#EFE7D4] shadow-[0_0_16px_rgba(239,231,212,0.45)]"
+                  />
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.1, duration: 0.25, ease: EASE_EDITORIAL }}
+                    className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand"
+                  />
+                  <motion.span
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.28, duration: 0.32, ease: EASE_EDITORIAL }}
+                    className="absolute -right-1.5 top-2.5 h-3 w-3 rounded-[2px] bg-brand shadow-[0_0_16px_rgba(229,72,77,0.45)]"
+                  />
+                </motion.div>
+              </div>
 
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[1400px] flex-col lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-        <section className="flex flex-col px-5 pt-5 sm:px-8 lg:px-12 lg:py-10 xl:px-16 xl:py-12">
-          <div className="login-up flex items-center justify-between gap-4" style={at(150)}>
-            <a href="/" className={cx('flex w-fit items-center gap-3 rounded-xl', FOCUS)}>
-              <Logo size={38} />
-              <span className="flex flex-col">
-                <span className="text-lg font-bold leading-6 tracking-tight text-white">爱上法考</span>
-                <span className="text-[11px] leading-4 text-white/55">AI 驱动的法考刷题与提分工具</span>
+              <motion.p
+                initial={{ opacity: 0, y: 10, letterSpacing: '0.26em' }}
+                animate={{ opacity: 1, y: 0, letterSpacing: '0.14em' }}
+                transition={{ delay: 0.16, duration: 0.55, ease: EASE_EDITORIAL }}
+                className="mt-4 text-lg font-semibold text-white"
+              >
+                爱上法，爱上法考
+              </motion.p>
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.5 }}
+                transition={{ delay: 0.3, duration: 0.45 }}
+                className="mt-2 text-[10px] font-medium tracking-[0.34em] text-white"
+              >
+                EQUILIBRIUM
+              </motion.span>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      {/* 全屏沉浸式无声动态雕塑背景层：随幕布退场缓缓微缩显影 */}
+      <motion.div
+        aria-hidden
+        initial={prefersReduced ? false : { scale: 1.06, opacity: 0.35 }}
+        animate={{ scale: revealed ? 1 : 1.06, opacity: revealed ? 1 : 0.35 }}
+        transition={{ duration: 1.15, ease: EASE_EDITORIAL }}
+        className="pointer-events-none fixed inset-x-0 top-0 h-[330px] overflow-hidden bg-[#121415] sm:h-[370px] lg:inset-0 lg:h-full"
+      >
+        <img
+          src="/assets/v1/login-equilibrium-poster.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-[12%_48%] lg:object-[18%_50%]"
+        />
+        <video
+          ref={videoRef}
+          src="/assets/v1/login-equilibrium.mp4"
+          poster="/assets/v1/login-equilibrium-poster.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          onCanPlay={() => setVideoReady(true)}
+          className={cx(
+            'absolute inset-0 h-full w-full object-cover object-[12%_48%] transition-opacity duration-700 lg:object-[18%_50%]',
+            videoReady ? 'opacity-100' : 'opacity-0',
+          )}
+        />
+        {/* 仅在上下边沿和右侧轻度收暗，让天平雕塑、暖白陶片、朱砂砝码与墙面投影完全透亮呈现 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0b0d0e]/55 via-transparent to-[#121415] lg:from-[#0b0d0e]/45 lg:via-transparent lg:to-[#0b0d0e]/88" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent via-transparent to-[#0c0e0f]/75 lg:block" />
+      </motion.div>
+
+      {/* 主布局：桌面端左展陈雕塑 + 右悬浮登录卡；移动端上雕塑视窗 + 下悬浮登录卡 */}
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        {/* 桌面端右上角快捷深浅切换，与左上品牌标水平对齐 */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: -10 }}
+          animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : -10 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: EASE_EDITORIAL }}
+          className="absolute right-10 top-10 z-20 hidden lg:block xl:right-14 xl:top-12"
+        >
+          <button
+            type="button"
+            onClick={toggleTheme}
+            data-theme-quick
+            aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
+            className={cx(
+              'inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3.5 text-xs font-medium text-white/80 backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 hover:border-white/30 hover:bg-black/45 hover:text-white active:scale-[0.97]',
+              FOCUS,
+            )}
+          >
+            <Icon name={isDark ? 'sun' : 'moon'} className="h-3.5 w-3.5" />
+            <span>{isDark ? '浅色模式' : '深色模式'}</span>
+          </button>
+        </motion.div>
+
+        {/* 左侧品牌展陈区（宽屏） / 顶部沉浸雕塑视窗（窄屏） */}
+        <section className="flex flex-col justify-between px-5 pb-5 pt-5 sm:px-8 lg:px-12 lg:py-10 xl:px-16 xl:py-12">
+          {/* 顶部品牌栏 */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : -10 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: EASE_EDITORIAL }}
+            className="flex items-center justify-between gap-4"
+          >
+            <a href="/" className={cx('group flex w-fit items-center gap-3 rounded-xl', FOCUS)}>
+              <Logo size={38} className="shadow-cta transition-transform duration-200 group-hover:scale-105" />
+              <span className="inline-flex flex-col">
+                <span className="whitespace-nowrap text-lg font-bold tracking-tight text-white">爱上法考</span>
+                <span className="text-[11px] leading-4 text-white/55">与法理同行 · 精准提分</span>
               </span>
             </a>
-            {motionButton('lg:hidden')}
-          </div>
 
-          {/* 窄屏：画面中段留给天平，标题压在视频的下沿 */}
-          <div className="flex min-h-[280px] flex-col justify-end pb-5 pt-10 lg:hidden">
-            <span aria-hidden className="login-rule mb-3 block h-0.5 w-8 rounded-full bg-brand" style={at(450)} />
-            <h2 className="overflow-hidden text-[22px] font-bold leading-8 tracking-tight text-white">
-              <span className="login-line" style={at(520)}>
-                把时间花在真正重要的考点上
-              </span>
-            </h2>
-          </div>
+            <div className="flex items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                data-theme-quick
+                aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
+                className={cx(
+                  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/25 text-white/75 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-black/40 hover:text-white active:scale-95',
+                  FOCUS,
+                )}
+              >
+                <Icon name={isDark ? 'sun' : 'moon'} className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={toggleMotion}
+                aria-pressed={paused}
+                aria-label={paused ? '继续背景动态' : '暂停背景动态'}
+                className={cx(
+                  'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/25 px-3 text-xs font-medium text-white/70 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-black/40 hover:text-white',
+                  FOCUS,
+                )}
+              >
+                <Icon name={paused ? 'play' : 'stop'} className="h-3 w-3" filled />
+                <span>{paused ? '继续动态' : '静置背景'}</span>
+              </button>
+            </div>
+          </motion.div>
 
-          {/* 宽屏：中间空着给天平，标题和要点在左下角 */}
-          <div className="mt-auto hidden pt-16 lg:block" data-login-hero>
-            <span aria-hidden className="login-rule mb-4 block h-0.5 w-10 rounded-full bg-brand" style={at(500)} />
-            <h2 className="text-[36px] font-bold leading-[1.2] tracking-tight text-white xl:text-[42px]">
-              <span className="block overflow-hidden">
-                <span className="login-line" style={at(580)}>
-                  把时间花在
+          {/* 移动端雕塑展示呼吸视窗：让出画面中段给动态天平与朱砂砝码 */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 12 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: EASE_EDITORIAL }}
+            className="flex min-h-[210px] flex-col justify-end pt-32 sm:min-h-[240px] lg:hidden"
+          >
+            <div className="mb-2.5 flex items-center gap-2.5">
+              <span aria-hidden className="block h-0.5 w-7 rounded-full bg-brand" />
+              {examDays !== null ? (
+                <span className="num text-[11px] font-medium tracking-[0.14em] text-white/75" data-login-exam-days={examDays}>
+                  距全国法考还有 <strong className="font-semibold text-white">{examDays}</strong> 天
                 </span>
-              </span>
-              <span className="block overflow-hidden">
-                <span className="login-line" style={at(710)}>
-                  真正重要的考点上
-                </span>
-              </span>
-            </h2>
-            <p className="login-up mt-3 max-w-md text-[15px] leading-7 text-white/70" style={at(980)}>
-              答错当场看懂，掌握的考点不再出。登录后开始练。
-            </p>
-            {/* 屏幕矮的时候（不到 760 像素高）不显示这三条，免得文字块太高、顶到天平 */}
-            <ul className="mt-6 hidden max-w-xl grid-cols-3 gap-6 border-t border-white/12 pt-5 [@media(min-height:760px)]:grid">
-              {POINTS.map((p, i) => (
-                <li key={p.title} className="login-up" style={at(1120 + i * 110)}>
-                  <p className="flex items-center gap-2 text-[13px] font-semibold text-white">
+              ) : null}
+            </div>
+            <h2 className="text-2xl font-bold leading-8 tracking-tight text-white">爱上法，爱上法考</h2>
+            <p className="mt-1 text-[13px] leading-5 text-white/72">把厚书读薄，在秩序与思辨间从容过关。</p>
+          </motion.div>
+
+          {/* 宽屏中段完全留空给动态雕塑，底部克制承载理念与三项保障 */}
+          <div className="mt-auto hidden pt-24 lg:block">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 16 }}
+              transition={{ duration: 0.72, delay: 0.14, ease: EASE_EDITORIAL }}
+              className="max-w-lg"
+            >
+              <div className="mb-3.5 flex flex-wrap items-center gap-2.5">
+                <motion.span
+                  aria-hidden
+                  initial={prefersReduced ? false : { scaleX: 0 }}
+                  animate={{ scaleX: revealed ? 1 : 0 }}
+                  transition={{ duration: 0.55, delay: 0.2, ease: EASE_EDITORIAL }}
+                  className="h-[2px] w-7 origin-left rounded-full bg-brand"
+                />
+                <span className="text-xs font-medium tracking-[0.22em] text-white/60">EQUILIBRIUM · 法理与心流</span>
+                {examDays !== null ? (
+                  <span className="num inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-medium text-white/85 backdrop-blur-sm" data-login-exam-days={examDays}>
+                    距法考 <strong className="mx-1 font-semibold text-white">{examDays}</strong> 天
+                  </span>
+                ) : null}
+              </div>
+              <h2 className="text-[32px] font-bold leading-[1.22] tracking-tight text-white xl:text-[36px]">爱上法，爱上法考</h2>
+              <p className="mt-2.5 max-w-md text-[15px] leading-7 text-white/72">把百万字法典读薄，在思辨与秩序间找到从容平衡。每一次专注练习，都向过关更近一步。</p>
+            </motion.div>
+
+            <ul className="mt-7 grid max-w-xl grid-cols-3 gap-5 border-t border-white/12 pt-5">
+              {PILLARS.map((p, i) => (
+                <motion.li
+                  key={p.title}
+                  initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 12 }}
+                  transition={{ duration: 0.55, delay: 0.24 + i * 0.08, ease: EASE_EDITORIAL }}
+                >
+                  <div className="flex items-center gap-2 text-white">
                     <Icon name={p.icon} className="h-4 w-4 text-brand" />
-                    {p.title}
-                  </p>
+                    <span className="text-[13px] font-semibold tracking-tight">{p.title}</span>
+                  </div>
                   <p className="mt-1 text-xs leading-5 text-white/55">{p.text}</p>
-                </li>
+                </motion.li>
               ))}
             </ul>
-            <div className="login-up mt-6 flex max-w-xl items-center justify-between gap-4" style={at(1500)}>
-              <p className="text-xs leading-5 text-white/40">这不是官方考试系统，内容不构成法律意见。</p>
-              {motionButton('')}
-            </div>
+
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0 }}
+              animate={{ opacity: revealed ? 1 : 0 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+              className="mt-7 flex items-center justify-between gap-4 border-t border-white/10 pt-4"
+            >
+              <p className="text-xs leading-5 text-white/45">非官方考试系统 · 内容仅供备考学习参考</p>
+              <button
+                type="button"
+                onClick={toggleMotion}
+                aria-pressed={paused}
+                className={cx(
+                  'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 text-[11px] font-medium text-white/65 backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.12] hover:text-white',
+                  FOCUS,
+                )}
+              >
+                <Icon name={paused ? 'play' : 'stop'} className="h-2.5 w-2.5" filled />
+                <span>{paused ? '继续背景动态' : '静置背景画面'}</span>
+              </button>
+            </motion.div>
           </div>
         </section>
 
-        <section className="flex flex-1 items-start justify-center px-4 pb-8 sm:px-6 lg:items-center lg:px-10 lg:py-10 xl:px-14">
-          <div ref={cardRef} className="login-card w-full max-w-[430px] rounded-3xl border border-white/12 bg-[#15171a]/78 p-6 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:p-8" style={at(CARD_AT)} data-login-card>
-            <Lead.Provider value={lead}>
-              {user === undefined ? (
-                <div className="space-y-4 py-2" aria-busy="true" aria-label="正在确认登录状态">
-                  <div className="skeleton h-9 w-40 animate-shimmer rounded-lg" />
-                  <div className="skeleton h-11 animate-shimmer rounded-xl" />
-                  <div className="skeleton h-12 animate-shimmer rounded-xl" />
-                  <div className="skeleton h-12 animate-shimmer rounded-xl" />
-                  <div className="skeleton h-14 animate-shimmer rounded-xl" />
+        {/* 右侧悬浮登录卡片：浅色呼应左端暖白陶片形成色彩平衡，深色呈现沉静磨砂暗石质感 */}
+        <section className="flex flex-1 items-end justify-center px-4 pb-6 pt-2 sm:px-6 lg:items-center lg:px-10 lg:py-10 xl:px-14">
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 22, scale: 0.985 }}
+            animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 22, scale: revealed ? 1 : 0.985 }}
+            transition={{ duration: 0.72, delay: 0.16, ease: EASE_EDITORIAL }}
+            className="w-full max-w-[440px] rounded-3xl border border-white/20 bg-surface/95 p-6 text-ink shadow-[0_24px_80px_-16px_rgba(0,0,0,0.68)] backdrop-blur-xl sm:p-8 dark:border-white/12 dark:bg-[#17181c]/84 dark:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.85)]"
+          >
+            {user === undefined ? (
+              <div className="flex flex-col items-center justify-center py-14 text-center" aria-busy="true" aria-label="正在确认登录状态">
+                <span className="relative flex h-3 w-3">
+                  <span className="absolute inline-flex h-full w-full animate-ping-soft rounded-full bg-brand" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-brand" />
+                </span>
+                <p className="mt-4 text-sm font-medium text-ink-2">正在进入备考空间……</p>
+                <p className="mt-1 text-xs text-ink-4">确认当前账号与同步状态</p>
+              </div>
+            ) : user ? (
+              <div data-login-state="in">
+                <h1 className="text-[26px] font-bold leading-9 tracking-tight text-ink">已经登录了</h1>
+                <p className="mt-1 text-sm leading-6 text-ink-3">学习进度、错题本与问答点已就绪，随时继续你的备考节奏。</p>
+                <div className="mt-5 flex items-center gap-3.5 rounded-2xl border border-line bg-paper/70 p-4">
+                  <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-soft text-lg font-bold text-brand">
+                    {user.name.slice(0, 1)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-base font-semibold text-ink">{user.name}</span>
+                    <span className="num block truncate text-[13px] text-ink-3">{user.account}</span>
+                  </span>
                 </div>
-              ) : user ? (
-                <div data-login-state="in">
-                  <Step i={0}>
-                    <h1 className="text-[26px] font-bold leading-9 tracking-tight text-ink">已经登录了</h1>
-                  </Step>
-                  <Step i={1} className="mt-5 flex items-center gap-3.5 rounded-2xl border border-line bg-white/[0.04] p-4">
-                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-soft text-lg font-bold text-brand">
-                      {user.name.slice(0, 1)}
+                {error ? (
+                  <Notice key={error} tone="bad" className="mt-4 animate-shake">
+                    {error}
+                  </Notice>
+                ) : null}
+                <div className="mt-6 flex flex-col gap-3">
+                  <a href={nextUrl()} className={buttonClass('primary', 'lg', 'w-full')} data-login-continue>
+                    进入备考空间
+                    <Icon name="arrowRight" className="h-4 w-4" />
+                  </a>
+                  <Button variant="secondary" size="lg" className="w-full" disabled={busy !== ''} data-login-signout onClick={() => void signOut()}>
+                    {busy === 'logout' ? '正在安全退出……' : '切换其他账号'}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div data-login-state="out">
+                <div>
+                  <h1 className="text-[26px] font-bold leading-9 tracking-tight text-ink">{mode === 'login' ? '回到备考空间' : '开启法考之旅'}</h1>
+                  <p className="mt-1 text-sm leading-6 text-ink-3">{mode === 'login' ? '登录账号，接续你的考点进度、错题与笔记。' : '创建专属备考账号，注册即赠初始 AI 问答点。'}</p>
+                </div>
+
+                <Tabs
+                  label="登录还是注册"
+                  className="mt-6"
+                  value={mode}
+                  onChange={(m) => {
+                    setMode(m);
+                    setError('');
+                  }}
+                  tabs={[
+                    { id: 'login', label: '登录' },
+                    { id: 'register', label: '注册' },
+                  ]}
+                />
+
+                <form className="mt-5 space-y-4" onSubmit={(e) => void submit(e)} noValidate data-auth-form={mode}>
+                  <label className="block">
+                    <span className="text-sm font-medium text-ink">手机号或邮箱</span>
+                    <input
+                      name="account"
+                      autoComplete="username"
+                      inputMode="email"
+                      autoFocus
+                      value={account}
+                      onChange={(e) => setAccount(e.target.value)}
+                      placeholder="输入 11 位手机号或常用邮箱"
+                      aria-invalid={accountOdd || undefined}
+                      className={cx(inputClass, 'mt-1.5 h-12 py-0 text-base')}
+                    />
+                    {accountOdd ? <span className="mt-1 block text-xs leading-5 text-warn-ink">请核对手机号或邮箱格式。</span> : null}
+                  </label>
+
+                  <label className="block">
+                    <span className="text-sm font-medium text-ink">密码</span>
+                    <span className="relative mt-1.5 block">
+                      <input
+                        name="password"
+                        type={show ? 'text' : 'password'}
+                        autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                        placeholder={mode === 'login' ? '输入登录密码' : '设置 8 位以上字母与数字组合'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        aria-invalid={passwordOdd || undefined}
+                        className={cx(inputClass, 'h-12 py-0 pr-12 text-base')}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShow((v) => !v)}
+                        aria-pressed={show}
+                        className="absolute right-1.5 top-1/2 flex h-9 -translate-y-1/2 cursor-pointer items-center rounded-lg px-2.5 text-[13px] font-medium text-ink-3 transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      >
+                        {show ? '隐藏' : '显示'}
+                      </button>
                     </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-base font-semibold text-ink">{user.name}</span>
-                      <span className="num block truncate text-[13px] text-ink-3">{user.account}</span>
-                    </span>
-                  </Step>
+                    {mode === 'register' ? <span className={cx('mt-1 block text-xs leading-5', passwordOdd ? 'text-warn-ink' : 'text-ink-3')}>至少 8 位，需同时包含字母与数字。</span> : null}
+                  </label>
+
+                  <AnimatePresence initial={false}>
+                    {mode === 'register' ? (
+                      <motion.div
+                        key="nickname-field"
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                        className="overflow-hidden"
+                      >
+                        <label className="block pt-0.5">
+                          <span className="text-sm font-medium text-ink">
+                            昵称 <span className="font-normal text-ink-3">（选填）</span>
+                          </span>
+                          <input name="name" autoComplete="nickname" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} placeholder="希望我们如何称呼你" className={cx(inputClass, 'mt-1.5 h-12 py-0 text-base')} />
+                        </label>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+
                   {error ? (
-                    <Notice key={error} tone="bad" className="mt-4 animate-shake">
+                    <Notice key={error} tone="bad" className="animate-shake">
                       {error}
                     </Notice>
                   ) : null}
-                  <Step i={2} className="mt-5 flex flex-col gap-3">
-                    <a href={nextUrl()} className={buttonClass('primary', 'lg', 'w-full')} data-login-continue>
-                      进入应用
-                      <Icon name="arrowRight" className="h-4 w-4" />
-                    </a>
-                    <Button variant="secondary" size="lg" className="w-full" disabled={busy !== ''} data-login-signout onClick={() => void signOut()}>
-                      {busy === 'logout' ? '正在退出……' : '退出，换个账号'}
-                    </Button>
-                  </Step>
-                </div>
-              ) : (
-                <div data-login-state="out">
-                  <Step i={0}>
-                    <h1 className="text-[26px] font-bold leading-9 tracking-tight text-ink">{mode === 'login' ? '登录' : '注册账号'}</h1>
-                    <p className="mt-1 text-sm leading-6 text-ink-3">{mode === 'login' ? '用注册时的手机号或邮箱登录。' : '用手机号或邮箱注册，注册完就是登录状态。'}</p>
-                  </Step>
 
-                  <Step i={1} className="mt-6">
-                    <Tabs
-                      label="登录还是注册"
-                      value={mode}
-                      onChange={(m) => {
-                        setMode(m);
+                  <Button type="submit" size="xl" className="w-full" disabled={busy !== '' || !account.trim() || !password} data-auth-submit>
+                    {busy !== '' ? <Icon name="refresh" className="h-4 w-4 animate-spin" /> : null}
+                    {busy === 'auth' ? '正在验证身份……' : busy === 'sync' ? '正在同步学习记录……' : mode === 'login' ? '进入空间' : '创建账号并开启'}
+                  </Button>
+                </form>
+
+                <p className="mt-4 text-xs leading-5 text-ink-3">
+                  {mode === 'register' ? '免验证码直接注册，暂不支持找回密码，请牢记；注册后自动同步学习记录并获赠初始问答点。' : '暂不支持找回密码，请妥善保管；登录后将自动同步你的多端学习记录。'}
+                </p>
+
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-4 text-sm text-ink-3">
+                  <span>
+                    {mode === 'login' ? '初次使用爱上法考？' : '已有备考账号？'}
+                    <button
+                      type="button"
+                      data-auth-switch
+                      onClick={() => {
+                        setMode(mode === 'login' ? 'register' : 'login');
                         setError('');
                       }}
-                      tabs={[
-                        { id: 'login', label: '登录' },
-                        { id: 'register', label: '注册' },
-                      ]}
-                    />
-                  </Step>
-
-                  <form className="mt-5 space-y-4" onSubmit={(e) => void submit(e)} noValidate data-auth-form={mode}>
-                    <Step i={2}>
-                      <label className="block">
-                        <span className="text-sm font-medium text-ink">手机号或邮箱</span>
-                        <input
-                          ref={accountRef}
-                          name="account"
-                          autoComplete="username"
-                          inputMode="email"
-                          value={account}
-                          onChange={(e) => setAccount(e.target.value)}
-                          placeholder="11 位手机号，或者邮箱"
-                          aria-invalid={accountOdd || undefined}
-                          className={cx(inputClass, 'mt-1.5 h-12 py-0 text-base')}
-                        />
-                        {accountOdd ? <span className="mt-1 block text-xs leading-5 text-warn-ink">看着不像手机号或邮箱，检查一下。</span> : null}
-                      </label>
-                    </Step>
-
-                    <Step i={3}>
-                      <label className="block">
-                        <span className="text-sm font-medium text-ink">密码</span>
-                        <span className="relative mt-1.5 block">
-                          <input
-                            name="password"
-                            type={show ? 'text' : 'password'}
-                            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            aria-invalid={passwordOdd || undefined}
-                            className={cx(inputClass, 'h-12 py-0 pr-12 text-base')}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setShow((v) => !v)}
-                            aria-pressed={show}
-                            className="absolute right-1.5 top-1/2 flex h-9 -translate-y-1/2 cursor-pointer items-center rounded-lg px-2.5 text-[13px] font-medium text-ink-3 transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                          >
-                            {show ? '隐藏' : '显示'}
-                          </button>
-                        </span>
-                        {mode === 'register' ? <span className={cx('mt-1 block text-xs leading-5', passwordOdd ? 'text-warn-ink' : 'text-ink-3')}>至少 8 位，要有字母和数字。</span> : null}
-                      </label>
-                    </Step>
-
-                    {mode === 'register' ? (
-                      <label className="login-up block">
-                        <span className="text-sm font-medium text-ink">
-                          昵称 <span className="font-normal text-ink-3">（选填）</span>
-                        </span>
-                        <input name="name" autoComplete="nickname" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} placeholder="不填会给你起一个" className={cx(inputClass, 'mt-1.5 h-12 py-0 text-base')} />
-                      </label>
-                    ) : null}
-
-                    {error ? (
-                      <Notice key={error} tone="bad" className="animate-shake">
-                        {error}
-                      </Notice>
-                    ) : null}
-
-                    <Step i={4}>
-                      <Button type="submit" size="xl" className="w-full" disabled={busy !== '' || !account.trim() || !password} data-auth-submit>
-                        {busy !== '' ? <Icon name="refresh" className="h-4 w-4 animate-spin" /> : null}
-                        {busy === 'auth' ? '请稍等……' : busy === 'sync' ? '正在同步数据……' : mode === 'login' ? '登录' : '注册并登录'}
-                      </Button>
-                    </Step>
-                  </form>
-
-                  <Step i={5}>
-                    <p className="mt-4 text-xs leading-5 text-ink-3">{mode === 'register' ? '现在不发短信和邮件验证码，也还不能找回密码，请记好密码。' : '现在还不能找回密码，忘了请联系管理员。'}</p>
-                    <p className="mt-5 border-t border-line pt-4 text-sm text-ink-3">
-                      {mode === 'login' ? '还没有账号？' : '已经有账号？'}
-                      <button
-                        type="button"
-                        data-auth-switch
-                        onClick={() => {
-                          setMode(mode === 'login' ? 'register' : 'login');
-                          setError('');
-                        }}
-                        className="ml-1 cursor-pointer rounded font-semibold text-brand-ink underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                      >
-                        {mode === 'login' ? '去注册' : '去登录'}
-                      </button>
-                    </p>
-                  </Step>
+                      className="ml-1 cursor-pointer rounded font-semibold text-brand-ink underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      {mode === 'login' ? '立即注册' : '直接登录'}
+                    </button>
+                  </span>
                 </div>
-              )}
-            </Lead.Provider>
-          </div>
+              </div>
+            )}
+          </motion.div>
         </section>
 
-        <p className="login-up px-5 pb-6 text-center text-[11px] leading-5 text-white/40 lg:hidden" style={at(1300)}>
-          这不是官方考试系统，内容不构成法律意见。
-        </p>
+        <p className="px-5 pb-6 text-center text-[11px] leading-5 text-white/40 lg:hidden">非官方考试系统 · 内容仅供备考学习参考</p>
       </div>
     </main>
   );

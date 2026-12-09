@@ -9,7 +9,7 @@ import { journey } from '@/lib/journey';
 /* 只引入类型：lib/library.ts 要读服务器上的文件 */
 import type { KpFreq } from '@/lib/library';
 import { indexDeck, totals } from '@/lib/logic';
-import { daysToExam, streakOf, todayStat } from '@/lib/profile';
+import { streakOf, todayStat } from '@/lib/profile';
 import type { Profile } from '@/lib/profile';
 import { DAILY_GOALS } from '@/lib/progress-store';
 import type { Saved, Settings } from '@/lib/progress-store';
@@ -19,7 +19,7 @@ import type { TodayTask } from '@/lib/today';
 import type { WrongEntry } from '@/lib/wrong-book';
 import { CountUp } from './fx';
 import { TierSkip } from './tier-skip';
-import { Badge, Button, buttonClass, Card, cx, Empty, FOCUS, Icon, inputClass, Logo, MoreLink, Notice, Page, ProgressBar, Ring, SectionTitle, Segmented, Skeleton, Wordmark } from './ui';
+import { Badge, Button, buttonClass, Card, cx, Empty, FOCUS, Icon, Logo, MoreLink, Notice, Page, ProgressBar, Ring, SectionTitle, Segmented, Skeleton, Wordmark } from './ui';
 import type { IconName } from './ui';
 
 interface HomeProps {
@@ -31,6 +31,8 @@ interface HomeProps {
   notice: string;
   profile: Profile;
   settings: Settings;
+  /** 从服务器读取的全国统一法考倒计时（天）；暂未公布或已过为 null/负值 */
+  examDays: number | null;
   /** 引擎接下来要出哪个考点 */
   currentKpId: string | null;
   freq: Record<string, KpFreq> | null;
@@ -55,12 +57,12 @@ const TASK_ICON: Record<TodayTask['id'], IconName> = { practice: 'practice', rec
  * 今日（首页）。只有一个核心行动：开始（或继续）今日练习。其余都是围着它的：今天的任务、学到哪了、接下来该补什么。
  * 页面上每个数都来自引擎记的进度和学习档案，没有占位数据。
  */
-export function Home({ deck, loading, problem, saved, now, notice, profile, settings, currentKpId, freq, wrongBook, onStart, onContinue, onRecheck, onPractice, onWrongReview }: HomeProps) {
+export function Home({ deck, loading, problem, saved, now, notice, profile, settings, examDays, currentKpId, freq, wrongBook, onStart, onContinue, onRecheck, onPractice, onWrongReview }: HomeProps) {
   const [skip, setSkip] = useState<string[]>([]);
   const stages = useMemo(() => (deck ? journey(deck, saved?.round ?? null, now) : []), [deck, saved, now]);
   const index = useMemo(() => (deck ? indexDeck(deck) : null), [deck]);
   const streak = streakOf(profile.days, now);
-  const exam = daysToExam(settings.examDate, now);
+  const exam = examDays;
 
   /* 连续天数：窄屏上显示在问候语右边（宽屏在右边的学习进度里）。标志、搜索、提醒、账号都在顶部栏里 */
   const streakChip = (
@@ -298,7 +300,7 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
             </div>
             <a href={formatRoute({ name: 'me', section: 'plan' })} className={cx('group mt-4 flex items-center gap-2 rounded-xl bg-sunken px-3.5 py-2.5 text-[13px] text-ink-2 transition-colors hover:bg-line', FOCUS)}>
               <Icon name="calendarCheck" className="h-4 w-4 text-ink-3" />
-              <span className="min-w-0 flex-1 truncate">{exam !== null && exam >= 0 ? `距法考还有 ${exam} 天，看看赶不赶得上` : '设一个考试日期，算算每天要学多少'}</span>
+              <span className="min-w-0 flex-1 truncate">{exam !== null && exam >= 0 ? `距法考还有 ${exam} 天，看看赶不赶得上` : '看看学习计划，算算每天要学多少'}</span>
               <Icon name="next" className="h-4 w-4 text-ink-4 transition-transform group-hover:translate-x-0.5" />
             </a>
           </Card>
@@ -372,10 +374,10 @@ function Fact({ icon, label, value, unit }: { icon: IconName; label: string; val
 const GOAL_HINT = ['轻松 · 约 5 分钟', '标准 · 约 10 分钟', '冲刺 · 约 20 分钟'];
 
 /**
- * 第一次打开：说清楚怎么用，定每日目标和考试日期（设计包里没有原稿，按同一套规范推导）。
+ * 第一次打开：说清楚怎么用，定每日目标，并展示服务端统一维护的法考倒计时。
  * 在别的设备上用过的人可以从这里去登录页：userName = 已经登录的昵称，showLogin = 显示「已有账号？登录」。
  */
-export function Welcome({ goal, onGoal, onDone, examDate, onExamDate, userName, showLogin }: { goal: number; onGoal: (goal: number) => void; onDone: () => void; examDate: string | null; onExamDate: (date: string | null) => void; userName?: string | null; showLogin?: boolean }) {
+export function Welcome({ goal, onGoal, onDone, examDate, examDays, userName, showLogin }: { goal: number; onGoal: (goal: number) => void; onDone: () => void; examDate: string | null; examDays: number | null; userName?: string | null; showLogin?: boolean }) {
   const points: { icon: IconName; title: string; text: string }[] = [
     { icon: 'target', title: '只盯考点，不刷题海', text: '一个考点确定地答对够数才算掌握，掌握的不再出。拿不准就点「没把握」，蒙对不算。' },
     { icon: 'listChecks', title: '答错当场看懂', text: '每个选项为什么对、为什么错，错在考点的哪一节，附法条原文；还不懂可以接着问 AI。' },
@@ -419,12 +421,19 @@ export function Welcome({ goal, onGoal, onDone, examDate, onExamDate, userName, 
           <p className="mb-2.5 mt-0.5 text-xs leading-5 text-ink-3">按经验值算：答对一题 10，掌握一个考点再加 20。以后可以在「我的」里改。</p>
           <Segmented label="每日目标" value={goal} options={DAILY_GOALS.map((g, i) => ({ value: g, label: `${g} 经验`, hint: GOAL_HINT[i] }))} onChange={onGoal} />
 
-          <label className="mt-5 block">
-            <span className="text-[15px] font-semibold text-ink">
-              哪天考试 <span className="text-xs font-normal text-ink-3">（选填，填了首页会显示还有几天，日期以司法部当年的公告为准）</span>
-            </span>
-            <input type="date" value={examDate ?? ''} onChange={(e) => onExamDate(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value) ? e.target.value : null)} className={cx(inputClass, 'mt-1.5 h-11')} />
-          </label>
+          {examDate && examDays !== null && examDays >= 0 ? (
+            <div className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-paper px-4 py-3" data-welcome-exam={examDays}>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                <Icon name="calendarCheck" className="h-[18px] w-[18px]" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-semibold leading-5 text-ink">
+                  距全国法考还有 <span className="num text-brand-ink">{examDays}</span> 天
+                </p>
+                <p className="num mt-0.5 text-xs leading-5 text-ink-3">统一参考日期 {examDate} · 以司法部年度公告为准</p>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <Button size="xl" className="mt-7 w-full" data-welcome-start onClick={onDone}>
