@@ -1,0 +1,375 @@
+{
+ "id": "wuyou-9091900",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "司法考试卷一《宪法》模拟练习题1",
+ "year": null,
+ "paper": "一",
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 10,
+ "usableCount": 10,
+ "incompleteCount": 0,
+ "fetchedAt": "2026-12-09T20:02:51.689Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9091900.html",
+  "site": "www.51test.net",
+  "title": "司法考试卷一《宪法》模拟练习题1",
+  "fetchedAt": "2026-12-09T20:02:51.689Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "宪法",
+   "note": "司法考试卷一《宪法》模拟练习题1 首页 > 司法考试 > 模拟试题 > 司法考试卷一《宪法》模拟练习题1 司法考试卷一《宪法》模拟练习题1 时间：2018-09-12 11:27:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无忧考网整理了司法考试卷一《宪法》模拟练习题1，希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "我国的人民民主专政，实质上即无产阶级专政，二者共同点有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "领导力量"
+      },
+      {
+       "id": "B",
+       "text": "阶级基础"
+      },
+      {
+       "id": "C",
+       "text": "具体任务"
+      },
+      {
+       "id": "D",
+       "text": "历史使命"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "我国宪法规定中国共产党领导的多党合作和政治协商制度将长期存在和发展，下列关于多党合作制度的表述哪些是正确",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国共产党和各民主党派都必须以宪法为基本活动准则"
+      },
+      {
+       "id": "B",
+       "text": "共产党是执政党，各民主党派是参政党"
+      },
+      {
+       "id": "C",
+       "text": "共产党与各民主党派合作的方针是“长期共存.互相监督.肝胆相照.荣辱与共”"
+      },
+      {
+       "id": "D",
+       "text": "共产党与各民主党派合作的政治基础是坚持四项基本原则"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "在宪法中，国体是指",
+     "options": [
+      {
+       "id": "A",
+       "text": "国家的性质"
+      },
+      {
+       "id": "B",
+       "text": "国家的阶级本质"
+      },
+      {
+       "id": "C",
+       "text": "社会各阶级在国家生活中的地位和作用"
+      },
+      {
+       "id": "D",
+       "text": "国家的根本制度"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "依照我国宪法规定，可以依法属于集体所有的自然资源有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "森林.草原"
+      },
+      {
+       "id": "B",
+       "text": "荒地.滩涂"
+      },
+      {
+       "id": "C",
+       "text": "矿藏.水流"
+      },
+      {
+       "id": "D",
+       "text": "山岭"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "根据《宪法修正案》规定，国家保护个体经济.私营经济的合法权利和利益。国家对个体经济和私营经济实施何种管理措施?",
+     "options": [
+      {
+       "id": "A",
+       "text": "引导"
+      },
+      {
+       "id": "B",
+       "text": "监督"
+      },
+      {
+       "id": "C",
+       "text": "帮助"
+      },
+      {
+       "id": "D",
+       "text": "指导"
+      }
+     ],
+     "answer": "AB",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "根据现行宪法规定，国家保护的公民合法财产主要指下列哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "合法的收入.储蓄"
+      },
+      {
+       "id": "B",
+       "text": "合法的土地.房屋"
+      },
+      {
+       "id": "C",
+       "text": "合法的房屋和交通工具.债券.股票"
+      },
+      {
+       "id": "D",
+       "text": "依法继承的私有财产"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "社会主义公有制经济在《宪法》修正案中不断得到补充和完善，现已被《宪法》确认为社会主义市场经济。作为市场经济的组成部分，它包括以下所述几种方式?",
+     "options": [
+      {
+       "id": "A",
+       "text": "公有制经济"
+      },
+      {
+       "id": "B",
+       "text": "非公有制经济"
+      },
+      {
+       "id": "C",
+       "text": "私营经济"
+      },
+      {
+       "id": "D",
+       "text": "个体经济"
+      }
+     ],
+     "answer": "AB",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "物质文明与精神文明的关系是",
+     "options": [
+      {
+       "id": "A",
+       "text": "物质文明是精神文明发展的基础"
+      },
+      {
+       "id": "B",
+       "text": "精神文明是完全脱离物质文明而发展的"
+      },
+      {
+       "id": "C",
+       "text": "精神文明对物质文明起着积极的推动作用"
+      },
+      {
+       "id": "D",
+       "text": "精神文明的发展是物质文明发展的决定性因素"
+      }
+     ],
+     "answer": "AC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "现行宪法规定，国家鼓励依照法律规定举办各种教育事业的组织是以下哪几个?",
+     "options": [
+      {
+       "id": "A",
+       "text": "集体经济组织"
+      },
+      {
+       "id": "B",
+       "text": "科技协作组织"
+      },
+      {
+       "id": "C",
+       "text": "企业事业组织"
+      },
+      {
+       "id": "D",
+       "text": "其他社会力量"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "我国宪法规定中国共产党领导的多党合作和政治协商制度将长期存在和发展，下列关于多党合作制度的表述哪些是正确",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国共产党和各民主党派都必须以宪法为基本活动准则"
+      },
+      {
+       "id": "B",
+       "text": "共产党是执政党，各民主党派是参政党"
+      },
+      {
+       "id": "C",
+       "text": "共产党与各民主党派合作的方针是“长期共存.互相监督.肝胆相照.荣辱与共”"
+      },
+      {
+       "id": "D",
+       "text": "共产党与各民主党派合作的政治基础是坚持四项基本原则"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 司法考试卷三《民法》考点：缔约过失责任与违约责任的区别司法考试卷一《宪法》模拟练习题3 司法考试卷一《宪法》模拟练习题2 查看国家司法考试全部文档 >> 司法考试卷一《宪法》模拟练习题1.docx 立即下载Word高清文档，方便收藏和打印（1328字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091900.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

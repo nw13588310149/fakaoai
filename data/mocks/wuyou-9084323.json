@@ -1,0 +1,450 @@
+{
+ "id": "wuyou-9084323",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018法律职业资格考试《法制史》模拟测试题2",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 23,
+ "usableCount": 0,
+ "incompleteCount": 23,
+ "fetchedAt": "2026-12-09T20:03:02.305Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9084323.html",
+  "site": "www.51test.net",
+  "title": "2018法律职业资格考试《法制史》模拟测试题2",
+  "fetchedAt": "2026-12-09T20:03:02.305Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "“八议”最早规定在()。 A魏律 B晋律 C北齐律 D北魏律",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "开始区分律和令的是()，其中规定“律以正罪名，令以存事制”。 A晋律 B齐律 C魏律 D蜀律",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "以下确立封建制法典十二篇体例的是()。 A魏律 B晋律 C北齐律 D北魏律",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "北周的中央审判机关叫做()。 A廷尉 B大理寺 C大理院 D秋官大司寇",
+     "options": [],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "中国古代设置“登闻鼓”始于()。 A曹魏 B西晋 C北魏 D隋",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "封建法典的()源于“重罪十条”。 A十恶 B叛逆罪 C危害国家根本利益的犯罪 D不属于“八议”论赎范围的犯罪",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "改具律为刑名，冠于律首的法典是()。 A魏律 B晋律 C北齐律 D北周律",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "第一次将儒家的“服制”列入律典的是()。 A魏律 B晋律 C北齐律 D北周律",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "晋律规定买卖田宅牛马要向国家缴纳总价值4%的税收，称为()。 A契税 B散估 C红契 D文券",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "北齐时，将廷尉改为()。 A秋官大司寇 B明法掾 C律博士 D大理寺",
+     "options": [],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "魏律对两汉相沿的旧律进行的改革有()。 A篇条由9章增加到18章 B改具律为刑名，冠于律首 C正式规定了“八议”条款 D规定了“重罪十条”",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "为晋律作注释的有()。 A羊祜 B杜预 C张裴 D裴楷",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "晋律较魏律的重大发展是()。 A严格区别律令的界限 B法律概念进一步规范化 C“礼律并重”，如第一次将“服制”列入律典 D规定了保护地主阶级特权的法律，如专门规定了“杂抵罪”",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "北齐律在魏律、晋律基础上又有所发展，主要体现在()。 A定律十二篇 B确立了“重罪十条” C确立了死、流、徒、鞭、杖五刑 D确立了“八议”",
+     "options": [],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "三国两晋南北朝时期的立法有了重大发展，主要表现在()。 A“八议”入律 B“官当”入律 C确立了“重罪十条” D确立了“封建制五刑”",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "所谓的“杂抵罪”，就是以()来抵罪的总称。 A夺爵 B除名 C免官 D流放",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "最早规定官当的是()。 A北魏律 B南陈律 C北齐律 D北周律",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "晋律规定，根据买卖的种类分类征收税收，分别叫做()。 A契税 B散估 C红契 D文券",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "三国两晋南北朝改革了刑罚制度，具体表现在()。 A废除了宫刑 B改革妇女从坐制度 C定流刑为减死之刑 D减少了笞杖数",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "三国两晋南北朝加强了以皇帝为首的中央政府对司法权的控制，具体表现在()。 A皇帝亲临听讼和录囚 B设立了御史台 C建立直诉制度，比如“登闻鼓” D设立了审刑院【答案】",
+     "options": [],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "中国法律史",
+     "stem": "A2、A3、C4、D5、B6、A7、A8、B9、A10、D",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "ABC2、BC3、ABCD4、ABC5、ABC",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "中国法律史",
+     "stem": "ABC7、AB8、AB9、ABC10、AC =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年天津法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年上海法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年北京法律职业资格客观题考试成绩查询时间、入口及分数线发布时间：9月19日起 2026北京法律职业资格考试准考证打印时间及入口（客观题9月2日起主观题10月13日起） 2026年北京法律职业资格考试报名时间、报考条件及入口（客观题+主观题）查看国家司法考试全部文档 >> 2018法律职业资格考试《法制史》模拟测.docx 立即下载Word高清文档，方便收藏和打印（1599字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9084323.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

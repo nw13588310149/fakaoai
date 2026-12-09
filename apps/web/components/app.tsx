@@ -34,6 +34,8 @@ import type { Route } from '@/lib/route';
 import { feedback } from '@/lib/sfx';
 import { addTime, deviceId, loadTimeLog, saveTimeLog } from '@/lib/time-log';
 import type { TimeLog } from '@/lib/time-log';
+import { clearPlaySession, readPlaySession, savePlaySession } from '@/lib/play-session';
+import type { PausedRound } from '@/lib/play-session';
 import { newRun, routeKindOf } from '@/lib/view';
 import type { PlayView, Report, RunStats } from '@/lib/view';
 import { addWrong, loadWrongBook, markFixed, pruneWrong, saveWrongBook } from '@/lib/wrong-book';
@@ -149,6 +151,10 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   /* 专项练习时只做指定的题（错题、收藏的「再做一遍」）；queue 是后面还要连着做的题号 */
   const single = useRef(false);
   const queue = useRef<string[]>([]);
+  /* 做专项练习、举一反三、抽查时被打断的今日练习：做完回来接着做这一组，不重新开 */
+  const paused = useRef<PausedRound | null>(null);
+  /* 打开页面后有没有试过从 sessionStorage 接回刷新前正在做的那一局（只试一次） */
+  const restored = useRef(false);
   const wasKps = useRef(false);
 
   const deck = privateDecks.find((d) => d.id === activeId) ?? (activeId ? publicDecks[activeId]?.deck : undefined) ?? null;
@@ -369,6 +375,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   };
   /* 账号注销了：这台设备上的数据留着（下次在这台设备登录或注册时合进那个账号），回到登录页 */
   const onLoggedOut = () => {
+    clearPlaySession();
     setAccountFlag(false);
     forgetSyncUser();
     window.location.replace('/login');
@@ -378,11 +385,16 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     setSyncInfo((prev) => ({ ...prev, state: 'syncing' }));
     void signOutAndClear().then((result) => {
       if (result.ok) {
+        clearPlaySession();
         window.location.replace('/login');
         return;
       }
       setSyncInfo({ state: 'error', message: result.message });
-      if (window.confirm(`${result.message}\n\n仍然退出吗？没同步的改动会丢。`)) void signOutAndClear(true).then(() => window.location.replace('/login'));
+      if (window.confirm(`${result.message}\n\n仍然退出吗？没同步的改动会丢。`))
+        void signOutAndClear(true).then(() => {
+          clearPlaySession();
+          window.location.replace('/login');
+        });
     });
   };
 
@@ -598,7 +610,15 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   };
 
   const beginRun = (kind: RunStats['kind'], opts?: { kpId?: string; total?: number; title?: string }): RunStats => {
-    const fresh: RunStats = { ...newRun(kind, profileRef.current.xp, opts?.kpId), ...(opts?.total ? { total: opts.total } : {}), ...(opts?.title ? { title: opts.title } : {}) };
+    /* 新开一组今日练习：之前暂存的那组不要了。中途去做别的：把没做完的今日练习暂存起来 */
+    if (kind === 'round') paused.current = null;
+    else if (run && run.kind === 'round' && !ended && run.results.length) paused.current = { run, combo };
+    const fresh: RunStats = {
+      ...newRun(kind, profileRef.current.xp, opts?.kpId),
+      ...(opts?.total ? { total: opts.total } : {}),
+      ...(opts?.title ? { title: opts.title } : {}),
+      startedAt: Date.now(),
+    };
     setRun(fresh);
     setEnded(false);
     setCombo(0);
@@ -612,10 +632,27 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     advance(d, next, beginRun('round'));
   };
 
-  /** 接着练：上一组没结算就接着算，结算过了（或者刚做的是抽查、专项练习）就开新的一组 */
+  /**
+   * 接着练：上一组没结算就接着算；刚做的是专项练习、举一反三、抽查，而之前有没做完的今日练习，就回到那一组接着出题；
+   * 都没有（或者那一组结算过了）才开新的一组
+   */
   const resume = (d: ContentDeck, current: Saved) => {
-    if (!run || run.kind !== 'round' || ended) beginSession(d, current);
-    else advance(d, current, run);
+    if (run && run.kind === 'round' && !ended) {
+      advance(d, current, run);
+      return;
+    }
+    const back = paused.current;
+    if (back) {
+      paused.current = null;
+      queue.current = [];
+      single.current = false;
+      setRun(back.run);
+      setEnded(false);
+      setCombo(back.combo);
+      advance(d, current, back.run);
+      return;
+    }
+    beginSession(d, current);
   };
 
   /* 地址和答题的步骤对齐：离开答题页就放下这一步；直接打开 #/play、#/recheck（刷新、前进后退）就问引擎该出什么 */
@@ -623,6 +660,24 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     if (!ready) return;
     /* 从法条库带来的条文只用一次：离开导入页就放下，下次进来是空的 */
     if (seed && route.name !== 'import') setSeed(null);
+    /* 刚打开（或刷新）页面：先接回刷新前正在做的那一局。接回来以后等下一次渲染再往下走，那时候状态已经是接回来的了 */
+    if (!restored.current && deck && index && !fetching) {
+      restored.current = true;
+      const back = demo || !saved || saved.deckId !== deck.id ? null : readPlaySession(deck.id, index);
+      if (back) {
+        queue.current = back.queue;
+        single.current = back.single;
+        paused.current = back.paused;
+        setRun(back.run);
+        setEnded(back.ended);
+        setCombo(back.combo);
+        setSelected(back.selected);
+        const onPlay = route.name === 'play' || route.name === 'recheck';
+        const fits = back.play && back.run && routeKindOf(back.play, back.run) === (route.name === 'recheck' ? 'recheck' : 'round');
+        if (onPlay && fits) setPlay(back.play);
+        return;
+      }
+    }
     if (route.name !== 'play' && route.name !== 'recheck') {
       if (play) {
         setPlay(null);
@@ -649,6 +704,12 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
       beginRun('recheck');
       if (!openRecheck(deck, saved)) go({ name: 'today' });
     }
+  });
+
+  /* 正在做的这一局随时存进 sessionStorage，刷新后接着做。接回之前不存，免得空状态把刷新前的那一局盖掉 */
+  useEffect(() => {
+    if (!ready || demo || !deck || !restored.current) return;
+    savePlaySession({ v: 1, deckId: deck.id, run, ended, combo, play, selected, queue: queue.current, single: single.current, paused: paused.current });
   });
 
   useEffect(() => {
@@ -950,6 +1011,8 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     persist(null);
     commitWrong(deck.id, []);
     queue.current = [];
+    paused.current = null;
+    clearPlaySession();
     setNotice('');
     setPlay(null);
     setRun(null);
@@ -1043,7 +1106,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
         onToggle={toggle}
         onSubmit={submit}
         onContinue={afterFeedback}
-        onAgain={() => beginSession(deck, saved)}
+        onAgain={() => resume(deck, saved)}
         onNextRound={startNewRound}
         onExit={() => go({ name: 'today' })}
         onReport={report}
@@ -1071,8 +1134,8 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   }
 
   const items: DeckItem[] = [
-    ...catalog.map((m) => ({ id: m.id, title: m.title, blurb: m.blurb, kps: m.kps, questions: m.questions, pending: m.pending, recall: m.recall, mine: false })),
-    ...privateDecks.map((d) => ({ id: d.id, title: d.title, blurb: '', kps: d.kps.length, questions: d.questions.length, pending: isPending(d), recall: false, mine: true })),
+    ...catalog.map((m) => ({ id: m.id, title: m.title, blurb: m.blurb, kps: m.kps, questions: m.questions, pending: m.pending, recall: m.recall, mock: m.mock, mine: false })),
+    ...privateDecks.map((d) => ({ id: d.id, title: d.title, blurb: '', kps: d.kps.length, questions: d.questions.length, pending: isPending(d), recall: false, mock: false, mine: true })),
   ];
   const freq = activeId ? (publicDecks[activeId]?.freq ?? null) : null;
   const switchDeck = (id: string) => {

@@ -39,6 +39,8 @@ for (const y of ['2024', '2025', '2026']) {
 }
 
 const sources = rd(path.join(DATA, 'sources.json'));
+const mocksFile = path.join(DATA, 'mocks', 'index.json');
+const mocks = fs.existsSync(mocksFile) ? rd(mocksFile) : null;
 
 const index = {
   updatedAt: new Date().toISOString().slice(0, 10),
@@ -89,19 +91,38 @@ md.push('| 年份 | 学科数 | 章数 |');
 md.push('|---|---|---|');
 for (const s of syll) md.push(`| ${s.year} | ${s.subjects} | ${s.chapters} |`);
 md.push('\n结构：`{ year, subjects[{ subject, parts[], chapters[{ no, title, page, part }] }] }`。适合做考点树骨架；**不要**当成官方考点清单用。\n');
-md.push('\n## 四、考试结构与合格线（官方口径）\n');
+md.push('\n## 四、机构模拟题（`data/mocks/`）\n');
+if (mocks) {
+  md.push('各培训机构公开发布的模拟题/模考卷，逐题带出处。**不是真题**：答案是机构给的，tier 一律 C，只能当练习语料。来源台账见 `data/sources.json` 的 `mocks` 段，机构获取状态见 `data/mocks/institutions.json`。\n');
+  md.push('| 机构 | 套数 | 题数 | 可用 |');
+  md.push('|---|---|---|---|');
+  for (const [, v] of Object.entries(mocks.byInstitution)) md.push(`| ${v.institution} | ${v.series} | ${v.questions} | ${v.usable} |`);
+  md.push(`\n合计 **${mocks.totals.series} 套 / ${mocks.totals.questions} 题**，其中四选项齐全且带答案、可以进题库的 **${mocks.totals.usable} 题**。`);
+  md.push('\n结构：`{ id, institution, series, year, source{url,site,title}, sections[{ heading, subject, questions[{ no, stem, options[], answer, analysis, source{url,anchor} }] }] }`。`incomplete` 标出源本身残缺的地方，入题库时会被挡掉。');
+  md.push('\n怎么补：`node scripts/mock-fetch.mjs`（抓取）→ `node scripts/mock-parse.mjs`（拆题）→ `node scripts/build-mock-deck.mjs`（组装成题库）；机构官网拿不到、手上有文件的用 `node scripts/mock-import.mjs` 导入。细节见 `docs/11`。\n');
+  if (mocks.subjective) {
+    const sb = mocks.subjective;
+    md.push(`\n### 主观题（\`${sb.path}\`）\n`);
+    md.push(`${sb.institution}的**主观题**：${sb.items} 道大题 / ${sb.questions} 个设问，其中 ${sb.withAnswer} 道带参考答案与采分点。`);
+    md.push(`科目分布：${Object.entries(sb.bySubject).map(([k, v]) => `${k} ${v}`).join('、')}。`);
+    md.push('进不了客观题题库（引擎要四个选项），是主观题练习与 AI 批改的语料，逐题带 `source.url`。\n');
+  }
+} else {
+  md.push('还没有（先跑 `node scripts/mock-fetch.mjs && node scripts/mock-parse.mjs`）。\n');
+}
+md.push('\n## 五、考试结构与合格线（官方口径）\n');
 md.push(`- 客观题：${sources.syllabus.examStructure.objective}`);
 md.push(`- 主观题：${sources.syllabus.examStructure.subjective}`);
 md.push(`- 试卷一：${sources.syllabus.examStructure.paper1}`);
 md.push(`- 试卷二：${sources.syllabus.examStructure.paper2}`);
 md.push(`- 客观题合格线：全国 ${sources.syllabus.scoreLines.objective.national} / 西藏 ${sources.syllabus.scoreLines.objective.tibet} / 涉藏州县等 ${sources.syllabus.scoreLines.objective.tier2} / 其他放宽地区 ${sources.syllabus.scoreLines.objective.tier3}`);
 md.push(`- 主观题合格线：全国 ${sources.syllabus.scoreLines.subjective.national} / 西藏 ${sources.syllabus.scoreLines.subjective.tibet} / ${sources.syllabus.scoreLines.subjective.tier2} / ${sources.syllabus.scoreLines.subjective.tier3}`);
-md.push('\n## 五、怎么用（给项目）\n');
+md.push('\n## 六、怎么用（给项目）\n');
 md.push('1. **出题只依据法条原文**：`data/law/*.json` 按 `articles[].no` 取条文，直接填进题库的 `lawRefs[].text`，不要凭记忆写条文。');
 md.push('2. **真题当语料，不当答案**：真题的`answer` 是回忆版或机构答案。要做「标准答案」必须回到法条与司法解释推导，并把出处写进 `lawRefs`。');
 md.push('3. **考频与考点树**：`data/syllabus/*.json` 给科目-章节骨架；考频只能从真题统计，别用机构估算当硬约束。');
 md.push('4. **重抓/更新**：`node scripts/build-laws.js` 重切法条，`node scripts/parse-exams.js` 重解析真题，`node scripts/parse-syllabus.js` 重解析目录，`node scripts/build-data-index.js` 重生成本文件。');
-md.push('\n## 六、抓取环境与坑\n');
+md.push('\n## 七、抓取环境与坑\n');
 md.push('- 原始抓取物在 `.mygw/tasks/web/`（不进版本库）：`law-raw/` 法条全文、`fakao-exam/` 真题、`fakao-syllabus/` 大纲。');
 md.push('- 国家法律法规数据库 `flk.npc.gov.cn` 的接口能用（搜法规、拿元数据、核对条文），但正文文件指向内网 OBS，公网下不到；脚本 `.mygw/tasks/web/flk.js`。');
 md.push('- 找法条全文时优先选 `gov.cn` / `court.gov.cn` / `spp.gov.cn` / `jcy.gov.cn` 域名；法律出版社、市场监管局等政府站点常转载官方文本，也可用（tier B）。');

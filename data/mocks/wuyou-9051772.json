@@ -1,0 +1,1051 @@
+{
+ "id": "wuyou-9051772",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018国家司法考试《刑法》练习题及答案（2）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 30,
+ "usableCount": 29,
+ "incompleteCount": 1,
+ "fetchedAt": "2026-12-09T20:03:32.266Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9051772.html",
+  "site": "www.51test.net",
+  "title": "2018国家司法考试《刑法》练习题及答案（2）",
+  "fetchedAt": "2026-12-09T20:03:32.266Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "刑法",
+   "note": "2018国家司法考试《刑法》练习题及答案（2） 首页 > 司法考试 > 模拟试题 > 2018国家司法考试《刑法》练习题及答案（2） 2018国家司法考试《刑法》练习题及答案（2） 时间：2018-08-22 11:03:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无忧考网 整理了2018国家司法考试《刑法》练习题及答案（2），希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "我国刑法处罚的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "构成犯罪的行为"
+      },
+      {
+       "id": "B",
+       "text": "一切违法行为"
+      },
+      {
+       "id": "C",
+       "text": "造成了社会危害的行为"
+      },
+      {
+       "id": "D",
+       "text": "触犯了刑律的行为"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "制定刑法的法律根据是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "宪法"
+      },
+      {
+       "id": "B",
+       "text": "民法"
+      },
+      {
+       "id": "C",
+       "text": "行政法"
+      },
+      {
+       "id": "D",
+       "text": "侵权法"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "下列哪种刑罚既可以单独使用，也可附加适用()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "有期徒刑"
+      },
+      {
+       "id": "B",
+       "text": "管制"
+      },
+      {
+       "id": "C",
+       "text": "剥夺政治权利"
+      },
+      {
+       "id": "D",
+       "text": "拘役"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "刑事诉讼法属于()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "程序法"
+      },
+      {
+       "id": "B",
+       "text": "实体法"
+      },
+      {
+       "id": "C",
+       "text": "特别法"
+      },
+      {
+       "id": "D",
+       "text": "临时法"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "某市西区治安联防队行使该区公安分局委托的治安管理权。某日联防队员李某抓获有盗窃嫌疑的王某，因王某拒不说出自己真实姓名，李某用木棍将其殴打致伤。王某向法院请求国家赔偿，应由()承担国家赔偿义务。",
+     "options": [
+      {
+       "id": "A",
+       "text": "市公安局"
+      },
+      {
+       "id": "B",
+       "text": "区治安联防队"
+      },
+      {
+       "id": "C",
+       "text": "区公安分局"
+      },
+      {
+       "id": "D",
+       "text": "李某"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "甲方主动携带邻居5岁小孩进入山中狩猎。两人在林中失散，甲继续独自行猎，既不寻找孩子，也没返村告知小孩家人，径直回家。日后，林中发现被野兽咬伤致死的小孩尸体。甲的行为属于()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "故意杀人"
+      },
+      {
+       "id": "B",
+       "text": "意外事件"
+      },
+      {
+       "id": "C",
+       "text": "过失致人死亡"
+      },
+      {
+       "id": "D",
+       "text": "不构成犯罪"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "紧急避险的情况下，行为人所造成的损害()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "可以大于危险可能造成的损害"
+      },
+      {
+       "id": "B",
+       "text": "可以等于危险可能造成的损害"
+      },
+      {
+       "id": "C",
+       "text": "可以小于危险可能造成的损害"
+      },
+      {
+       "id": "D",
+       "text": "特殊下可以没有限制"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "我国刑法规定的完全不负刑事责任的年龄为不满()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "14周岁"
+      },
+      {
+       "id": "B",
+       "text": "16周岁"
+      },
+      {
+       "id": "C",
+       "text": "18周岁"
+      },
+      {
+       "id": "D",
+       "text": "20周岁"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "甲因急于继承其父财产而生杀父之念，一日雨夜乘其父病重之机，欲为其注射毒药。刚拿起注射器，忽听一声惊雷致使注射器掉在地上。他想到杀父是大逆不道，要为天理所报应，便被弃了杀害行为。甲的行为属于()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "杀人中止"
+      },
+      {
+       "id": "B",
+       "text": "杀人未遂"
+      },
+      {
+       "id": "C",
+       "text": "杀人预备"
+      },
+      {
+       "id": "D",
+       "text": "不构成犯罪"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "普通累犯指被判处有期徒刑加上刑罚的犯罪分子，刑罚执行完毕或者赦免以后，在()以内再犯应当判处有期徒刑以上刑罚之罪的犯罪人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "三年"
+      },
+      {
+       "id": "B",
+       "text": "四年"
+      },
+      {
+       "id": "C",
+       "text": "五年"
+      },
+      {
+       "id": "D",
+       "text": "十年"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "挪用公款罪的主体是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "一般主体"
+      },
+      {
+       "id": "B",
+       "text": "国家工作人员"
+      },
+      {
+       "id": "C",
+       "text": "国家工作人员和其他依法从事公务的人员"
+      },
+      {
+       "id": "D",
+       "text": "国家机关"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "我国刑法对于未遂犯的处罚原则是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "应当减轻或者免除处罚"
+      },
+      {
+       "id": "B",
+       "text": "应当从轻或者减轻处罚"
+      },
+      {
+       "id": "C",
+       "text": "可以从轻或者减轻处罚"
+      },
+      {
+       "id": "D",
+       "text": "可以减轻或者免除处罚"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "王某见自己的女友遭两个流氓调戏，前去制止，而反遭流氓攻击、立即进行反击。此时，便衣民警李某赶到，未及表明自己的身份即迅速抓住王某以制止殴斗。王某视李某为流氓团伙，随即拔刀将李某刺成重伤。王某的行为属于()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "故意伤害"
+      },
+      {
+       "id": "B",
+       "text": "过失伤害"
+      },
+      {
+       "id": "C",
+       "text": "正当防卫"
+      },
+      {
+       "id": "D",
+       "text": "假想的防卫，应按意外事件处理"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "无期徒刑的假释考验期限为()年。",
+     "options": [
+      {
+       "id": "A",
+       "text": "五"
+      },
+      {
+       "id": "B",
+       "text": "十"
+      },
+      {
+       "id": "C",
+       "text": "十五"
+      },
+      {
+       "id": "D",
+       "text": "二十"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "《刑事诉讼法》规定，不服判决的上诉和抗诉期限为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "5日"
+      },
+      {
+       "id": "B",
+       "text": "10日"
+      },
+      {
+       "id": "C",
+       "text": "15日"
+      },
+      {
+       "id": "D",
+       "text": "20日"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "司法工作人员对明知不符合减刑、假释、暂予监外执行条件的罪犯，故意予以减刑、假释或者暂予监外执行的行为，应判处()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "徇私舞弊罪"
+      },
+      {
+       "id": "B",
+       "text": "司法工作人员玩忽职守罪"
+      },
+      {
+       "id": "C",
+       "text": "司法工作人员徇私舞弊"
+      },
+      {
+       "id": "D",
+       "text": "行政执法人员徇私舞弊罪"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "国家机关工作人员行使职权时违背法律授权的宗旨，超越职权范围或者违反职权行使的程序，从而导致公共财产、国家和人民利益遭受重大损失的行为，应判处.()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "玩忽职守罪"
+      },
+      {
+       "id": "B",
+       "text": "滥用职权罪"
+      },
+      {
+       "id": "C",
+       "text": "拘私枉法罪"
+      },
+      {
+       "id": "D",
+       "text": "徇私舞弊罪"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "个人或单位为谋取不正当利益，给予国家机关、国有公司、企业、事业单位、人民团体以财物、或者在经济往来中，违反国家规定，给予各种名义的回扣、手续费的行为，应判为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "行贿罪"
+      },
+      {
+       "id": "B",
+       "text": "向单位行贿罪"
+      },
+      {
+       "id": "C",
+       "text": "介绍贿赂罪"
+      },
+      {
+       "id": "D",
+       "text": "以上答案都不对"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "国家机关、国有公司、企业、事业单位、人民团体，违反国家规定，将应当上交国家的罚没财物或者其他国有资产，以单位名义集体私分给个人，数额较大的行为，应判为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "贪污罪"
+      },
+      {
+       "id": "B",
+       "text": "挪用公款罪"
+      },
+      {
+       "id": "C",
+       "text": "巨额财产来源不明罪"
+      },
+      {
+       "id": "D",
+       "text": "集体私分国有资产罪"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "法定刑为五年以上不满十年有期徒刑的，追诉期限为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "五年"
+      },
+      {
+       "id": "B",
+       "text": "十年"
+      },
+      {
+       "id": "C",
+       "text": "十五年"
+      },
+      {
+       "id": "D",
+       "text": "二十年"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 21,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "根据《刑法》规定，减刑必须有一定限度，即减刑以后实际执行的刑期，判处管制、拘役、有期徒刑的，不能少于原判刑期的()，判处无期徒刑的，不能少于()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "三分之一/五年"
+      },
+      {
+       "id": "B",
+       "text": "三分之二/十年"
+      },
+      {
+       "id": "C",
+       "text": "二分之一/十年"
+      },
+      {
+       "id": "D",
+       "text": "二分之一/五年"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 21 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 22,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "有期徒刑的缓刑考验期为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "原判刑期以上一年以下，但不能少于二个月"
+      },
+      {
+       "id": "B",
+       "text": "原判刑期以上五年以下，但不能少于一年"
+      },
+      {
+       "id": "C",
+       "text": "原判刑期以上三年以下，但不能少于三个月"
+      },
+      {
+       "id": "D",
+       "text": "原判刑期以上二年以下，但不能少于二个月"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 22 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 23,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "拘役的缓刑考验期为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "原判刑期以上，一年以下，但不能少于二个月"
+      },
+      {
+       "id": "B",
+       "text": "一个月以上，二年以下"
+      },
+      {
+       "id": "C",
+       "text": "一年以下，半个月以上"
+      },
+      {
+       "id": "D",
+       "text": "原判刑期以上五年以下，但不能少于一年"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 23 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 24,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在数罪并罚中，如果数罪中有判处附加刑的，附加刑仍须执行;对数个附加刑采用()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "限制加重原则"
+      },
+      {
+       "id": "B",
+       "text": "吸收原则"
+      },
+      {
+       "id": "C",
+       "text": "相加原则"
+      },
+      {
+       "id": "D",
+       "text": "以上答案都不对"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 24 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 25,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在数罪并罚中，判决宣告以前一人犯数罪的，除判处死刑和无期徒刑的以外，采用限制加重原则，即应当在总和刑期以下、数刑中刑期以上，酌情决定执行的刑期，但是管制不能超过()，拘役不能超过()，有期徒刑不能超过()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "二年/一年/十五年"
+      },
+      {
+       "id": "B",
+       "text": "三年/一年/二十五年"
+      },
+      {
+       "id": "C",
+       "text": "三年/一年/二十年"
+      },
+      {
+       "id": "D",
+       "text": "一年/三年/二十年"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 25 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 26,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "犯罪后自首又有重大立功表现的()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "可以从轻或减轻处罚"
+      },
+      {
+       "id": "B",
+       "text": "可以免除处罚"
+      },
+      {
+       "id": "C",
+       "text": "可以减轻或者免除处罚"
+      },
+      {
+       "id": "D",
+       "text": "应当减轻或者免除处罚"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 26 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 27,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "累犯是指被判处有期徒刑以上刑罚的犯罪分子，刑罚执行完毕或者赦免以后，在()年以内再犯应当判处有期徒刑以上刑罚之罪的犯罪人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "二"
+      },
+      {
+       "id": "B",
+       "text": "三"
+      },
+      {
+       "id": "C",
+       "text": "四"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 27 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 28,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在一定期限剥夺犯罪分子的人身自由，强制其从事劳动生产，并进行教育和矫正的一种刑罚，被称为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "管制"
+      },
+      {
+       "id": "B",
+       "text": "拘役"
+      },
+      {
+       "id": "C",
+       "text": "有期徒刑"
+      },
+      {
+       "id": "D",
+       "text": "拘留"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 28 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 29,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "对犯罪分子在短时间内剥夺人身自由，就近予以监察的一种刑罚，被称为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "管制"
+      },
+      {
+       "id": "B",
+       "text": "拘役"
+      },
+      {
+       "id": "C",
+       "text": "有期徒刑"
+      },
+      {
+       "id": "D",
+       "text": "拘留"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 29 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 30,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "有期徒刑的期限一般是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "六个月以上，二十年以下"
+      },
+      {
+       "id": "B",
+       "text": "十五日以上，十五年以下"
+      },
+      {
+       "id": "C",
+       "text": "六个月以上，十五年以下"
+      },
+      {
+       "id": "D",
+       "text": "十五日以上，二十年以下"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年国家统一法律职业资格考试将于6月15日起报名 2026年国家统一法律职业资格考试公告（9月12日、13日和10月18日举行考试） 2026年国家统一法律职业资格考试公告相关政策规定问答 2026年国家统一法律职业资格考试大纲将于近日出版发行！ 2025年国家统一法律职业资格主观题考试合格分数线公布查看国家司法考试全部文档 >> 2018国家司法考试《刑法》练习题及答案.docx 立即下载Word高清文档，方便收藏和打印（3445字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9051772.html",
+      "anchor": "（未分小节） 第 30 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

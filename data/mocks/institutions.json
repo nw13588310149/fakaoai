@@ -1,0 +1,374 @@
+{
+ "updatedAt": "2026-12-10",
+ "about": "机构模拟题的来源台账：谁出的题、我们从哪个渠道拿、拿得到什么、拿不到卡在哪一步。抓取状态是实测结果（curl 的状态码/报错原文），不是估计。逐套卷与逐题出处见 data/mocks/*.json；汇总见 data/mocks/index.json。",
+ "policy": [
+  "tier 一律 C：机构模拟题是机构自己出的题，不是司法部真题；答案是机构答案。只能当练习语料，不能当标准答案。",
+  "引用任何一道题都要带机构名 + 套次 + 原文链接；界面上因此每道题都显示「机构 · 模拟题」并可点回原文。",
+  "题干、选项、答案、解析只照录，不改写、不补全；源里残缺的在 data/mocks 里标 incomplete，不进题库。"
+ ],
+ "institutions": [
+  {
+   "id": "juexiao",
+   "name": "觉晓法考",
+   "aliases": [
+    "觉晓",
+    "觉晓教育",
+    "觉晓法考"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.juexiao.com",
+   "status": "ok",
+   "channels": [
+    {
+     "type": "Web 客观题练习接口（api.juexiaotime.com）",
+     "url": "https://api.juexiaotime.com/studyNewApi/userTopic/listTopicListForPractice",
+     "status": "ok:needs-token",
+     "evidence": "juexiaotime.com 是觉晓 Web 端（juexiao.com 那族被网络层封死，这个域名通）。SPA 主包给出 baseURL=//api.juexiaotime.com 与前端内嵌的 RSA 签名私钥（SIGNATURE_PRIVATE_KEY），签名串是 n=<32位随机>&u=<userId>&s=5&t=<毫秒>，SHA256withRSA 后 Base64 放 signature 头。用登录态 token + 自算签名调 listTopicListForPractice(categoryId=章节id, topicNum)，可拿到题干、四选项、答案、解析、考点、难度。",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "章节 id 扫描",
+     "url": "https://www.juexiaotime.com/exam-objective?categoryId=2158",
+     "status": "ok",
+     "evidence": "章节 id 没有公开列表接口（sc-subject/front/list 要 scId），按 1890–2650 区间扫，命中 187 个父章节 / 253 个叶子章节；2200 以上未命中有效章节",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "已入库（2026-12-10）：5617 道客观题（253 个章节，含觉晓解析），落 data/mocks/juexiao-objective.json，组装进 mock-institutions 题库共 5580 道。取数方式：登录 token（用户提供）+ 前端内嵌私钥自算签名，只调只读的 listTopicListForPractice，不提交答案、不建考试。注意：token 是短期登录凭证，用完后让账号退出登录即可失效；脚本只从环境变量读，不落盘。"
+  },
+  {
+   "id": "houda",
+   "name": "厚大法考",
+   "aliases": [
+    "厚大",
+    "厚厚"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.houdask.com",
+   "status": "partial",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.houdask.com/",
+     "status": "shell-only",
+     "evidence": "200，4,143 字节 JS 外壳（title 正常）；hdtk.houdask.com 只有 236 字节跳转页，题库在客户端",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "微信公众号（万人模考大赛试卷）",
+     "url": "https://mp.weixin.qq.com/s?__biz=MzU4NjM4Njk4MA==&mid=2247552081&idx=2",
+     "status": "blocked:captcha",
+     "evidence": "环境异常验证页，正文 17,761 字节无 js_content",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "网易号转载（模考高错题）",
+     "url": "https://m.163.com/dy/article/J7SOKHQE0518I0C1.html",
+     "status": "ok",
+     "evidence": "200，正文 4 道题，题干+四选项+【答案】，解析为图片",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "官网和公众号都拿不到成套试卷；能落地的只有网易号转载的高错题（题目与答案可读，解析是图片）。"
+  },
+  {
+   "id": "zhonghe",
+   "name": "方圆众合",
+   "aliases": [
+    "众合",
+    "众合教育",
+    "合合菌",
+    "竹马"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.zhongheedu.com",
+   "status": "partial",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.zhongheedu.com/",
+     "status": "shell-only",
+     "evidence": "200 但正文 114 字节；zhumavip.com（竹马）13KB 导航壳；zhongheschool.com/fakao/ 同为壳",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "搜狐号转载（五大部门法模考赛高错题）",
+     "url": "https://learning.sohu.com/a/567333276_446680",
+     "status": "ok",
+     "evidence": "200，10 题，【单选】/【多选】+四选项+「本题答案」+逐项解析+错误率",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "搜狐号「方圆众合法考」（模考赛/万人模考高频错题 Top10 系列）",
+     "url": "https://www.sohu.com/a/572115868_446680",
+     "status": "ok",
+     "evidence": "200，单篇 10 题，正文含错误率、四选项、【答案】、逐项解析；2022–2023 年共 11 篇",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "机构的模考在 App 里；搜狐号「合合菌」的模考复盘文章带完整题目、答案、解析和错误率，是目前最好的一条。"
+  },
+  {
+   "id": "zhuma",
+   "name": "竹马法考（众合系）",
+   "aliases": [
+    "竹马",
+    "竹马模考"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.zhumavip.com",
+   "status": "partial",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.zhumavip.com/",
+     "status": "shell-only",
+     "evidence": "200，13KB 导航壳，唯一实质外链是 zhongheschool.com/fakao/（同为 13,024 字节壳）",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "搜狐号「方圆众合法考」转载（竹马模考高错题 Top10）",
+     "url": "https://www.sohu.com/a/584926756_446680",
+     "status": "ok",
+     "evidence": "200，单篇 10 题，题干 + 四选项 + 【答案】 + 逐项解析；2023 年那批长文是正文自带整套题的最后一批",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "2022–2023 年众合/竹马在搜狐号发「模考赛/万人模考/竹马模考」高频错题 Top10，正文自带 10 题 10 答案；2024 年后改成单题制 + 图片/PDF，收益掉下来。"
+  },
+  {
+   "id": "ruida",
+   "name": "瑞达法考",
+   "aliases": [
+    "瑞达"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.ruidafakao.com",
+   "status": "blocked",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.ruidafakao.com/",
+     "status": "unreachable",
+     "evidence": "curl: (35) schannel: failed to receive handshake；域名解析到 198.18.1.0",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "本机网络层被拦（DNS 劫持+TLS 失败），没有任何可用文本入口。"
+  },
+  {
+   "id": "fenbi",
+   "name": "粉笔",
+   "aliases": [
+    "粉笔法考",
+    "粉笔司考题库"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.fenbi.com",
+   "status": "partial",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.fenbi.com/",
+     "status": "shell-only",
+     "evidence": "200（1.25MB），站内无 web 题库页，题目在 App/登录态",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "搜狐号转载（题库答案与解析）",
+     "url": "https://www.sohu.com/a/249523691_498118",
+     "status": "ok",
+     "evidence": "200，10 题，题号带粉笔题库编码（如 12.11-02-64），带「本题答案为 X」与逐项法条解析，含题库改答案的修订说明",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "粉笔的题号编码可以直接对上它的题库，转载页里连「原答案为 A，按新法改为 B」这种修订都保留了，来源价值高。"
+  },
+  {
+   "id": "hqwx",
+   "name": "环球网校（环球青藤）",
+   "aliases": [
+    "环球网校",
+    "环球青藤",
+    "hqwx"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.hqwx.com",
+   "status": "ok",
+   "channels": [
+    {
+     "type": "每日一练 / 模拟练习栏目",
+     "url": "https://www.hqwx.com/leraning/class_sfks/moniti/",
+     "status": "ok",
+     "evidence": "200，单页 1 题，题干+四选项+【考点】+【答案】+解析全文；注意站点 meta 写 gb2312，字节其实是 utf-8",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "资料下载页",
+     "url": "https://7dian.hqwx.com/ziliao/fakao/1446852.html",
+     "status": "paywall",
+     "evidence": "200 但正文只有资料简介与下载按钮，题目在 PDF 里",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "1 题/页，但格式最干净（答案和解析都在 HTML 正文里），适合批量抓。"
+  },
+  {
+   "id": "wuyou",
+   "name": "无忧考网",
+   "aliases": [
+    "无忧考网",
+    "51test"
+   ],
+   "kind": "aggregator",
+   "tier": "C",
+   "site": "https://www.51test.net",
+   "status": "ok",
+   "channels": [
+    {
+     "type": "模拟试题栏目（转发各机构与历年模拟卷）",
+     "url": "https://www.51test.net/sifa/st/",
+     "status": "ok",
+     "evidence": "200，g b18030 编码，需带 UA；单篇 1～50 题，正文含题干+四选项+【正确答案】+解析；2020 年后多为 Word/图片版（正文无题）",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "是转载站不是出题方：能确认转载自哪家机构的按机构记，确认不了的记「无忧考网（转载）」并把载体写进 note。"
+  },
+  {
+   "id": "baidu",
+   "name": "柏杜法考",
+   "aliases": [
+    "柏杜"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.bodufakao.com",
+   "status": "blocked",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.bodufakao.com/",
+     "status": "unreachable",
+     "evidence": "curl: (35) TLS 握手失败（DNS 198.18.1.x）",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "网络层被拦；网上可检索到的柏杜题库文档都在付费文库（renrendoc / book118），正文不可取。"
+  },
+  {
+   "id": "wendu",
+   "name": "文都法考",
+   "aliases": [
+    "文都",
+    "文都敏行"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.wendu.com",
+   "status": "blocked",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.wendu.com/",
+     "status": "unreachable",
+     "evidence": "curl: (35) TLS 失败；m.wendu.com/fakao/… 返回 (52) Empty reply from server",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "2021 模拟考答案页只能从搜索快照看到片段，正文取不到。"
+  },
+  {
+   "id": "dujiaoshou",
+   "name": "独角兽法考",
+   "aliases": [
+    "独角兽"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.dujiaoshou.com",
+   "status": "blocked",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.dujiaoshou.com/",
+     "status": "unreachable",
+     "evidence": "curl: (35) TLS 握手失败，5 秒超时",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "zhinanzhen",
+   "name": "指南针法考",
+   "aliases": [
+    "指南针"
+   ],
+   "kind": "institution",
+   "tier": "C",
+   "site": "https://www.zhinanzhen.com",
+   "status": "dead",
+   "channels": [
+    {
+     "type": "官网",
+     "url": "https://www.zhinanzhen.com/",
+     "status": "parked-domain",
+     "evidence": "200，但 title 是「zhinanzhen.com出售｜指南针品牌域名购买与转让」，品牌站已停",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "只剩域名待售页，没有可抓内容。"
+  },
+  {
+   "id": "100xuexi",
+   "name": "圣才学习网",
+   "aliases": [
+    "圣才",
+    "100xuexi"
+   ],
+   "kind": "aggregator",
+   "tier": "C",
+   "site": "https://www.100xuexi.com",
+   "status": "paywall",
+   "channels": [
+    {
+     "type": "题库商品页",
+     "url": "https://shipin.100xuexi.com/tk/3878.html",
+     "status": "paywall",
+     "evidence": "200，只有商品元数据与目录（题量 11575），全页 0 处题干/选项/答案，做题要登录+购买",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "只能抓目录做题库索引，题目正文不可得。"
+  },
+  {
+   "id": "ppkao",
+   "name": "考试资料网",
+   "aliases": [
+    "ppkao"
+   ],
+   "kind": "aggregator",
+   "tier": "C",
+   "site": "https://www.ppkao.com",
+   "status": "blocked",
+   "channels": [
+    {
+     "type": "题库单题页",
+     "url": "https://www.ppkao.com/tiku/shiti/",
+     "status": "blocked:waf",
+     "evidence": "403，静态 WAF 拒绝页（8,987 字节，无 Set-Cookie）；UA/Referer/Cookie/XFF/移动端全部无效",
+     "checkedAt": "2026-12-10"
+    }
+   ],
+   "note": "IP 层或 WAF 规则层封禁，curl 侧无解，换出口 IP 才可能通。"
+  }
+ ]
+}

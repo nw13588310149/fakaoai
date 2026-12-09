@@ -129,3 +129,44 @@
 - 2026-12-09 登录页改成了视频背景版（`components/login.tsx`，入场动画是 `globals.css` 里的 `login-*`）：素材是 `public/assets/v1/login-equilibrium.mp4` 和它的封面图；这一页不跟主题走、始终深色（`.force-dark`）；画面特意往上挪了一截，好让标题不和摆动的圆盘、方块叠在一起，改版式时别挪回去。表单里的内容要等问完服务器才画出来，出场时间是按卡片入场的进度算的（`Lead`）。说明在 docs/10 第 11 节。
 - 2026-12-09 按用户的话删掉了 `figma/` 整个目录（设计包，没进过 git，找不回来）和 `apps/web/public/assets/` 顶层 16 张没人用的旧图。文档里提到的设计图文件名（PC_01 之类）现在对不上文件了。
 - 2026-12-09 这个工作区同时有别人在改（设计图片那一轮、3001 的 dev 服务）：动手前先 `git status` 看一眼，不是自己的改动不要还原。登录页在我重写之前有过别人做的一个视频版，留在提交 `db1a675` 里。
+
+## 2026-12-10 机构模拟题（搬题 + 来源台账）
+
+- 用户要「把觉晓和其他各大机构的模拟题全部搬过来，充实题库，并做好题目来源」。做了完整一条流水线：抓取 → 拆题 → 组装题库 → 界面标来源，另加人工导入通道。
+- 现实：觉晓/瑞达/柏杜/文都/独角兽的域名在本机被 DNS 劫到 198.18.1.0 段、TLS 直接失败；镜像站只有 SPA 壳；公众号首发页 302 到验证页；知乎/简书 403；小红书登录墙；ppkao 403 WAF；chinalawedu 证书过期。这些全写在 `data/mocks/institutions.json` 的 `channels[].evidence` 里，别重试。
+- 真正拿到的量：120 套无忧考网转载 + 厚大（网易号）/众合·粉笔（搜狐号）/环球网校，合计 126 套 2387 题，可用 1367 题，组装成 `packages/content/decks/mock-institutions.json`（17 个科目考点 1137 题，去重 195 道）。
+- 新文件：`scripts/mock-fetch.mjs`、`mock-parse.mjs`、`mock-discover.mjs`、`mock-import.mjs`、`build-mock-deck.mjs`、`lib/mock-text.mjs`、`scripts/mock-sources.json`（抓取清单）、`data/mocks/*`（语料 + index + institutions 台账）、`docs/11-机构模拟题-来源与接入说明.md`、`packages/content/test/mock.test.ts`。
+- 内容格式动了：`QuestionOrigin` 现在 `kind: 'recall' | 'mock'`，模拟题必须带 `institution / series / url / answerBy:'institution'`，缺机构名或套次直接 error（validate.ts）。界面：`question.tsx` 的 `OriginBadge` 显示「机构 · 模拟题」并链回原文；library/home/practice 都加了机构模拟题的分支文案。
+- 编码坑：站点标错编码是常态（实测 hqwx 页面 meta 写 gb2312、字节其实是 utf-8；51test 是真的 gb2312）。解码规则改成「先 UTF-8 严格解，失败再按声明编码、再 gb18030」。
+- 解析坑：题号写法五花八门（`1.` `第73题` `52 ` `01` `12.11-02-64`）、答案有逗号有附录、四个选项挤一行、解析不带标记。答案合并正则里不要用 \s（会把下一行的题号吞掉）。
+- 组装规矩：只收四选项齐全 + 有答案 + 答案字母对得上选项的题；同题干只留一份；选项 why 用机构解析原文，机构没逐项说明就如实写，不编。全 pending + aiGenerated:false。
+- 待办：觉晓等拿不到的机构只能人工导入（`mock-import.mjs` 支持 txt/md/html/docx）；科目里还有 179 题是「综合」，要逐题标科目/章；51test 还有 400 多条候选没抓（多是 Word/图片版，收益低）。
+
+## 2026-12-10 觉晓打通（juexiaotime / api.juexiaotime.com）
+
+- 关键更正：觉晓 Web 端在 `juexiaotime.com`，题库在 `api.juexiaotime.com`，不是被封的 `juexiao.com` 那族。
+- 鉴权 = `Authorization: Bearer <token>` + 前端自算签名：`n=<32随机>&u=<userId>&s=5&t=<毫秒>` 用 SHA256withRSA 签，私钥内嵌在 `static/js/@juexiao-*.js` 的 `SIGNATURE_PRIVATE_KEY`。token 由用户提供，只走环境变量。
+- 拉题接口 `POST /studyNewApi/userTopic/listTopicListForPractice {categoryId, topicNum, ...}`，章节 id 靠区间扫（1890–2200 有效，2200+ 空洞）。
+- 成果：5617 题 / 253 章（含解析）→ `data/mocks/juexiao-objective.json`（14.7 MB）→ 题库 6805 题里占 5580。数据/题库都变大了，注意 git 和 Next 构建内存。
+- 用到的脚本：`scripts/juexiao-pull.mjs`（拉，只读）、`scripts/juexiao-build.mjs`（转成资料库格式）；私钥 PEM 在 `.mygw/tasks/web/juexiao/signature-key.pem`（不进版本库）。
+- 纪律：只读、token 不落盘（临时脚本已清掉并 grep 复查）、每道题 origin 带「觉晓法考 + 章节 + 练习页链接」。
+
+## 2026-12-10 觉晓主观题
+
+- 同一套鉴权（token + 前端签名），接口换成 `subjectiveUserTopic/selectTopicBySubject`（列表）+ `searchTopicAndAnswerById`（详情+参考答案）。
+- 科目 id：刑法 2345 / 民法 2254 / 刑诉 2382 / 民诉 2287 / 行政法 2219 / 商法 2315；mtype 1 官方模拟题、2 真题类、3 专项。
+- 成果：389 道大题 / 2082 个设问，全带参考答案 + 结论 + 采分点 + 法条引用 → `data/mocks/subjective/juexiao-subjective.json`（4.7 MB）。
+- 脚本：`scripts/juexiao-pull-subjective.mjs`（只读，约 389 次请求）、`scripts/juexiao-build-subjective.mjs`（转格式 + 写进 data/mocks/index.json 的 subjective 字段）。
+- 主观题不进客观题库（引擎要四选项）；要用得单独做主观题答题页 + 批改。
+
+## 2026-12-10 答题页四项改进（计时、接着做、刷新不丢、难度）
+
+- 用户提了五项：计时器、做完举一反三回到原进度、标难度且 AI 按真题难度出题、刷新不丢正在做的题、搬机构模拟题（第五项见上面两节）。前四项说明在 `docs/10` 第 13 节。
+- 计时：`play.tsx` 的 `TopBar` 手机上也显示，主数字是这道题的用时，宽屏带「· 共」总用时。
+- 被打断的今日练习存在 `app.tsx` 的 `paused`（`beginRun` 开非 round 局时存，`resume` 先恢复它）。结算页「接着做今日练习」调 `resume`，不要改回 `beginSession`。
+- 刷新接着做：`lib/play-session.ts`，`sessionStorage` 的 `fakao:play` / `fakao:play-clock`，故意不同步。退出登录、注销、重置进度都要 `clearPlaySession()`；以后加新的「换账号 / 清数据」入口也要清。接回只试一次（`restored`），接回前不保存。
+- 难度：`ContentQuestion.difficulty?: 1|2|3`；没标的用 `logic.ts` 的 `difficultyOf` 估算，界面写「估」。自带资料出题附两道回忆版真题当范例（只有题干和选项，只在服务端），审稿打难度（`levels`）。已有题库都没标难度，重标要花钱，等用户定。
+- 坑：`apps/web/lib/decks.ts` 直接 `import` 题库 JSON，Next 没问题，但 `node --test` 要求 `with { type: 'json' }`，所以测试不能导入 `decks.ts`。要测的逻辑写成纯函数放别的文件（比如 `pickStyleSamples` 在 `ingest.ts`），测试自己读 JSON 传进去。
+- 坑：`newRun` 生成的战绩带 `kpId: undefined`，存进 JSON 再读出来这个字段就没了，`assert.deepEqual` 会判不相等。测试要和「JSON 往返后的样子」比。
+- 坑：项目现在在 `C:\Users\Administrator\Desktop\新建文件夹\fakaoai`（以前是 `Desktop\fakaoai`），挪过来时没带 `node_modules` 和 `.mygw/tasks/` 下的检查脚本（`ui6.mjs`、`prod-check.mjs`、`scan-build.mjs` 等）。依赖用 `npm.cmd ci` 重装过；检查脚本要从原来的位置找回来，找不回来就得重写。这次的构建扫描是在 `%TEMP%` 下临时写的脚本，没留在项目里。
+- 这一轮还没在真浏览器里点过计时、举一反三返回、刷新恢复。

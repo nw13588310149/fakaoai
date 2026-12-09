@@ -123,6 +123,7 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
   const pending = deck.kps.some((k) => k.review.status !== 'approved') || deck.questions.some((q) => q.review.status !== 'approved');
   const mine = deck.visibility === 'private';
   const recall = deck.questions.some((q) => q.origin?.kind === 'recall');
+  const mock = deck.questions.some((q) => q.origin?.kind === 'mock');
   const started = Boolean(round?.answered) || today.answered > 0;
 
   const start = (): void => (round ? onContinue() : onStart({ skipTiers: skip }));
@@ -349,7 +350,9 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
                 ? '这份题库是 AI 按你导入的资料生成的，没有经过人工审核，可能有错。发现题目不对，点答题页右上角的旗子可以报错或者删掉。'
                 : recall
                   ? '这份题库来自考生回忆版真题（官方不公布真题，题干可能和原卷有出入）。考点卡和解析由 AI 生成，还没有经过人工审核，现在只供内部试用。'
-                  : '这份样本题库由 AI 按法条起草，还没有经过人工审核，现在只供内部试用，不要当成备考的唯一依据。发现问题请点题目右上角的旗子报错。'}
+                  : mock
+                    ? '这份题库是各机构公开发布的模拟题/模考卷，不是真题：题干、选项、答案、解析都照录原文，答案是机构给的。每道题右上角的标记写着机构和期次，点开能核对原文。还没有经过人工复核，现在只供内部试用。'
+                    : '这份样本题库由 AI 按法条起草，还没有经过人工审核，现在只供内部试用，不要当成备考的唯一依据。发现问题请点题目右上角的旗子报错。'}
             </Notice>
           ) : null}
         </div>

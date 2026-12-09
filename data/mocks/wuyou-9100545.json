@@ -1,0 +1,1051 @@
+{
+ "id": "wuyou-9100545",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018年国家司法考试《经济法》练习题3",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 32,
+ "usableCount": 12,
+ "incompleteCount": 20,
+ "fetchedAt": "2026-12-09T20:02:36.388Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9100545.html",
+  "site": "www.51test.net",
+  "title": "2018年国家司法考试《经济法》练习题3",
+  "fetchedAt": "2026-12-09T20:02:36.388Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "依据《证券法》的有关规定，证券交易所的总经理由何机构任免()",
+     "options": [
+      {
+       "id": "A",
+       "text": "证券交易所的理事会"
+      },
+      {
+       "id": "B",
+       "text": "国务院国务院证券监督管理机构"
+      },
+      {
+       "id": "D",
+       "text": "证券业协会"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "下列哪些人员不得招聘为证券交易所的从业人员?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "因违法行为或者违纪行为被开除的证券交易所从业人员"
+      },
+      {
+       "id": "B",
+       "text": "证券从业律师王某因违法被撤销证券从业资格已满6年张某因故和某证券公司解除劳动合同"
+      },
+      {
+       "id": "D",
+       "text": "已辞职原为某国家机关工作人员的李某"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "依据《证券法》的规定，对采取溢价发行的股票，其股票价格应如何决定()",
+     "options": [
+      {
+       "id": "A",
+       "text": "应由国务院证券监督管理机构决定"
+      },
+      {
+       "id": "B",
+       "text": "由发行人与承销的证券公司协商确定应由股票发行人与证券监督管理机构商议决定"
+      },
+      {
+       "id": "D",
+       "text": "应由股票发行人和承销的公司协商确定，并报证券监督管理机构批准"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "为股票发行出具审计报告、资产评估报告、法律意见书等文件的有关专业人员在哪个期间不得买卖该种股票?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "在该股票承销期内"
+      },
+      {
+       "id": "B",
+       "text": "在其审计报告、资产评估报告、法律意见书等文件成为公开信息前在该股票承销期内及期满后6个月内"
+      },
+      {
+       "id": "D",
+       "text": "上述文件公开后5个工作日内"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "向社会公开发行的证券票面总值超过多少的，应当由承销团承销?",
+     "options": [
+      {
+       "id": "A",
+       "text": "3000万元"
+      },
+      {
+       "id": "B",
+       "text": "1500万元 6000万元"
+      },
+      {
+       "id": "D",
+       "text": "5000万元"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "因不可抗力的突发性事件或者为维护证券交易的正常秩序，证券交易所可以决定什么?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "技术性停牌"
+      },
+      {
+       "id": "B",
+       "text": "临时停市及时提出报告"
+      },
+      {
+       "id": "D",
+       "text": "采取制裁措施"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "某公司申请其首次发行的公司债券上市交易，下列选项哪一个不符合公司债券上市的法定条件()",
+     "options": [
+      {
+       "id": "A",
+       "text": "该债券的期限为1年"
+      },
+      {
+       "id": "B",
+       "text": "该债券的实际发行额为6000万元该公司的年资产额为1.5亿元"
+      },
+      {
+       "id": "D",
+       "text": "该公司最近3年平均可分配利润足以支付公司债券的10个月的利息"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "为股票发行出具审计报告、资产评估报告或者法律意见书等文件的专业机构和人员，在该股票承销期内和期满后()内，不得买卖该种股票。为上市公司出具审计报告，资产评估或者法律意见书等文件的专业机构和人员，自接受上市公司委托之日起至上述文件公开后()之内，不得买卖该种股票。",
+     "options": [
+      {
+       "id": "A",
+       "text": "3个月、15日"
+      },
+      {
+       "id": "B",
+       "text": "3个月、10日 6个月、5日"
+      },
+      {
+       "id": "D",
+       "text": "6个月、10日"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "依照《证券法》，以下关于公司公开发行新股的条件的叙述，哪项是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "前一次发行的股份已募足，并间隔一年以上"
+      },
+      {
+       "id": "B",
+       "text": "公司预期利润率可达同期银行存款利率"
+      },
+      {
+       "id": "C",
+       "text": "最近三年连续盈利，并可向股东支付股利"
+      },
+      {
+       "id": "D",
+       "text": "最近三年内财务会计文件无虚假记载"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "依照《证券法》，以下关于公司公开发行公司债券的条件的叙述，哪项是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "有限责任公司的净资产不低于人民币三千万元"
+      },
+      {
+       "id": "B",
+       "text": "累计债券余额不超过公司净资产的百分之四十"
+      },
+      {
+       "id": "C",
+       "text": "最近三年连续盈利"
+      },
+      {
+       "id": "D",
+       "text": "公开发行公司债券筹集的资金，用于弥补亏损和非生产性支出"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "以下关于不得再次公开发行公司债券情形的描述，哪项是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "前一次公开发行的公司债券尚未募足"
+      },
+      {
+       "id": "B",
+       "text": "对已公开发行的公司债券有违约或者延迟支付本息的事实，仍处于继续状态"
+      },
+      {
+       "id": "C",
+       "text": "违反法律规定，改变公开发行公司债券所募资金的用途"
+      },
+      {
+       "id": "D",
+       "text": "公司累计债券余额为公司净资产的百分之三十"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "国务院证券监督管理机构或者国务院授权的部门应当自受理证券发行申请文件之日起()内，依照法定条件和法定程序作出予以核准或者不予核准的决定。",
+     "options": [
+      {
+       "id": "A",
+       "text": "一个月"
+      },
+      {
+       "id": "B",
+       "text": "三个月"
+      },
+      {
+       "id": "C",
+       "text": "五个月"
+      },
+      {
+       "id": "D",
+       "text": "六个月"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "《证券法》关于发行人应当采用承销团方式发售证券的规定中，下列哪项是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "适用于向不特定对象公开发行的证券"
+      },
+      {
+       "id": "B",
+       "text": "发行证券的票面总值必须超过人民币一亿元"
+      },
+      {
+       "id": "C",
+       "text": "由主承销和参与承销的证券公司组成"
+      },
+      {
+       "id": "D",
+       "text": "承销团代销、包销期最长不得超过九十日"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "股票发行采用代销方式，向投资者出售的股票数量未达到拟公开发行股票数量百分之()的，为发行失败。",
+     "options": [
+      {
+       "id": "A",
+       "text": "五十"
+      },
+      {
+       "id": "B",
+       "text": "六十"
+      },
+      {
+       "id": "C",
+       "text": "七十"
+      },
+      {
+       "id": "D",
+       "text": "八十"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "依照《证券法》，以下对股票买卖限制的规定，哪项是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "为股票发行出具审计报告、资产评估报告或者法律意见书等文件的证券服务机构和人员，在该股票承销期内和期满后六个月内，不得买卖该种股票"
+      },
+      {
+       "id": "B",
+       "text": "为上市公司出具审计报告、资产评估报告或者法律意见书等文件的证券服务机构和人员，自接受上市公司委托之日起至上述文件公开后五日内，不得买卖该种股票"
+      },
+      {
+       "id": "C",
+       "text": "证券交易所、证券公司和证券登记结算机构的从业人员、证券监督管理机构的工作人员以及法律、行政法规禁止参与股票交易的其他人员，在任期或者法定限期内，不得直接或者以化名、借他人名义持有、买卖股票，也不得收受他人赠送的股票"
+      },
+      {
+       "id": "D",
+       "text": "任何人在成为证券交易所、证券公司和证券登记结算机构的从业人员、证券监督管理机构的工作人员以及法律、行政法规禁止参与股票交易的其他人员之前原已持有的股票，可以继续持有，不受买卖限制"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "申请证券上市交易，应当向()提出申请，由其依法审核同意，并由双方签订上市协议。",
+     "options": [
+      {
+       "id": "A",
+       "text": "国务院证券监督管理机构"
+      },
+      {
+       "id": "B",
+       "text": "证券交易所"
+      },
+      {
+       "id": "C",
+       "text": "国务院授权的部门"
+      },
+      {
+       "id": "D",
+       "text": "省级人民政府"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "下列股份有限公司申请股票上市的条件中，哪项是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "公司股本总额不少于人民币三千万元"
+      },
+      {
+       "id": "B",
+       "text": "持有股票面值达人民币1000元以上的股东人数不少于1000人"
+      },
+      {
+       "id": "C",
+       "text": "公开发行的股份达公司股份总数的百分之二十五以上;公司股本总额超过人民币四亿元的，公开发行股份的比例为百分之十以上"
+      },
+      {
+       "id": "D",
+       "text": "公司在最近三年内无重大违法行为，财务会计报告无虚假记载"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "公司为申请股票上市交易向证券交易所报送下列文件中，哪项是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "上市报告书"
+      },
+      {
+       "id": "B",
+       "text": "申请股票上市的股东大会决议"
+      },
+      {
+       "id": "C",
+       "text": "未经审计的公司最近三年的财务会计报告"
+      },
+      {
+       "id": "D",
+       "text": "法律意见书和保荐人出具的上市保荐书"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "某有限责任公司的净资产额为人民币1.5亿元，拟申请其首次发行的公司债券上市交易。该公司的下列情况中，哪一项不符合公司债券上市的法定条件?",
+     "options": [
+      {
+       "id": "A",
+       "text": "该债券的期限为2年"
+      },
+      {
+       "id": "B",
+       "text": "该债券的累计发行额为人民币8000万元"
+      },
+      {
+       "id": "C",
+       "text": "筹集的资金投向符合国家产业政策"
+      },
+      {
+       "id": "D",
+       "text": "该公司最近三年平均可分配利润足以支付公司债券一年的利息"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "经济法",
+     "stem": "依照《证券法》，符合以下哪种情形时，证券交易所可以做出暂停该公司股票上市的决定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "上市公司财务报告作虚假记载且拒绝纠正的"
+      },
+      {
+       "id": "B",
+       "text": "上市公司最近二年连续亏损的"
+      },
+      {
+       "id": "C",
+       "text": "公司解散或者被宣告破产的"
+      },
+      {
+       "id": "D",
+       "text": "公司有重大违法行为的"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "一、单项选择题 第 20 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "公司依法作出的各项公告，下列哪些机构或人员在公告之前不得泄露其内容?",
+     "options": [
+      {
+       "id": "A",
+       "text": "证券监督管理机构"
+      },
+      {
+       "id": "B",
+       "text": "证券监督管理机构、证券交易所、承销的证券公司的有关人员证券交易所"
+      },
+      {
+       "id": "D",
+       "text": "承销的证券公司"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "强力公司是一家股票上市交易公司，它应当在每一会计年度的上半年结束之日起2个月内，向()提交中期报告，并予以公告。",
+     "options": [
+      {
+       "id": "A",
+       "text": "财政部"
+      },
+      {
+       "id": "B",
+       "text": "审计署国务院证券监督管理机构"
+      },
+      {
+       "id": "D",
+       "text": "证券交易所论"
+      }
+     ],
+     "answer": "CD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "证券投资咨询机构的业务人员与委托人的下列约定，哪些为证券法所禁止?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "受托人随时提供对指定股票的分析预测，并按委托人指示买进或卖出"
+      },
+      {
+       "id": "B",
+       "text": "受托人优先获取委托人将要公开的经营信息，并用于对其他客户的咨询服务受托人从委托人依据咨询意见进行投资交易所得利润中提取10%作为奖金"
+      },
+      {
+       "id": "D",
+       "text": "受托人对于委托人根据咨询意见进行投资交易所受的损失不承担赔偿责任"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "李某，系某证券公司的从业人员，根据证券法规定，李某的下列哪些行为不符合法律规定?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "李某以其姓名在另一家证券公司营业部申请开户登记，进行个人股票买卖活动"
+      },
+      {
+       "id": "B",
+       "text": "李某怕直接以自己的名义买卖股票引起不便，遂化名王某在另一家证券公司进行开户登记，买入并持有股票李某在成为该证券公司从业人员前，将其所持有的股票1000股依法转让"
+      },
+      {
+       "id": "D",
+       "text": "李某由于工作出色，受到某上市公司的赞赏，该上市公司决定向李某赠送本公司股票，李某也接受了"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "下列说法正确的有()",
+     "options": [
+      {
+       "id": "A",
+       "text": "证券交易所、证券公司、证券登记结算机构必须依法为客户开立的帐户保密"
+      },
+      {
+       "id": "B",
+       "text": "证券交易所采取技术性停牌或者决定临时停牌，必须及时报告国务院证券监督管理机构证券公司的所有工作人员都必须具有证券从业资格"
+      },
+      {
+       "id": "D",
+       "text": "违反证券法规定，应当承担民事赔偿责任和缴纳罚款、罚金，其财产不足以同时支付时，先承担民事赔偿责任"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "下列关于申请发行股票程序的论述中，正确的是哪一选项?",
+     "options": [
+      {
+       "id": "A",
+       "text": "申请人按照隶属关系应首先向省、自治区、直辖市、计划单列市人民政府或中央企业主管部门提出公开发行股票的申请"
+      },
+      {
+       "id": "B",
+       "text": "省、自治区、直辖市、计划单列市人民政府、中央企业主管部门应当自收到发行申请之日起30个工作日内作出审批决定，并抄报证监会证监会应当自收到复审申请之日起30个工作日内出具复审意见书"
+      },
+      {
+       "id": "D",
+       "text": "经证监会复审同意后，申请人必须经上市委员会同意接受上市，方可发行股票"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "甲证券公司接受乙客户的委托买卖股票，甲证券公司下列哪些行为不违反法律规定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "客户乙要求买入某种股票1万股户单时，每股17.8元人民币，但客户乙的开户账户上只有10万元人民币。为了保证客户乙能及时买到股票，甲公司决定暂时借给客户乙8万元人民币"
+      },
+      {
+       "id": "B",
+       "text": "客户乙要求甲公司为其在该公司开立的账户保密，甲公司认为乙要求过分，其有权公开账户号码某交易日，客户乙所持有的A股价格猛烈上涨，虽然乙只有1000股，但甲公司为了更好地吸引客户，决定再借给乙该种股票1000股供其抛售"
+      },
+      {
+       "id": "D",
+       "text": "甲证券公司在接受乙的委托之后，根据委托协议向乙收取一定的费用"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "发行公司债券必须用于审批机关批准的用途，而不得用于()",
+     "options": [
+      {
+       "id": "A",
+       "text": "投入生产，用于购置新的生产设备"
+      },
+      {
+       "id": "B",
+       "text": "弥补亏损偿还债务"
+      },
+      {
+       "id": "D",
+       "text": "装修办公楼室内采风设备等"
+      }
+     ],
+     "answer": "BCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "证券发行中因虚假陈述致使投资者在证券投资中遭受损失的，发行人、承销商应承担赔偿责任，下列哪些人应负连带赔偿责任?",
+     "options": [
+      {
+       "id": "A",
+       "text": "发行人的董事、监事、经理"
+      },
+      {
+       "id": "B",
+       "text": "承销商的董事、监事、经理出具证券投资咨询意见的咨询机构"
+      },
+      {
+       "id": "D",
+       "text": "出具法律意见书的律师事务所"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "在公司债券上市后，公司有下列情形的，由国务院证券监督管理部门决定暂停其公司债券上市交易()",
+     "options": [
+      {
+       "id": "A",
+       "text": "公司有违法行为发生"
+      },
+      {
+       "id": "B",
+       "text": "公司最近两年连续亏损公司将所募集的资金用于弥补亏损"
+      },
+      {
+       "id": "D",
+       "text": "公司情况发生重大变化不符合公司债券上市条件的"
+      }
+     ],
+     "answer": "BCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "持有一个股份有限公司已发行的股份的5%的股东.如果将其持有的股票在买入后的六个月内卖出，引起的法律后果有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "将获得差价收益"
+      },
+      {
+       "id": "B",
+       "text": "所得收益归该公司所有公司董事会有权收回该股东所得收益"
+      },
+      {
+       "id": "D",
+       "text": "该收益归国家所有"
+      }
+     ],
+     "answer": "BC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "下列关于上市公司收购的说法正确的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "上市公司收购可以采取要约收购或者协议收购的方式"
+      },
+      {
+       "id": "B",
+       "text": "投资者持有一个上市公司已发行的股份的5%时，应当在该事实发生之日起3日内，向国务院证券监督管理机构、证券交易所作出书面报告，通知该上市公司，并予以公告收购要约的期限不得少于20日，并不得超过1年"
+      },
+      {
+       "id": "D",
+       "text": "在收购要约的有效期限内，收购人不得撤回其收购要约"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年国家统一法律职业资格考试将于6月15日起报名 2026年国家统一法律职业资格考试公告（9月12日、13日和10月18日举行考试） 2026年国家统一法律职业资格考试公告相关政策规定问答 2026年国家统一法律职业资格考试大纲将于近日出版发行！ 2025年国家统一法律职业资格主观题考试合格分数线公布查看国家司法考试全部文档 >> 2018年国家司法考试《经济法》练习题3.docx 立即下载Word高清文档，方便收藏和打印（5428字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": "选项 3 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9100545.html",
+      "anchor": "二、多项选择题 第 12 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

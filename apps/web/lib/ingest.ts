@@ -8,7 +8,7 @@
  * 第 4 道是真实试验以后加的：只靠前三道，资料很短时模型会自己发挥，出过「受胁迫的合同无效」这样的错题。
  */
 import type { QuestionType } from '@fakao/core';
-import type { MindmapNode } from '@fakao/content';
+import type { ContentQuestion, Difficulty, MindmapNode } from '@fakao/content';
 import { INGEST_LIMITS } from './ingest-shared.ts';
 import type { GeneratedKp, GeneratedOption, GeneratedQuestion, OutlineItem } from './ingest-shared.ts';
 import type { ModelMessage } from './tutor.ts';
@@ -100,19 +100,47 @@ export function parseOutline(raw: unknown, text: string): OutlineItem[] {
 
 /* ---------- 第二步：给一个考点做卡片和题 ---------- */
 
-export function kpMessages(title: string, section: string): ModelMessage[] {
+/** 给出题的模型看的真题范例：只有题干和选项，不带答案，让它学出题方式，不学内容 */
+export interface StyleSample {
+  type: QuestionType;
+  stem: string;
+  options: string[];
+}
+
+/** 从真题里挑范例：一道单选、一道多选，都是有当事人、四个选项、长短和真题相当的案例题；按题号排序后取第一道，每次一样 */
+export function pickStyleSamples(questions: readonly ContentQuestion[]): StyleSample[] {
+  const pool = questions
+    .filter((q) => (q.type === 'single' || q.type === 'multi') && q.stem.length >= 70 && q.stem.length <= 220 && /[甲乙丙]/.test(q.stem) && q.options.length === 4)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  return (['single', 'multi'] as const).flatMap((type) => {
+    const q = pool.find((item) => item.type === type);
+    return q ? [{ type, stem: q.stem, options: q.options.map((o) => o.text) }] : [];
+  });
+}
+
+export function kpMessages(title: string, section: string, samples: readonly StyleSample[] = []): ModelMessage[] {
+  const examples = samples.length
+    ? `\n\n下面是几道法考客观题真题（考生回忆版），只学它们的出题方式：案情怎么写、信息有多密、选项有多迷惑。不要用它们的内容、法律和结论，不要出同样案情的题：\n${samples
+        .map((s, i) => `范例 ${i + 1}（${s.type === 'multi' ? '多选' : '单选'}）：${s.stem}\n${s.options.map((o, n) => `${LETTERS[n]}. ${o}`).join('\n')}`)
+        .join('\n\n')}`
+    : '';
   const rules = `你是法考命题老师。根据考生给的一段资料，做一张考点卡和几道选择题。只能用这段资料里的内容，不能补充资料以外的法条、案例和结论。输出 JSON。
 
 考点卡：
 - summary：一句话结论，不超过 80 个字，说人话。
 - mindmap：导图，是一棵树。根节点的 text 是考点名；下面 3 到 6 个子节点，每个子节点用一句话讲一个要点（不超过 40 个字），必要时可以再分一层。每个节点只有 text 和 children 两个字段。
 
-选择题（3 道，题型各不相同：single 单选、multi 多选、judge 判断各出一道；资料不到 150 字时只出 single 和 judge 两道）：
-- judge 的题干必须是一个可以判断对错的陈述句，不能是问句。
-- 用一个具体的小案例，或者直接考规则。题干不超过 150 个字。一道题只考这一个考点。
-- single：4 个选项，恰好 1 个正确。multi：4 个选项，2 到 4 个正确。judge：2 个选项，text 分别是「正确」和「错误」，恰好 1 个是对的。
-- 每个选项都要有：text；correct（true 或 false）；node（这个选项考的是导图上的哪个节点，照抄那个节点的 text）；why（为什么对或为什么错，不超过 80 个字）；quote（资料里支持这个判断的原话，逐字照抄 10 到 60 个字，不要改动任何一个字）。
-- 错误选项要像真的，而且必须和资料里的某句原话直接矛盾：把规则里的一个关键要素（主体、期限、条件、后果）改掉，不要一眼就能排除。
+选择题（3 道：至少 1 道 single 单选、至少 1 道 multi 多选，第 3 道单选多选都行；资料不到 150 字时只出 single 和 multi 各一道。法考客观题没有判断题，不要出判断题）：
+- 难度对标法考客观题真题，不要出看一眼题干就能答的题：
+  · 题干写成一个具体的案情：有当事人（甲、乙、丙或某公司），按时间顺序交代两到四个在法律上有意义的事实，60 到 220 个字。可以有一两个看着相关、其实不影响结论的细节。
+  · 考生要先从案情里认定事实，再套用资料里的规则才答得出来。不要直接问「下列关于……的说法正确的是」然后在选项里复述规则原话，题干里也不要把规则说出来。
+  · 至少有一道题要把资料里的两处规定合起来才能判断（比如一般规则加例外，或者构成要件加法律后果）。
+  · 选项写成对这个案情的判断（「乙可以请求……」「该合同有效」「甲应当承担……」），短而明确。
+  · 正确选项不要明显比别的长；不要用「一律」「绝对」「任何情况下」这类一看就错的说法暴露答案。
+- 一道题只考这一个考点。
+- single：4 个选项，恰好 1 个正确。multi：4 个选项，2 到 4 个正确。
+- 每个选项都要有：text；correct（true 或 false）；node（这个选项考的是导图上的哪个节点，照抄那个节点的 text）；why（为什么对或为什么错，先说案情里的哪个事实，再说适用资料里的哪条规则，不超过 100 个字）；quote（资料里支持这个判断的原话，逐字照抄 10 到 60 个字，不要改动任何一个字）。
+- 错误选项要像真的，而且必须和资料里的某句原话直接矛盾：把规则里的一个关键要素（主体、期限、条件、效力、后果）改掉，放到案情里看也说得通，不要一眼就能排除。
 - 资料里没有写到的内容，不管它在法律上对不对，都不要写成选项，也不要拿来出题。why 里不要出现「资料没有提到」「不能推断」这样的理由。
 - 题干和解析里不要用资料以外的规则（资料没写的年龄界限、期限、例外）。涉及期限的题，日期要让结论没有争议：明显超过，或者明显没超过。
 - quote 必须是能直接支持这个选项判断的那句原话：正确选项引它的依据，错误选项引被它改掉的那句。
@@ -120,7 +148,7 @@ export function kpMessages(title: string, section: string): ModelMessage[] {
 输出格式（只输出这个 JSON 对象）：
 {"summary":"……","mindmap":{"text":"……","children":[{"text":"……"},{"text":"……","children":[{"text":"……"}]}]},"questions":[{"type":"single","stem":"……","options":[{"text":"……","correct":true,"node":"……","why":"……","quote":"……"}]}]}`;
   return [
-    { role: 'system', content: rules },
+    { role: 'system', content: rules + examples },
     { role: 'user', content: `考点名：${title}\n资料：\n<<<\n${section}\n>>>` },
   ];
 }
@@ -267,8 +295,15 @@ export function auditMessages(section: string, questions: readonly GeneratedQues
 - 解析不成立：理由和资料原文对不上，或者靠资料里没有的规则才能得出结论，或者把「资料没提到」当成选项错误的理由；
 - 题干有歧义、条件不够，或者日期、数字让结论有争议；
 - 判断题的题干不是一个可以判断对错的陈述句。
-宁可错杀：拿不准就写进 reject。只输出 JSON，no 是题号，reason 用一句话说问题在哪；都没问题就给空数组：
-{"reject":[{"no":2,"reason":"……"}]}`;
+宁可错杀：拿不准就写进 reject。
+
+另外，对照法考客观题真题给每道题打难度，按题目顺序写进 levels（每道题都要打，包括写进 reject 的）：
+- 1：比真题简单，看一眼题干或者只要记得一条规则的原话就能答；
+- 2：和真题相当，要从案情里认定事实，再套用规则才能答；
+- 3：比一般真题难，要把几处规定合起来判断，或者案情里有容易认错的事实。
+
+只输出 JSON。no 是题号，reason 用一句话说问题在哪；都没问题就给空数组：
+{"reject":[{"no":2,"reason":"……"}],"levels":[2,1,3]}`;
   const body = questions
     .map((q, i) => `第 ${i + 1} 题（${q.type === 'single' ? '单选' : q.type === 'judge' ? '判断' : '多选'}）：${q.stem}\n${q.options.map((o, n) => `${LETTERS[n]}. ${o.text}【${o.correct ? '正确' : '错误'}】解析：${o.why}`).join('\n')}`)
     .join('\n\n');
@@ -278,11 +313,19 @@ export function auditMessages(section: string, questions: readonly GeneratedQues
   ];
 }
 
-/** 去掉审稿挑出来的题。审稿的返回看不懂（没有 reject 列表）时一道都不留：没审过的不放行 */
+/**
+ * 去掉审稿挑出来的题，并把审稿打的难度（1 到 3，对照真题）记到留下的题上；没打或打得不对的题不记，界面上改用估算。
+ * 审稿的返回看不懂（没有 reject 列表）时一道都不留：没审过的不放行。
+ */
 export function applyAudit(questions: readonly GeneratedQuestion[], raw: unknown): { kept: GeneratedQuestion[]; rejected: number } {
   const list = raw && typeof raw === 'object' && Array.isArray((raw as { reject?: unknown }).reject) ? (raw as { reject: unknown[] }).reject : null;
   if (!list) return { kept: [], rejected: questions.length };
   const bad = new Set(list.map((item) => Number(item && typeof item === 'object' ? (item as { no?: unknown }).no : item)));
-  const kept = questions.filter((_, i) => !bad.has(i + 1));
+  const levels = Array.isArray((raw as { levels?: unknown }).levels) ? (raw as { levels: unknown[] }).levels : [];
+  const kept = questions.flatMap((q, i) => {
+    if (bad.has(i + 1)) return [];
+    const level = Number(levels[i]);
+    return [level === 1 || level === 2 || level === 3 ? { ...q, difficulty: level as Difficulty } : q];
+  });
   return { kept, rejected: questions.length - kept.length };
 }

@@ -1,0 +1,617 @@
+{
+ "id": "wuyou-9068091",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018年法律职业资格考试《三卷》强化练习题",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 17,
+ "usableCount": 0,
+ "incompleteCount": 17,
+ "fetchedAt": "2026-12-09T20:03:23.306Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9068091.html",
+  "site": "www.51test.net",
+  "title": "2018年法律职业资格考试《三卷》强化练习题",
+  "fetchedAt": "2026-12-09T20:03:23.306Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": null,
+     "stem": "下列有关诉讼权利能力与民事权利能力的说法哪些是错误的?(A)",
+     "options": [
+      {
+       "id": "A",
+       "text": "诉讼权利能力就是民事权利能力"
+      },
+      {
+       "id": "B",
+       "text": "诉讼权利能力通常以民事权利能力为基础"
+      },
+      {
+       "id": "C",
+       "text": "诉讼权利能力是公民作为诉讼主体的资格"
+      },
+      {
+       "id": "D",
+       "text": "民事权利能力是公民作为民事主体的资格"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": null,
+     "stem": "在我国，下列哪些主体不具有诉讼权利能力，不能作为民事诉讼当事人?(D)",
+     "options": [
+      {
+       "id": "A",
+       "text": "居住在北京大学内的外国留学生"
+      },
+      {
+       "id": "B",
+       "text": "中外合资苏州菲飞浦公司"
+      },
+      {
+       "id": "C",
+       "text": "中华人民共和国公民"
+      },
+      {
+       "id": "D",
+       "text": "个体工商户、农村承包经营户和个人合伙"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": null,
+     "stem": "甲、乙、丙三人合伙开办一个送奶站，并登记字号为“洁白奶站”。后奶站与用户因牛奶质量发生争议，被60户牛奶订户集体告上法庭，请问本案中谁是当事人?(A)",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲、乙、丙三人为共同被告;60户牛奶订户为原告"
+      },
+      {
+       "id": "B",
+       "text": "“洁白奶站”为被告;60产牛奶订户为原告"
+      },
+      {
+       "id": "C",
+       "text": "甲、乙、丙三人与“洁白奶站”为共同被告;60产牛奶订户为原告"
+      },
+      {
+       "id": "D",
+       "text": "甲、乙、丙三人为共同被告;60户牛奶订户为原告;“洁白奶站”为第三人"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": null,
+     "stem": "12岁小童甲在学校不慎将同学乙眼睛弄伤，双方父母因赔偿问题诉至法院。请问本案如何确定当事人?(A)",
+     "options": [
+      {
+       "id": "A",
+       "text": "乙为原告;甲为被告"
+      },
+      {
+       "id": "B",
+       "text": "乙父母为原告;甲父母为被告"
+      },
+      {
+       "id": "C",
+       "text": "乙父母为原告;甲为被告"
+      },
+      {
+       "id": "D",
+       "text": "乙为原告;甲父母为被告"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "民法",
+     "stem": "王家三兄弟共同继承了祖上的独居小院一座。1999年王三去广州打工期间，王大和王二因为三人共有房屋产权纠纷诉至法院，法院判决王大败诉。王大上诉至中级人民法院，在此期间，王三打工归来，发现王大与王二的纠纷侵犯了他的继承权，于是向二审法院申请参加了诉讼，法院调解未果，请问二审法院应如何处理?(C)",
+     "options": [
+      {
+       "id": "A",
+       "text": "继续审理，作出判决"
+      },
+      {
+       "id": "B",
+       "text": "裁定驳回王三的申请"
+      },
+      {
+       "id": "C",
+       "text": "发回一审法院重审"
+      },
+      {
+       "id": "D",
+       "text": "反复调解"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": null,
+     "stem": "海振厂系国营企业，刘某系该厂下岗职工。1993年刘某独自开办天远公司。一日刘某欲与大有公司谈成生意，却因对方嫌其信誉不够，未果。刘某找到在海振厂财务科任科长的表兄吴某，让其提供海振厂盖章的空白合同书一份，后刘某凭此合同书与大有公司谈成了生意，收到对方预付款却迟迟无货可发。大有公司合上法庭。请问本案谁是被告?(C)",
+     "options": [
+      {
+       "id": "A",
+       "text": "海振厂"
+      },
+      {
+       "id": "B",
+       "text": "刘某"
+      },
+      {
+       "id": "C",
+       "text": "刘某与海振厂"
+      },
+      {
+       "id": "D",
+       "text": "吴某与刘某"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": null,
+     "stem": "司机李三为老板钱丰开车送货途中，不慎碰坏皮五家的竹篱笆，皮五索要修理费未果，诉至法院，请问本案中谁是原告，谁是被告?(B)",
+     "options": [
+      {
+       "id": "A",
+       "text": "李三为被告;皮五为原告"
+      },
+      {
+       "id": "B",
+       "text": "钱丰为被告;皮五为原告"
+      },
+      {
+       "id": "C",
+       "text": "李三与钱丰为共同被告，皮五为原告"
+      },
+      {
+       "id": "D",
+       "text": "李三为被告，钱丰与皮五为共同原告"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": null,
+     "stem": "下列哪些民事主体不具备诉讼当事人资格?(ABC)",
+     "options": [
+      {
+       "id": "A",
+       "text": "个体工商户"
+      },
+      {
+       "id": "B",
+       "text": "农村承包经营户"
+      },
+      {
+       "id": "C",
+       "text": "个人合伙"
+      },
+      {
+       "id": "D",
+       "text": "其它组织"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "民事诉讼法",
+     "stem": "根据我国《民事诉讼法》的规定，下列哪些主体有资格作为民事诉讼的当事人?(ABCD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "精神病患者及10周岁以下的儿童"
+      },
+      {
+       "id": "B",
+       "text": "年满10周岁但未满16周岁的儿童"
+      },
+      {
+       "id": "C",
+       "text": "年满16周岁且有劳动能力的公民"
+      },
+      {
+       "id": "D",
+       "text": "年满18周岁且智力正常的公民"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": null,
+     "stem": "下列有关诉讼行为能力的说法，哪些是正确的?(AD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "有无诉讼行为能力是决定当事人能否独自进行诉讼活动的惟一条件"
+      },
+      {
+       "id": "B",
+       "text": "没有诉讼行为能力的人，不能作为民事诉讼当事人"
+      },
+      {
+       "id": "C",
+       "text": "民事诉讼行为能力分为无诉讼行为能力、限制诉讼行为能力和完全诉讼行为能力"
+      },
+      {
+       "id": "D",
+       "text": "公民的诉讼行为能力始于成年，终于死亡、宣告死亡和宣告无行为能力"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "李某系精神病患者，一日犯病，将邻居刘某打伤。刘某诉至人民法院，李某之父老李代理李某进行诉讼行为。下列有关老李的诉讼地位的说法哪些是正确的?(BC)",
+     "options": [
+      {
+       "id": "A",
+       "text": "老李是本案当事人"
+      },
+      {
+       "id": "B",
+       "text": "老李有权代理李某为一切诉讼行为"
+      },
+      {
+       "id": "C",
+       "text": "老老李意外死亡，法院应中止诉讼"
+      },
+      {
+       "id": "D",
+       "text": "若老李意外死亡，法院应终结诉讼"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": null,
+     "stem": "在下列哪些程序中，可能发生诉讼权利义务的承担?(ABCD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "第一审程序"
+      },
+      {
+       "id": "B",
+       "text": "第二审程序"
+      },
+      {
+       "id": "C",
+       "text": "再审程序"
+      },
+      {
+       "id": "D",
+       "text": "执行程序"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "天马公司的个体户丁三以天马公司的名义对外进行经营活动。1998年8月了三参加某市外经委组织的洽谈会，因其未带天马公司的合同专用章，便借用兴华公司的合同专用章，与大达玩具厂签订了一份1000辆小汽车的购销合同。此后，丁三以天马公司的名义向大达玩具厂电汇了2万元定金，大达玩具厂如期交货。后丁三未付清大达玩具厂的货款8万元。据此，大达玩具厂可以谁为被告起诉?(ACD) A兴华公司",
+     "options": [
+      {
+       "id": "B",
+       "text": "某市外经委"
+      },
+      {
+       "id": "C",
+       "text": "个体户丁三"
+      },
+      {
+       "id": "D",
+       "text": "天马公司"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 3 个（源如此）；缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": null,
+     "stem": "某电子设备有限公司因到期无法归还某信用社贷款50万元，被信用社告上法庭。经查，被告的财产不足清偿债务，但在公司注册登记时，作为投资方的甲、乙、丙三人均出资不足，分别拖欠出资10万元、20万元、30万元。请问本案法院应将谁列为被告?(ABCD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "某电子设备有限公司"
+      },
+      {
+       "id": "B",
+       "text": "甲"
+      },
+      {
+       "id": "C",
+       "text": "乙"
+      },
+      {
+       "id": "D",
+       "text": "丙"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": null,
+     "stem": "大春小吃店经营小吃多年，登记业主为大春。1998年大春去广州打工，将小吃店交给妹妹小春经营，但未去登记部门变更营业执照。小春雇了一个临时工阿夏帮忙。一天顾客阿冬从早点中吃出老鼠尾巴，盛怒之下，欲通过法律维护自己的权益。请问阿冬起诉的话，谁是本案的被告?(AB)",
+     "options": [
+      {
+       "id": "A",
+       "text": "大春"
+      },
+      {
+       "id": "B",
+       "text": "小春"
+      },
+      {
+       "id": "C",
+       "text": "大春的父母"
+      },
+      {
+       "id": "D",
+       "text": "阿夏"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "被继承人王明于1999年去世，其妻王于氏先于其死亡。王明有子王学、王茂，有女王丽、王梅。其长女王丽于1997年死亡，留有一子李芬，一女李玲。现王学与王茂二人因继承王明的遗产发生纠纷，王学以王茂为被告诉至法院。法院受理后，通知王梅、李芬、李玲参加诉讼，王梅表示愿意参加诉讼，但她对于遗产的划分，既不同意王茂的主张，也不同意王学的主张;李芬表示参加诉讼;李玲则表示想继承王明的遗产，但不愿参加诉讼。在此情况下，法院如何列原告?(ABCD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "王学"
+      },
+      {
+       "id": "B",
+       "text": "王梅"
+      },
+      {
+       "id": "C",
+       "text": "李芬"
+      },
+      {
+       "id": "D",
+       "text": "李玲"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": null,
+     "stem": "有独立请求权的第三人参加诉讼须具备一定的条件。以下哪几项是上述的条件?(ABCD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "必须在他人之间的诉讼尚在系属中 A县人民法院王理王云"
+      },
+      {
+       "id": "B",
+       "text": "必须针对他人之间的诉讼标的提出独立的诉讼请求 B县人民法院王云李某"
+      },
+      {
+       "id": "C",
+       "text": "必须以本诉讼的原、被告为共同被告 C县人民法院李某王理"
+      },
+      {
+       "id": "D",
+       "text": "必须向管辖本诉讼的人民法院提出 D县人民法院王宜王宜"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "三、任意选择题王仁、王宜和王理系兄弟，其父母早亡，王宜和王理随长兄一家共同生活。土改时，王宜、王理和王仁一家在A县某村分得房屋6间。5年后，王宜和王理一同去外省B县工作。1991年王仁夫妇先后去世。同年，住在C县的王仁之子王云将6间房屋卖给生意上的朋友，家住D县的李某做生意。不久，王理得知此事，遂向法院起诉，要求确认他对房屋的所有权。据此，请回答下列问题： (1)此案应由哪个法院管辖?(A) (2)哪些人应该参加本案诉讼?(ABCD) (3)本案被告是谁?(A) =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年法律职业资格考试时间：客观题9月12日、13日主观题10月18日司法部国家司法考试中心2025年法考主观题考试成绩查询入口：www.moj.gov.cn（已开通） 2025年法考客观题考试成绩将于9月19日公布主观题考试将于2025年10月12日举行司法部2025年法考报名入口已开通（开通时间：客观题6月16日起主观题9月19日起） 2025年法律职业资格考试准考证打印时间及入口（客观题9月3日起主观题10月7日起）查看国家司法考试全部文档 >> 2018年法律职业资格考试《三卷》强化练.docx 立即下载Word高清文档，方便收藏和打印（3126字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年黑龙江法律职业资格考试时间：客观题9月1",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9068091.html",
+      "anchor": "二、多项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

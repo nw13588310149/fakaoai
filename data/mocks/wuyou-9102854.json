@@ -1,0 +1,375 @@
+{
+ "id": "wuyou-9102854",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018国家司法考试《行政诉讼》练习题（2）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 10,
+ "usableCount": 10,
+ "incompleteCount": 0,
+ "fetchedAt": "2026-12-09T20:02:33.439Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9102854.html",
+  "site": "www.51test.net",
+  "title": "2018国家司法考试《行政诉讼》练习题（2）",
+  "fetchedAt": "2026-12-09T20:02:33.439Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "行政法与行政诉讼法",
+   "note": "2018国家司法考试《行政诉讼》练习题（2） 首页 > 司法考试 > 模拟试题 > 2018国家司法考试《行政诉讼》练习题（2） 2018国家司法考试《行政诉讼》练习题（2） 时间：2018-09-19 11:04:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无 忧考网整理了2018国家司法考试《行政诉讼》练习题（2），希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "选项所列的哪些组织不享有行政主体资格?",
+     "options": [
+      {
+       "id": "A",
+       "text": "接受乡政府委托从事计划生育管理工作的村委会"
+      },
+      {
+       "id": "B",
+       "text": "税务局稽查大队"
+      },
+      {
+       "id": "C",
+       "text": "国家工商行政管理局商标评审委员会"
+      },
+      {
+       "id": "D",
+       "text": "市政府行政复议办公室"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "关于行政机关和机构的设立，下列哪些说法是不正确的?( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "经国务院批准，省人民政府可以设立行政公署"
+      },
+      {
+       "id": "B",
+       "text": "经市公安局批准，县公安局可以设立派出所"
+      },
+      {
+       "id": "C",
+       "text": "经全国人大常委会批准，国务院可以设立直属机构"
+      },
+      {
+       "id": "D",
+       "text": "经市人民政府批准，县人民政府可以设立区公所"
+      }
+     ],
+     "answer": "CD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "根据行政法学对行政机关的分类理论，下列哪些选项是正确的表述?( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "乡政府是一般权限行政机关"
+      },
+      {
+       "id": "B",
+       "text": "地区行署是省政府的派出机关"
+      },
+      {
+       "id": "C",
+       "text": "审计局是专业性行政机关"
+      },
+      {
+       "id": "D",
+       "text": "国家税务总局是国务院的工作部门"
+      }
+     ],
+     "answer": "AB",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列选项中有权设立派出机关的是哪几项?来源：的美女编辑们",
+     "options": [
+      {
+       "id": "A",
+       "text": "省、自治区人民政府在必要时，经国务院批准，可以设立若干派出机关"
+      },
+      {
+       "id": "B",
+       "text": "县、自治县人民政府在必要时，经省、自治区、直辖市人民政府批准，可以设立若干区公所作为派出机关"
+      },
+      {
+       "id": "C",
+       "text": "市辖区、不设区的市人民政府经上一级人民政府批准，可以设立若干街道办事处作为派出机关"
+      },
+      {
+       "id": "D",
+       "text": "县级公安机关经本级人民政府批准，可以设立派出所"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下面所列的行政组织中属于地方人民政府派出机关的是哪些?( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "派出所"
+      },
+      {
+       "id": "B",
+       "text": "区公所"
+      },
+      {
+       "id": "C",
+       "text": "街道办事处"
+      },
+      {
+       "id": "D",
+       "text": "税务所"
+      }
+     ],
+     "answer": "BC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "受行政机关委托的社会组织行使行政权的行为，下列说法错误的有( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "应视为该行政机关的行为"
+      },
+      {
+       "id": "B",
+       "text": "应视为该社会组织的行为"
+      },
+      {
+       "id": "C",
+       "text": "应视为该社会组织和行政机关的共同行为"
+      },
+      {
+       "id": "D",
+       "text": "应视为既是该社会组织的行为，又是该行政机关的行为"
+      }
+     ],
+     "answer": "BCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "受委托组织必须符合以下条件内( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "是依法成立的管理公共事务的事业组织"
+      },
+      {
+       "id": "B",
+       "text": "有熟悉有关法律、法规、规章和业务的人员"
+      },
+      {
+       "id": "C",
+       "text": "受委托组织必须是县级以上"
+      },
+      {
+       "id": "D",
+       "text": "对违法行为需要进行技术检查或者技术鉴定的，应当有条件组织进行相应的技术检查或者技术鉴定"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列有关被委托组织的论述，正确的有哪些?( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "被委托组织不是国家机关"
+      },
+      {
+       "id": "B",
+       "text": "被委托组织仅能根据委托行使一定的行政职权，而不能行使一般的行政职权"
+      },
+      {
+       "id": "C",
+       "text": "被委托组织行使一定的行政职权是基于行政机关的委托，而非基于法律、法规的授权"
+      },
+      {
+       "id": "D",
+       "text": "《行政处罚法》中规定的受委托组织必须是依法成立的管理公共事务的事业组织"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列有关法律、法规授权组织法律地位的论述，正确的是哪些?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "被授权组织在行使法律、法规所授职权时，享有行政主体地位"
+      },
+      {
+       "id": "B",
+       "text": "被授权组织以自己的名义行使法律、法规所授职权"
+      },
+      {
+       "id": "C",
+       "text": "被授权组织自身就行使职权的行为对外承担法律责任"
+      },
+      {
+       "id": "D",
+       "text": "被授权组织在执行其本身的职能(非行政职能)时，不具有行政主体的地位"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列关于我国行政法制监督的论述，正确的是哪些?( )",
+     "options": [
+      {
+       "id": "A",
+       "text": "行政法制监督的主体是国家权力机关、国家司法机关和专门行政监督机关"
+      },
+      {
+       "id": "B",
+       "text": "行政法制监督的对象是行政主体及国家公务员"
+      },
+      {
+       "id": "C",
+       "text": "行政法制监督的主要内容是国家公务员遵纪守法的行为"
+      },
+      {
+       "id": "D",
+       "text": "在行政法制监督法律关系中，国家公务员可与行政主体并列"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年国家统一法律职业资格考试将于6月15日起报名 2026年国家统一法律职业资格考试公告（9月12日、13日和10月18日举行考试） 2026年国家统一法律职业资格考试公告相关政策规定问答 2026年国家统一法律职业资格考试大纲将于近日出版发行！ 2025年国家统一法律职业资格主观题考试合格分数线公布查看国家司法考试全部文档 >> 2018国家司法考试《行政诉讼》练习题（.docx 立即下载Word高清文档，方便收藏和打印（1667字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年黑龙江法律职业资格考试时间：客观题9月1",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102854.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

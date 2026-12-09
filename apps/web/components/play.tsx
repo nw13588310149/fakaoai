@@ -10,6 +10,7 @@ import type { DeckIndex } from '@/lib/logic';
 import { BADGES, levelOf, recentDays, streakOf, todayStat } from '@/lib/profile';
 import type { Profile } from '@/lib/profile';
 import type { Saved } from '@/lib/progress-store';
+import { readPlayClock, writePlayClock } from '@/lib/play-session';
 import { formatRoute } from '@/lib/route';
 import { clockText, durationText, percent, stageTitleOf } from '@/lib/today';
 import { REPORT_REASONS } from '@/lib/view';
@@ -70,13 +71,19 @@ export function Play({ deck, index, saved, now, view, selected, run, combo, sess
   const sessionStart = useRef(Date.now());
 
   const step = view.name === 'question' ? `q:${view.questionId}:${run.results.length}` : view.name === 'feedback' ? `f:${view.fb.questionId}:${run.results.length}` : view.name;
+  /* 刷新后接着计时：一组的开始时间记在战绩里；这道题的开始时间、交卷时的用时按步骤记在 sessionStorage，同一步就接着算 */
+  if (run.startedAt) sessionStart.current = run.startedAt;
   useEffect(() => {
     const at = Date.now();
+    const clock = readPlayClock();
     if (view.name === 'question') {
-      if (run.results.length === 0) sessionStart.current = at;
-      questionStart.current = at;
+      if (run.results.length === 0 && !run.startedAt) sessionStart.current = at;
+      questionStart.current = clock.q?.step === step ? clock.q.at : at;
+      writePlayClock({ q: { step, at: questionStart.current } });
     } else if (view.name === 'feedback') {
-      setSpent(at - questionStart.current);
+      const used = clock.f?.step === step ? clock.f.spent : at - questionStart.current;
+      setSpent(used);
+      writePlayClock({ ...clock, f: { step, spent: used } });
     } else {
       setElapsed(at - sessionStart.current);
     }
@@ -163,6 +170,7 @@ export function Play({ deck, index, saved, now, view, selected, run, combo, sess
         current={current}
         total={total}
         clock={clockText(Date.now() - sessionStart.current)}
+        questionClock={clockText(answering ? Date.now() - questionStart.current : spent)}
         combo={view.name === 'feedback' ? view.fb.combo : combo}
         results={run.results}
         left={kind === 'round' ? sum.left : null}
@@ -223,6 +231,7 @@ function TopBar({
   current,
   total,
   clock,
+  questionClock,
   combo,
   results,
   left,
@@ -235,7 +244,10 @@ function TopBar({
   sub: string;
   current: number;
   total: number;
+  /** 这一组一共用了多久 */
   clock: string;
+  /** 这道题用了多久：答题时一直走，交卷后停在这道题的用时 */
+  questionClock: string;
   combo: number;
   results: RunStats['results'];
   left: number | null;
@@ -272,9 +284,13 @@ function TopBar({
         <span className="hidden sm:block">
           <Combo count={combo} />
         </span>
-        <span className="num hidden items-center gap-1 px-2 text-[13px] text-ink-3 sm:inline-flex" aria-label="这一组已用时间">
+        {/* 计时：手机上也显示。主数字是这道题的用时，宽屏再带上这一组的总用时 */}
+        <span className="num inline-flex shrink-0 items-center gap-1 px-1 text-[13px] text-ink-3 sm:px-2" title={`这道题 ${questionClock}，这一组一共 ${clock}`} data-clock={questionClock}>
           <Icon name="timer" className="h-4 w-4" />
-          {clock}
+          <span aria-label={`这道题已用 ${questionClock}`}>{questionClock}</span>
+          <span className="hidden text-ink-4 sm:inline" aria-label={`这一组已用 ${clock}`} data-session-clock>
+            · 共 {clock}
+          </span>
         </span>
         <IconButton label={fav ? '取消收藏' : '收藏这道题'} icon="star" active={fav} data-fav={fav} className={fav ? 'text-gold' : ''} onClick={onFav} />
         <IconButton label="这道题有问题，报错" icon="flag" data-report onClick={onReport} />

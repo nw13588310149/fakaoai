@@ -1,6 +1,6 @@
 # 法考资料库（data/）
 
-生成时间：2026-12-08　｜　生成脚本：`node scripts/build-data-index.js`
+生成时间：2026-12-09　｜　生成脚本：`node scripts/build-data-index.js`
 
 这份资料库是给 AI 法考项目用的**真实抓取语料**，不是编的。每条都能回溯到 `data/sources.json` 里的出处。
 
@@ -75,7 +75,35 @@
 结构：`{ year, subjects[{ subject, parts[], chapters[{ no, title, page, part }] }] }`。适合做考点树骨架；**不要**当成官方考点清单用。
 
 
-## 四、考试结构与合格线（官方口径）
+## 四、机构模拟题（`data/mocks/`）
+
+各培训机构公开发布的模拟题/模考卷，逐题带出处。**不是真题**：答案是机构给的，tier 一律 C，只能当练习语料。来源台账见 `data/sources.json` 的 `mocks` 段，机构获取状态见 `data/mocks/institutions.json`。
+
+| 机构 | 套数 | 题数 | 可用 |
+|---|---|---|---|
+| 粉笔 | 1 | 10 | 8 |
+| 厚大法考 | 1 | 4 | 4 |
+| 环球网校 | 3 | 3 | 3 |
+| 觉晓法考 | 1 | 5617 | 5617 |
+| 方圆众合 | 13 | 223 | 115 |
+| 众合（竹马模考） | 7 | 140 | 69 |
+| 无忧考网（转载） | 120 | 2361 | 1343 |
+
+合计 **146 套 / 8358 题**，其中四选项齐全且带答案、可以进题库的 **7159 题**。
+
+结构：`{ id, institution, series, year, source{url,site,title}, sections[{ heading, subject, questions[{ no, stem, options[], answer, analysis, source{url,anchor} }] }] }`。`incomplete` 标出源本身残缺的地方，入题库时会被挡掉。
+
+怎么补：`node scripts/mock-fetch.mjs`（抓取）→ `node scripts/mock-parse.mjs`（拆题）→ `node scripts/build-mock-deck.mjs`（组装成题库）；机构官网拿不到、手上有文件的用 `node scripts/mock-import.mjs` 导入。细节见 `docs/11`。
+
+
+### 主观题（`data\mocks\subjective\juexiao-subjective.json`）
+
+觉晓法考的**主观题**：389 道大题 / 2082 个设问，其中 389 道带参考答案与采分点。
+科目分布：民法 47、民诉 36、商法 36、刑法 81、刑诉 119、行政法 70。
+进不了客观题题库（引擎要四个选项），是主观题练习与 AI 批改的语料，逐题带 `source.url`。
+
+
+## 五、考试结构与合格线（官方口径）
 
 - 客观题：两卷，每卷 100 题、150 分：单选 50 题×1 分，多选与不定项 50 题×2 分，总分 300 分
 - 主观题：一卷 180 分，240 分钟，考查 10 项（不含中国法律史、三国法）
@@ -84,14 +112,14 @@
 - 客观题合格线：全国 180 / 西藏 140 / 涉藏州县等 150 / 其他放宽地区 160
 - 主观题合格线：全国 108 / 西藏 85 / 90 / 95
 
-## 五、怎么用（给项目）
+## 六、怎么用（给项目）
 
 1. **出题只依据法条原文**：`data/law/*.json` 按 `articles[].no` 取条文，直接填进题库的 `lawRefs[].text`，不要凭记忆写条文。
 2. **真题当语料，不当答案**：真题的`answer` 是回忆版或机构答案。要做「标准答案」必须回到法条与司法解释推导，并把出处写进 `lawRefs`。
 3. **考频与考点树**：`data/syllabus/*.json` 给科目-章节骨架；考频只能从真题统计，别用机构估算当硬约束。
 4. **重抓/更新**：`node scripts/build-laws.js` 重切法条，`node scripts/parse-exams.js` 重解析真题，`node scripts/parse-syllabus.js` 重解析目录，`node scripts/build-data-index.js` 重生成本文件。
 
-## 六、抓取环境与坑
+## 七、抓取环境与坑
 
 - 原始抓取物在 `.mygw/tasks/web/`（不进版本库）：`law-raw/` 法条全文、`fakao-exam/` 真题、`fakao-syllabus/` 大纲。
 - 国家法律法规数据库 `flk.npc.gov.cn` 的接口能用（搜法规、拿元数据、核对条文），但正文文件指向内网 OBS，公网下不到；脚本 `.mygw/tasks/web/flk.js`。

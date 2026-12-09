@@ -20,6 +20,8 @@ export interface DeckItem {
   pending: boolean;
   /** 题目是回忆版真题 */
   recall: boolean;
+  /** 题目是机构模拟题 */
+  mock: boolean;
   /** 自己导入的 */
   mine: boolean;
 }
@@ -39,6 +41,7 @@ function DeckBadges({ item }: { item: DeckItem }) {
     <>
       <Badge>{item.mine ? '我的资料' : '公共题库'}</Badge>
       {item.recall ? <Badge>真题 · 回忆版</Badge> : null}
+      {item.mock ? <Badge>机构模拟题</Badge> : null}
       {item.pending ? <Badge tone="warn">待审 · AI 生成</Badge> : null}
     </>
   );
@@ -178,9 +181,17 @@ function SourcesCard({ items }: { items: DeckItem[] }) {
       <h2 className="text-base font-bold text-ink">内容从哪来</h2>
       <p className="mt-0.5 text-xs leading-5 text-ink-3">每一类内容的出处，和它能信到什么程度</p>
       <ul className="mt-4 space-y-3">
-        {items.some((i) => !i.mine && !i.recall) ? row('scale', '样本题库：', '按公开的法条原文出的原创题，每个考点都附条文原文。') : null}
+        {items.some((i) => !i.mine && !i.recall && !i.mock) ? row('scale', '样本题库：', '按公开的法条原文出的原创题，每个考点都附条文原文。') : null}
         {items.some((i) => i.recall)
           ? row('file', '真题（回忆版）：', '法考真题和答案官方不公布。题干和答案来自公开流传的考生回忆版，可能和原卷有出入；考点卡和每个选项的解析由 AI 写，只收了 AI 独立作答和回忆版答案一致的题。没有经过人工审核的都标了「待审」。', true)
+          : null}
+        {items.some((i) => i.mock)
+          ? row(
+              'file',
+              '机构模拟题：',
+              '各家培训机构自己出的模拟题/模考卷，不是真题。题干、选项、答案、解析都照录机构公开发布稿，没有改写；答案是机构答案。每道题都标了机构、期次和原文链接（题库里点题目上的标记可以核对），没有经过人工复核的一律标「待审」。',
+              true,
+            )
           : null}
         {row('trend', '考频：', '用同一批回忆版统计「哪一年考了哪一条」，由 AI 标注，没有经过人工核对，只能当参考。')}
         {row('lock', '你的资料：', '导入时发给模型处理，服务器不保存资料原文；生成的题库存在这台设备的浏览器里，登录后会同步到你的账号，别人看不到。请只导入你有权使用的资料。')}

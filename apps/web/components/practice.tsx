@@ -144,6 +144,7 @@ export function Practice({ deck, saved, now, loading, items, activeId, settings,
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge tone="brand">正在练</Badge>
                   {active?.recall ? <Badge>真题 · 回忆版</Badge> : null}
+                  {active?.mock ? <Badge>机构模拟题</Badge> : null}
                   {active?.mine ? <Badge>我的资料</Badge> : null}
                   {active?.pending ? <Badge tone="warn">待审 · AI 生成</Badge> : null}
                 </div>

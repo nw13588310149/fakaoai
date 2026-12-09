@@ -7,8 +7,11 @@ import { publishable, validateContent } from '@fakao/content';
 import type { ContentDeck, ContentQuestion } from '@fakao/content';
 import civil from '@fakao/content/decks/civil-general.json';
 import exam from '@fakao/content/decks/exam-recall.json';
+import mock from '@fakao/content/decks/mock-institutions.json';
 import { kpFrequencies } from './library.ts';
 import type { KpFreq } from './library.ts';
+import { pickStyleSamples } from './ingest.ts';
+import type { StyleSample } from './ingest.ts';
 
 /**
  * 内部试用：把还没审过的内容也拿出来刷，每道题上标「待审」。
@@ -30,11 +33,17 @@ export interface DeckMeta {
   pending: boolean;
   /** 题目是回忆版真题 */
   recall: boolean;
+  /** 题目是机构模拟题（答案是机构给的，不是真题答案） */
+  mock: boolean;
 }
 
 const SOURCES: { raw: ContentDeck; blurb: string }[] = [
   { raw: civil as unknown as ContentDeck, blurb: '按民法典条文原创的样本题，每个考点附法条原文。' },
   { raw: exam as unknown as ContentDeck, blurb: '2024 到 2026 年考生回忆版真题，按科目分站。官方不公布真题，题干可能和原卷有出入。' },
+  {
+    raw: mock as unknown as ContentDeck,
+    blurb: '各机构公开发布的模拟题/模考卷，题干答案解析照录，每道题标机构、期次和原文链接。不是真题，答案是机构答案。',
+  },
 ];
 
 interface Prepared {
@@ -52,7 +61,16 @@ const prepared: Prepared[] = SOURCES.flatMap(({ raw, blurb }) => {
     {
       deck,
       freq: kpFrequencies(deck.kps),
-      meta: { id: deck.id, title: deck.title, blurb, kps: deck.kps.length, questions: deck.questions.length, pending, recall: deck.questions.some((q) => q.origin?.kind === 'recall') },
+      meta: {
+        id: deck.id,
+        title: deck.title,
+        blurb,
+        kps: deck.kps.length,
+        questions: deck.questions.length,
+        pending,
+        recall: deck.questions.some((q) => q.origin?.kind === 'recall'),
+        mock: deck.questions.some((q) => q.origin?.kind === 'mock'),
+      },
     },
   ];
 });
@@ -65,6 +83,12 @@ export function publicDeck(id: string): { deck: ContentDeck; freq: Record<string
   const hit = prepared.find((p) => p.deck.id === id);
   return hit ? { deck: hit.deck, freq: hit.freq } : null;
 }
+
+/**
+ * 给自带资料出题时当范例的真题（回忆版）：一道单选、一道多选，都是有当事人的案例题。只取题干和选项、不带答案，
+ * 只在服务端拼进给模型的提示词，不发给浏览器；回忆版没审过也可以用，因为只让模型学出题方式，不学内容。
+ */
+export const styleSamples = (): StyleSample[] => pickStyleSamples((exam as unknown as ContentDeck).questions);
 
 /** 按题号找题（AI 追问用）：写了题库就在那份里找，没写就在所有公共题库里找 */
 export function findQuestion(deckId: unknown, questionId: unknown): { deck: ContentDeck; question: ContentQuestion } | null {

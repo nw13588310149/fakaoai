@@ -1,0 +1,910 @@
+{
+ "id": "wuyou-9094220",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018法律职业资格《刑事诉讼》练习题（1）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 28,
+ "usableCount": 23,
+ "incompleteCount": 5,
+ "fetchedAt": "2026-12-09T20:02:46.845Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9094220.html",
+  "site": "www.51test.net",
+  "title": "2018法律职业资格《刑事诉讼》练习题（1）",
+  "fetchedAt": "2026-12-09T20:02:46.845Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民事诉讼法",
+     "stem": "白某某因犯有传授犯罪方法罪被某中级人民法院一审判处死刑，一审判决后白某某不上诉。某高级人民法院依法核准后由院长签发了执行死刑的命令。某中级人民法院应当将白某某()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "在接到执行死刑命令后的3日内交付执行"
+      },
+      {
+       "id": "B",
+       "text": "在接到执行死刑命令后的5日内交付执行"
+      },
+      {
+       "id": "C",
+       "text": "在接到执行死刑命令后的7日内交付执行"
+      },
+      {
+       "id": "D",
+       "text": "在接到执行死刑命令后的10日内交付执行"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "知识产权法",
+     "stem": "孔某因假冒专利被起诉，某市法院一审判决对被告人孔某免予刑事处罚，在宣判后，对在押的被告人孔某，按照法律规定应当()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "对被告人孔某改为取保候审"
+      },
+      {
+       "id": "B",
+       "text": "对被告人孔某改为监视居住"
+      },
+      {
+       "id": "C",
+       "text": "对被告人孔某立即释放"
+      },
+      {
+       "id": "D",
+       "text": "对被告人孔某继续羁押"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "蒯某某因******被判处死刑缓期2年执行。根据刑事诉讼法的规定，死刑缓期执行期满，对蒯某某应当予以减刑的情形是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "蒯某某确有悔改表现"
+      },
+      {
+       "id": "B",
+       "text": "蒯某某确有立功表现"
+      },
+      {
+       "id": "C",
+       "text": "蒯某某没有故意犯罪"
+      },
+      {
+       "id": "D",
+       "text": "蒯某某没有过失犯罪"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "铁某某因非法行医致人死亡被判处14年有期徒刑。在监狱服刑期间，铁某某患厂严重疾病，需要保外就医。根据刑事诉讼法的规定，开具证明文件的医院是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "监狱指定的医院"
+      },
+      {
+       "id": "B",
+       "text": "主管监狱的司法行政机关指定的医院"
+      },
+      {
+       "id": "C",
+       "text": "中级人民法院指定的医院"
+      },
+      {
+       "id": "D",
+       "text": "省级人民政府指定的医院"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "根据刑事诉讼法的规定，人民法院在必",
+     "options": [
+      {
+       "id": "A",
+       "text": "管制判决"
+      },
+      {
+       "id": "B",
+       "text": "剥夺政治权利判决"
+      },
+      {
+       "id": "C",
+       "text": "没收财产判决"
+      },
+      {
+       "id": "D",
+       "text": "罚金判决"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "根据刑事诉讼法的规定，下列选项中正确的有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "被判处死刑缓期2年执行的罪犯，在死刑缓期执行期间，如果抗拒改造情节恶劣，查证属实，应当执行死刑"
+      },
+      {
+       "id": "B",
+       "text": "对未成年犯应当在少管所执行刑罚"
+      },
+      {
+       "id": "C",
+       "text": "执行死刑后，交付执行的人民法院应当通知罪犯家属"
+      },
+      {
+       "id": "D",
+       "text": "人民检察院认为人民法院减刑、假释的裁定不当，应当在收到裁定书副本后20日以内，向人民法院提出抗诉"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在一起徐某与其情夫共谋的抢劫出租车案件中，由于徐某残忍地将被打晕的出租车司机杀死而被人民法院判处死刑。原审人民法院在接到高级人民法院院长签发的执行死刑的命令后，准备将罪犯徐某交付执行，但是在交付执行前突然发现徐某正在怀孕。此时，交付执行的人民法院()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "应当撤销判处死刑的判决"
+      },
+      {
+       "id": "B",
+       "text": "应待徐某分娩后再择日执行死刑"
+      },
+      {
+       "id": "C",
+       "text": "应当停止执行死刑并且上报核准死刑的高级人民法院"
+      },
+      {
+       "id": "D",
+       "text": "应当立即进行改判"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "杜某因组织他人偷越国境被判处有期徒刑缓刑。根据刑事诉讼法的规定，对杜某缓刑的执行由()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "基层组织或所在单位负责"
+      },
+      {
+       "id": "B",
+       "text": "原判人民法院负责"
+      },
+      {
+       "id": "C",
+       "text": "公安机关负责"
+      },
+      {
+       "id": "D",
+       "text": "公安机关或人民法院"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "根据刑事诉讼法和有关司法解释的规定，下列选项中不正确的有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "对于被判处徒刑缓刑的罪犯，由公安机关交所在单位或者基层组织予以考察"
+      },
+      {
+       "id": "B",
+       "text": "对于暂予监外执行的罪犯，基层组织或者罪犯的原所在单位协助进行监督"
+      },
+      {
+       "id": "C",
+       "text": "判决和裁定在发生法律效力后执行"
+      },
+      {
+       "id": "D",
+       "text": "人民法院核准的法定刑以下处刑的判决和裁定以及人民法院核准的因特殊情况，不受执行刑期限制的假释的裁定属于尚未生效的判决和裁定"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": "【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "single",
+     "subject": null,
+     "stem": "C2.C3.C4.D5.C 6.C7.C8.C9.D",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "根据刑事诉讼法和有关司法解释的规定，发生法律效力的判决和裁定有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "已过法定期限没有上诉、抗诉的判决和裁定"
+      },
+      {
+       "id": "B",
+       "text": "终审的判决和裁定"
+      },
+      {
+       "id": "C",
+       "text": "人民法院核准的死刑判决和授权高级人民法院核准的死刑判决"
+      },
+      {
+       "id": "D",
+       "text": "高级人民法院核准的死刑缓期2年执行的判决"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "根据刑事诉讼法和有关司法解释的规定，下列罪犯中由公安机关执行的有(",
+     "options": [
+      {
+       "id": "A",
+       "text": "被判处拘役的罪犯"
+      },
+      {
+       "id": "B",
+       "text": "暂予监外执行的罪犯"
+      },
+      {
+       "id": "C",
+       "text": "被判处管制的罪犯"
+      },
+      {
+       "id": "D",
+       "text": "被判处剥夺政治权利的罪犯"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "张某因故意杀人被判处死刑。根据刑事诉讼法的规定，在对张某执行死刑前，应当停止执行，报请原核准死刑的人民法院裁定的情形有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "在执行前发现判决可能有错误"
+      },
+      {
+       "id": "B",
+       "text": "在执行前张某揭发重大犯罪事实，可能需要改判"
+      },
+      {
+       "id": "C",
+       "text": "在执行前发现张某有其他重大立功表现，可能需要改判"
+      },
+      {
+       "id": "D",
+       "text": "在执行前发现张某患有疾病"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "王某因虚开增值税发票，骗取国家税款被依法判处死刑。下列关于执行死刑的选项正确的有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "应当由人民法院院长签发执行王某死刑的命令"
+      },
+      {
+       "id": "B",
+       "text": "执行死刑前，王某提出会见其近亲属或者其近亲属提出会见王某申请的，人民法院不应准许"
+      },
+      {
+       "id": "C",
+       "text": "执行死刑禁止有辱王某人格的行为但可以将王某游街示众"
+      },
+      {
+       "id": "D",
+       "text": "执行死刑前，指挥执行的审判人员对王某应当验明正身"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "牛某因绑架被判处有期徒刑10年。交付执行的人民法院将牛某交付执行刑罚的时候，应当将有关的法律文书送达监狱。有关的法律文书是指()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院的判决书、裁定书"
+      },
+      {
+       "id": "B",
+       "text": "人民检察院的起诉书副本、自诉状复印件"
+      },
+      {
+       "id": "C",
+       "text": "人民法院的执行通知书和结案登记表等"
+      },
+      {
+       "id": "D",
+       "text": "公安机关的拘留证、逮捕证等"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "民事诉讼法",
+     "stem": "项某因伪造公文被某县人民法院第一审判处有期徒刑宣告缓刑。下列选项中正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "判决宣告后，某县人民法院应当立即执行"
+      },
+      {
+       "id": "B",
+       "text": "如果项某在押，应当立即释放"
+      },
+      {
+       "id": "C",
+       "text": "判决宣告后，如果项某在押，某县人民法院应当先行作出变更强制措施的决定，改为监视居住或者取保候审"
+      },
+      {
+       "id": "D",
+       "text": "判决生效后，再将项某交付执行"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": null,
+     "stem": "对于罚金判决的执行，下列选项中正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "罚金应当在判决规定的期限内一次或者分期缴纳，期满无故不缴纳的，人民法院应当强制缴纳"
+      },
+      {
+       "id": "B",
+       "text": "经强制缴纳仍不能全部缴纳的，人民法院在任何时候，包括在判处的主刑执行完毕后，发现被执行人有可以执行的财产的，应当追缴"
+      },
+      {
+       "id": "C",
+       "text": "如果由于遭遇不能抗拒的灾祸以致缴纳罚金确实有困难的，犯罪分子可以向人民法院申请减少或者免除罚金。人民法院查证属实后，可以裁定对原判决确定的罚金数额予以减少或者免除"
+      },
+      {
+       "id": "D",
+       "text": "行政机关对被告人就同一事实已经处以罚款的，人民法院判处罚金时不得予以折抵."
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": null,
+     "stem": "对于没收财产判决的执行，下列选项中正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "对判处财产刑的犯罪分子，在本地无财产可供执行，原判人民法院可以委托其财产所在地人民法院代为执行"
+      },
+      {
+       "id": "B",
+       "text": "代为执行的人民法院执行后或者无法执行的，应当将有关情况及时通知委托的人民法院。代为执行的人民法院可以将执行财产刑的财产直接卜缴国库"
+      },
+      {
+       "id": "C",
+       "text": "需要退赔的财产，应当由执行的人民法院移交委托人民法院依法退赔"
+      },
+      {
+       "id": "D",
+       "text": "对于没收财产的判决，在必要的时候，人民法院可以会同公安机关执行"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": null,
+     "stem": "关某因爆炸某地火车站被判处死刑缓期2年执行。在死刑缓期执行期间，关某又将同监服刑的范某打成重伤。对于本案，下列选项中正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "对于关某的又犯罪，应当由监狱侦查终结后移送人民检察院提起公诉"
+      },
+      {
+       "id": "B",
+       "text": "对于关某的又犯罪，由关某服刑地的中级人民法院依法审判，所作的判决可以上诉、抗诉"
+      },
+      {
+       "id": "C",
+       "text": "认定关某构成故意犯罪的判决、裁定发生法律效力后，由作出生效判决、裁定的人民法院，依照死刑复核程序报请高级人民法院或人民法院核准"
+      },
+      {
+       "id": "D",
+       "text": "高级人民法院核准后，交原审人民法院执行死刑"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": null,
+     "stem": "对于减刑、假释的程序，下列选项中正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "对于判处无期徒刑的罪犯的减刑、假释，由罪犯服刑地的高级人民法院根据省。自治区、直辖市监狱管理机关审核同意的监狱减刑、假释建议书裁定"
+      },
+      {
+       "id": "B",
+       "text": "对于被判处有期徒刑的罪犯减刑、假释，由罪犯服刑地的中级人民法院根据当地执行机关提出的减刑、假释建议书裁定"
+      },
+      {
+       "id": "C",
+       "text": "对于被判处拘役或管制的罪犯的减刑，由罪犯服刑地的基层人民法院根据当地同级执行机关提出的减刑建议书裁定"
+      },
+      {
+       "id": "D",
+       "text": "对于被判处拘役或管制的罪犯的减刑，由罪犯服刑地的中级人民法院根据当地同级执行机关提出的减刑建议书裁定"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "multi",
+     "subject": null,
+     "stem": "人民检察院依法对刑事执行活动进行监督。下列选项中正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院将罪犯交付执行死刑时，应当在交付执行3日前通知同级人民检察院"
+      },
+      {
+       "id": "B",
+       "text": "人民检察院认为暂予监外执行不当的，应当自接到通知之日起1个月内将书面意见送交批准或者决定暂予监外执行的机关，批准或者决定暂予监外执行的机关接到;人民检察院的书面意见后，应当立即对该决定进行重新核查"
+      },
+      {
+       "id": "C",
+       "text": "人民检察院认为人民法院减刑、假释的裁定不当，应当在收到裁定书副本后20日内，向人民法院提出书面纠正意见"
+      },
+      {
+       "id": "D",
+       "text": "人民法院应当在收到人民检察院关于减刑、假释裁定刁;当的纠正意见后1个月内重新组成合议庭进行审理，作出最终裁定"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": "答案附录",
+     "analysis": "【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": null,
+     "stem": "ABCD2.ABCD3.ABC4.AD5.ABC",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": null,
+     "stem": "CD7.ABC8.ABCD",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "刑法",
+     "stem": "ABC10.ABD11.ABCD 三、任意选择题康某某因重大贪污贿赂犯罪被依法判处死刑缓期2年执行;狄某因向境外组织非法提供国家秘密被依法判处无期徒刑;葛某某因拐卖妇女被依法判处有期徒刑15年;17岁的江某因****妇女被依法判处有期徒刑8年;封某因收买被拐卖的妇女被判处有期徒刑1年;尤某因倒卖火车票被判处拘役6个月。",
+     "options": [],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": null,
+     "stem": "以上判决生效后各自的执行机关应当是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "康某某，狄某和葛某某应当由监狱执"
+      },
+      {
+       "id": "B",
+       "text": "江某应当由少年犯管教所执行"
+      },
+      {
+       "id": "C",
+       "text": "封某应当由公安机关的看守所代为"
+      },
+      {
+       "id": "D",
+       "text": "尤某应当由公安机关交拘役所执行"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": null,
+     "stem": "执行中，如果葛某某患有严重疾病需要保外就医，下列选项中不正确的有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "如果葛某某患有严重疾病需要保外就医，应当由省级人民政府指定的医院开具证明文件"
+      },
+      {
+       "id": "B",
+       "text": "如果葛某某患有严重疾病需要保外就医，由监狱提出书面意见，报省级监狱管理机关审批"
+      },
+      {
+       "id": "C",
+       "text": "批准机关应将暂予监外执行决定抄送人民检察院，人民检察院认为暂予监外执行决定不当，应当在收到决定书后20日内，向批准机关提出书面纠正意见"
+      },
+      {
+       "id": "D",
+       "text": "如果对葛某某适用保外就医可能有社会危险性，或者其疾病系自伤自残所致，不得保外就医"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": null,
+     "stem": "执行中，如果江某符合法律规定的减刑条件，下列选项中正确的有()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "对江某的减刑，由江某服刑地的中级人民法院根据未成年犯管教所提出的减刑建议书裁定"
+      },
+      {
+       "id": "B",
+       "text": "中级人民法院审理减刑案件，应当依法组成合议庭进行"
+      },
+      {
+       "id": "C",
+       "text": "中级人民法院应当自收到减刑建议书之日起1个月内依法裁定"
+      },
+      {
+       "id": "D",
+       "text": "减刑的裁定，应当及时送达执行机关、同级人民检察院、负责监督假释罪犯的公安机关以及罪犯本人"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": null,
+     "stem": "ABCD2.C3.ABCD =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年天津法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年上海法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年北京法律职业资格客观题考试成绩查询时间、入口及分数线发布时间：9月19日起 2026北京法律职业资格考试准考证打印时间及入口（客观题9月2日起主观题10月13日起） 2026年北京法律职业资格考试报名时间、报考条件及入口（客观题+主观题）查看国家司法考试全部文档 >> 2018法律职业资格《刑事诉讼》练习题（.docx 立即下载Word高清文档，方便收藏和打印（4538字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年黑龙江法律职业资格考试时间：客观题9月1",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9094220.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

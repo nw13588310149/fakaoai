@@ -1,0 +1,637 @@
+{
+ "id": "wuyou-9043839",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018年法律职业资格考试《民法》练习题（2）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 18,
+ "usableCount": 16,
+ "incompleteCount": 2,
+ "fetchedAt": "2026-12-09T20:03:48.833Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9043839.html",
+  "site": "www.51test.net",
+  "title": "2018年法律职业资格考试《民法》练习题（2）",
+  "fetchedAt": "2026-12-09T20:03:48.833Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民法",
+     "stem": "民事法律事实必须是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "与当事人意志无关的客观现象"
+      },
+      {
+       "id": "B",
+       "text": "与当事人意志有关的法律事实"
+      },
+      {
+       "id": "C",
+       "text": "能引起民事法律关系发生、变更和消灭的客观事实"
+      },
+      {
+       "id": "D",
+       "text": "所有的客观现象"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "民法",
+     "stem": "当义务人拒不履行应尽义务时，权利人可诉请人民法院以()之诉的方式予以保护。",
+     "options": [
+      {
+       "id": "A",
+       "text": "确认"
+      },
+      {
+       "id": "B",
+       "text": "给付"
+      },
+      {
+       "id": "C",
+       "text": "形成"
+      },
+      {
+       "id": "D",
+       "text": "请求"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "民法",
+     "stem": "绝对权是一种()的民事权利。",
+     "options": [
+      {
+       "id": "A",
+       "text": "权利主体特定、义务主体不特定"
+      },
+      {
+       "id": "B",
+       "text": "权利主体不特定、义务主体特定"
+      },
+      {
+       "id": "C",
+       "text": "权利主体和义务主体均不特定"
+      },
+      {
+       "id": "D",
+       "text": "权利主体和义务主体均特定"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "民法",
+     "stem": "作为民事法律事实的行为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "只能是合法行为"
+      },
+      {
+       "id": "B",
+       "text": "只能是违法行为"
+      },
+      {
+       "id": "C",
+       "text": "可以是舍法行为，也可以是违法行为"
+      },
+      {
+       "id": "D",
+       "text": "只能是表意行为"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "民法",
+     "stem": "凡权利主体行使权利时.任何人都负有不妨害其行使的义务的权利称为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "财产权"
+      },
+      {
+       "id": "B",
+       "text": "人身权"
+      },
+      {
+       "id": "C",
+       "text": "绝对权"
+      },
+      {
+       "id": "D",
+       "text": "相对权"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "民法",
+     "stem": "抗辩权是针对()的权利。",
+     "options": [
+      {
+       "id": "A",
+       "text": "物权"
+      },
+      {
+       "id": "B",
+       "text": "债权"
+      },
+      {
+       "id": "C",
+       "text": "请求权"
+      },
+      {
+       "id": "D",
+       "text": "形成权"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "民法",
+     "stem": "权利人依自己单方的意思表示.使民事法律关系发生、变更或消灭的权利为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "形成权"
+      },
+      {
+       "id": "B",
+       "text": "请求权"
+      },
+      {
+       "id": "C",
+       "text": "抗辩权"
+      },
+      {
+       "id": "D",
+       "text": "主权利"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "民法",
+     "stem": "在基础权利受到侵害或有受到侵害的现实危险时，为援助基础权利而发生的权利为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "原权利"
+      },
+      {
+       "id": "B",
+       "text": "救济权"
+      },
+      {
+       "id": "C",
+       "text": "从权利"
+      },
+      {
+       "id": "D",
+       "text": "支配权"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "民法",
+     "stem": "某甲杀害了某乙.某乙的继承人因乙死亡而继承某乙的遗产。引起该继承关系的法律事实属于()",
+     "options": [
+      {
+       "id": "A",
+       "text": "民事法律行为"
+      },
+      {
+       "id": "B",
+       "text": "事实行为"
+      },
+      {
+       "id": "C",
+       "text": "违法行为"
+      },
+      {
+       "id": "D",
+       "text": "自然事实"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列社会关系中.()关系属于民事法律关系。",
+     "options": [
+      {
+       "id": "A",
+       "text": "债权债务"
+      },
+      {
+       "id": "B",
+       "text": "税收"
+      },
+      {
+       "id": "C",
+       "text": "相邻"
+      },
+      {
+       "id": "D",
+       "text": "财产继承"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "E.财政",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列民事权利中，()属财产权。",
+     "options": [
+      {
+       "id": "A",
+       "text": "承包经营权"
+      },
+      {
+       "id": "B",
+       "text": "债权"
+      },
+      {
+       "id": "C",
+       "text": "发表权"
+      },
+      {
+       "id": "D",
+       "text": "名称权"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": "E.修改权",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列民事权利中，()属人身权。",
+     "options": [
+      {
+       "id": "A",
+       "text": "肖像权"
+      },
+      {
+       "id": "B",
+       "text": "留置权"
+      },
+      {
+       "id": "C",
+       "text": "名誉权"
+      },
+      {
+       "id": "D",
+       "text": "共有权"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "E.荣誉权",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "财产所有权属于()权。",
+     "options": [
+      {
+       "id": "A",
+       "text": "支配"
+      },
+      {
+       "id": "B",
+       "text": "人身"
+      },
+      {
+       "id": "C",
+       "text": "财产"
+      },
+      {
+       "id": "D",
+       "text": "形成"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "E.绝对",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "债权属于()权。",
+     "options": [
+      {
+       "id": "A",
+       "text": "请求"
+      },
+      {
+       "id": "B",
+       "text": "人身"
+      },
+      {
+       "id": "C",
+       "text": "财产"
+      },
+      {
+       "id": "D",
+       "text": "相对"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "E.绝对",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "基于自然人姓名而发生的法律关系属于()",
+     "options": [
+      {
+       "id": "A",
+       "text": "绝对法律关系"
+      },
+      {
+       "id": "B",
+       "text": "相对法律关系"
+      },
+      {
+       "id": "C",
+       "text": "单一民事法律关系"
+      },
+      {
+       "id": "D",
+       "text": "复合民事法律关系"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "E.人身法律关系",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "民事法律事实的特征表现为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "民事法律事实属于客观现象"
+      },
+      {
+       "id": "B",
+       "text": "特殊情况下，主观现象也可成为民事法律事实"
+      },
+      {
+       "id": "C",
+       "text": "民事法律事实由法律加以规定"
+      },
+      {
+       "id": "D",
+       "text": "民事法律事实能引起一定的民事法律后果"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "E.民事法律事实与人的意志无关【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民法",
+     "stem": "C2.B3.A4.C5.C6.C7.A8.B9.D",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "ACD2.AB3.ACE4.ACE5.ACD6.ACE7.ACD =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年法律职业资格考试时间：客观题9月12日、13日主观题10月18日司法部国家司法考试中心2025年法考主观题考试成绩查询入口：www.moj.gov.cn（已开通） 2025年法考客观题考试成绩将于9月19日公布主观题考试将于2025年10月12日举行司法部2025年法考报名入口已开通（开通时间：客观题6月16日起主观题9月19日起） 2025年法律职业资格考试准考证打印时间及入口（客观题9月3日起主观题10月7日起）查看国家司法考试全部文档 >> 2018年法律职业资格考试《民法》练习题.docx 立即下载Word高清文档，方便收藏和打印（1462字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043839.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

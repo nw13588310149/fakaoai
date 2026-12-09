@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { deflateRawSync } from 'node:zlib';
 import { validateContent } from '@fakao/content';
+import { readFileSync } from 'node:fs';
+import type { ContentDeck } from '@fakao/content';
 import { parsePrivateDeck } from '../lib/deck-store.ts';
 import { documentXmlToText, docxToText, readZipEntry } from '../lib/docx.ts';
-import { applyAudit, applyVerification, auditMessages, indexSource, kpMessages, locate, outlineMessages, parseKp, parseOutline, verifyMessages } from '../lib/ingest.ts';
+import { applyAudit, applyVerification, auditMessages, indexSource, kpMessages, locate, outlineMessages, parseKp, parseOutline, pickStyleSamples, verifyMessages } from '../lib/ingest.ts';
 import { assembleDeck, INGEST_LIMITS } from '../lib/ingest-shared.ts';
 import { buildTutorMessages, parseInlineContext, TUTOR_LIMITS } from '../lib/tutor.ts';
 
@@ -155,6 +157,16 @@ test('审题：另一个模型重做，答案完全一样的题才留下', () =>
   assert.deepEqual(applyAudit(kp.questions, { reject: [1, { no: '2' }, { no: 9 }] }), { kept: [], rejected: 2 }, '题号写成数字或字符串都认');
   assert.deepEqual(applyAudit(kp.questions, { ok: true }), { kept: [], rejected: 2 });
   assert.deepEqual(applyAudit(kp.questions, '乱写的'), { kept: [], rejected: 2 });
+
+  /* 审稿对照真题打的难度记到留下的题上；没打、打得不对的不记 */
+  assert.ok(auditMessages(PART_1, kp.questions)[0].content.includes('levels'));
+  const leveled = applyAudit(kp.questions, { reject: [{ no: 1 }], levels: [1, 3] });
+  assert.deepEqual(leveled, { kept: [{ ...kp.questions[1], difficulty: 3 }], rejected: 1 });
+  assert.deepEqual(applyAudit(kp.questions, { reject: [], levels: [5, '2'] }).kept.map((q) => q.difficulty), [undefined, 2], '题号外的难度不认，字符串的数字认');
+  const deck = assembleDeck('', [{ ...kp, questions: leveled.kept }], 1_800_000_000_000);
+  assert.equal(deck.questions[0].difficulty, 3);
+  assert.deepEqual(validateContent(deck).filter((p) => p.level === 'error'), []);
+  assert.ok(validateContent({ ...deck, questions: [{ ...deck.questions[0], difficulty: 4 as never }] }).some((p) => p.level === 'error'), '难度只能是 1、2、3');
 });
 
 test('给模型的话：资料原样给，并且要求只用资料里的内容', () => {
@@ -163,6 +175,15 @@ test('给模型的话：资料原样给，并且要求只用资料里的内容',
   const kp = kpMessages('善意取得', PART_1);
   assert.ok(kp[0].content.includes('不能补充资料以外的') && kp[0].content.includes('quote') && kp[0].content.includes('直接矛盾'));
   assert.ok(kp[1].content.includes('考点名：善意取得') && kp[1].content.includes(PART_1));
+  assert.ok(kp[0].content.includes('没有判断题') && !kp[0].content.includes('范例 1'), '没给范例时不提范例');
+
+  /* 真题范例：只有题干和选项，拼进系统提示里 */
+  const exam = JSON.parse(readFileSync(new URL('../../../packages/content/decks/exam-recall.json', import.meta.url), 'utf8')) as ContentDeck;
+  const samples = pickStyleSamples(exam.questions);
+  assert.ok(samples.every((s) => /[甲乙丙]/.test(s.stem) && s.options.length === 4 && !('correct' in s)), '范例是案例题，只有题干和选项');
+  assert.deepEqual(samples.map((s) => s.type), ['single', 'multi']);
+  const withSamples = kpMessages('善意取得', PART_1, samples)[0].content;
+  assert.ok(withSamples.includes('范例 1（单选）：' + samples[0].stem) && withSamples.includes('范例 2（多选）：') && withSamples.includes(`A. ${samples[0].options[0]}`));
 });
 
 test('组装成私有题库：过得了内容校验，全部标待审和 AI 生成，追问时能带上资料原文', () => {

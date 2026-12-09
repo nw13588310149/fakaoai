@@ -2,7 +2,7 @@
 import { remaining, startRound } from '@fakao/core';
 import type { KpStatus, Option, QuestionType, RoundState } from '@fakao/core';
 import { flattenMindmap, pathToNode } from '@fakao/content';
-import type { ContentDeck, ContentKp, ContentQuestion } from '@fakao/content';
+import type { ContentDeck, ContentKp, ContentQuestion, Difficulty } from '@fakao/content';
 
 export const DAY = 24 * 60 * 60 * 1000;
 
@@ -56,6 +56,21 @@ export function misjudgedByKp(question: ContentQuestion, misjudged: readonly Opt
   return [...groups.entries()]
     .map(([kpId, nodeIds]) => ({ kpId, nodeIds }))
     .sort((a, b) => Number(b.kpId === question.primaryKpId) - Number(a.kpId === question.primaryKpId));
+}
+
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = { 1: '基础', 2: '中等', 3: '较难' };
+
+const TYPE_WEIGHT: Record<QuestionType, number> = { judge: 0, single: 1, multi: 2, indefinite: 2 };
+
+/**
+ * 一道题的难度。题上标了就用标的；没标就估：题型（判断 < 单选 < 多选、不定项）加题干长短（案情越长，要认定的事实越多）。
+ * 只是粗估，不是按考生的正确率统计的，界面上要写明「估算」。真题回忆版题干中位数约 80 字，按它定「真题难度」这一档。
+ */
+export function difficultyOf(question: ContentQuestion): { level: Difficulty; estimated: boolean } {
+  if (question.difficulty === 1 || question.difficulty === 2 || question.difficulty === 3) return { level: question.difficulty, estimated: false };
+  const length = question.stem.length;
+  const score = TYPE_WEIGHT[question.type] + (length >= 100 ? 2 : length >= 50 ? 1 : 0);
+  return { level: score <= 1 ? 1 : score <= 3 ? 2 : 3, estimated: true };
 }
 
 const RECHECK_RANK: Record<QuestionType, number> = { multi: 0, indefinite: 0, single: 1, judge: 2 };

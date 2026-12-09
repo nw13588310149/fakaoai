@@ -1,0 +1,995 @@
+{
+ "id": "wuyou-9072223",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018司法考试《刑事诉讼法》练习题",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 28,
+ "usableCount": 0,
+ "incompleteCount": 28,
+ "fetchedAt": "2026-12-09T20:03:20.341Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9072223.html",
+  "site": "www.51test.net",
+  "title": "2018司法考试《刑事诉讼法》练习题",
+  "fetchedAt": "2026-12-09T20:03:20.341Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "一审法院判决被告人无罪的，在宣判后，如果被告人在押，按照法律规定的要求应当做出的处理是(C)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "改为取保候审"
+      },
+      {
+       "id": "B",
+       "text": "改为监视居住"
+      },
+      {
+       "id": "C",
+       "text": "立即释放"
+      },
+      {
+       "id": "D",
+       "text": "继续羁押"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "法律规定，被判处死刑缓期2年执行的罪犯，死刑缓期执行期满，应当予以减刑的情形是(C)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "确有悔改表现"
+      },
+      {
+       "id": "B",
+       "text": "确有立功表现"
+      },
+      {
+       "id": "C",
+       "text": "没有故意犯罪"
+      },
+      {
+       "id": "D",
+       "text": "没有过失犯罪"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对于罪犯患有严重疾病，必须保外就医的，由指定的医院开具证明文件，有权指定该医院的机关是(D)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "监狱"
+      },
+      {
+       "id": "B",
+       "text": "高级人民法院"
+      },
+      {
+       "id": "C",
+       "text": "中级人民法院"
+      },
+      {
+       "id": "D",
+       "text": "省级人民政府"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对于判处管制、剥夺政治权利的罪犯，由人民法院将判决书送达执行的机关是(B)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "看守所"
+      },
+      {
+       "id": "B",
+       "text": "县级公安机关"
+      },
+      {
+       "id": "C",
+       "text": "县级人民检察院"
+      },
+      {
+       "id": "D",
+       "text": "罪犯所在地居民委员会"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对罪犯决定监外执行后，有权执行这一决定的机关是(B)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院"
+      },
+      {
+       "id": "B",
+       "text": "公安机关"
+      },
+      {
+       "id": "C",
+       "text": "人民检察院"
+      },
+      {
+       "id": "D",
+       "text": "罪犯所在的单位或居民委员会"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "罪犯如果患有严重疾病需要保外就医的，可以暂予监外执行，但该罪犯被判处的刑罚必须是(A)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "有期徒刑或拘役"
+      },
+      {
+       "id": "B",
+       "text": "管制"
+      },
+      {
+       "id": "C",
+       "text": "死刑缓期2年执行"
+      },
+      {
+       "id": "D",
+       "text": "无期徒刑"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对被剥夺政治权利的罪犯，负行的机关是(B)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院"
+      },
+      {
+       "id": "B",
+       "text": "公安机关"
+      },
+      {
+       "id": "C",
+       "text": "监狱"
+      },
+      {
+       "id": "D",
+       "text": "国家安全机关"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对被判处拘役的罪犯，负责执行的机关是(D)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "监狱"
+      },
+      {
+       "id": "B",
+       "text": "人民检察院"
+      },
+      {
+       "id": "C",
+       "text": "人民法院"
+      },
+      {
+       "id": "D",
+       "text": "公安机关"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对于被判处有期徒刑的罪犯，在被送交执行刑罚前，剩余刑期在1年以下的，可以代为执行的机关是(C)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "监狱"
+      },
+      {
+       "id": "B",
+       "text": "公安机关"
+      },
+      {
+       "id": "C",
+       "text": "看守所"
+      },
+      {
+       "id": "D",
+       "text": "人民法院"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "对判处罚金和没收财产的判决负责执行的机关是(A)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院"
+      },
+      {
+       "id": "B",
+       "text": "人民检察院"
+      },
+      {
+       "id": "C",
+       "text": "公安机关"
+      },
+      {
+       "id": "D",
+       "text": "监狱"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "王某因盗窃财物被刑事拘留。1个月后，公安机关查明王某尚未满16周岁，遂依照我国《刑法》第16条释放王某。王某的父亲提出赔偿要求，按照我国《国家赔偿法》的规定，公安机关对此正确的处理是(B)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "给予适当赔偿"
+      },
+      {
+       "id": "B",
+       "text": "不予赔偿"
+      },
+      {
+       "id": "C",
+       "text": "按照国家上年度职工日平均工资给予王某1个月的损失赔偿"
+      },
+      {
+       "id": "D",
+       "text": "赔礼道歉、恢复名誉、消除影响"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "根据我国国家赔偿法的规定，赔偿请求人请求国家赔偿的时效是(A)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "2年"
+      },
+      {
+       "id": "B",
+       "text": "3年"
+      },
+      {
+       "id": "C",
+       "text": "4年"
+      },
+      {
+       "id": "D",
+       "text": "5年"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "根据我国国家赔偿法的有关规定，因国家机关工作人员在履行职务过程中的违法行为而造成公民部分丧失劳动能力的，应当支付医疗费以及残疾赔偿金。残疾赔偿金的额是(B)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "国家上年度职工年平均工资的5倍"
+      },
+      {
+       "id": "B",
+       "text": "国家上年度职工年平均工资的10倍"
+      },
+      {
+       "id": "C",
+       "text": "国家上年度职工年平均工资的15倍"
+      },
+      {
+       "id": "D",
+       "text": "国家上年度职工年平均工资的20倍"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "刑事诉讼法",
+     "stem": "国家进行刑事赔偿，主要的方式是(A)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "支付赔偿金"
+      },
+      {
+       "id": "B",
+       "text": "返还财产"
+      },
+      {
+       "id": "C",
+       "text": "恢复名誉"
+      },
+      {
+       "id": "D",
+       "text": "赔礼道歉"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "一、单项选择题 第 14 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "对已经发生法律效力的判决、裁定，有权向人民法院或者人民检察院提出申诉的人有(ABC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "被害人"
+      },
+      {
+       "id": "B",
+       "text": "当事人的近亲属"
+      },
+      {
+       "id": "C",
+       "text": "当事人的法定代理人"
+      },
+      {
+       "id": "D",
+       "text": "为了正义而意在对法院生效裁判进行监督的任何公民"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.被告人所在单位的法定代表人",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "提起审判监督程序的材料来源有(ABCDE)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "当事人的申诉"
+      },
+      {
+       "id": "B",
+       "text": "人大代表所提议案"
+      },
+      {
+       "id": "C",
+       "text": "有关单位或个人认为法院生效裁判有错误而提出要求对案件复查纠正的意见"
+      },
+      {
+       "id": "D",
+       "text": "公、检、法机关在办案过程中或定期不定期的复查案件中，发现法院已经生效的裁判有错误需予纠正的"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.当事人近亲属的申诉",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "按审判监督程序审理的案件(BC)案理。",
+     "options": [
+      {
+       "id": "A",
+       "text": "一律按二审程序"
+      },
+      {
+       "id": "B",
+       "text": "提审的按二审程序"
+      },
+      {
+       "id": "C",
+       "text": "抗诉的按二审程序"
+      },
+      {
+       "id": "D",
+       "text": "指令再审的按一审程序"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.一律按照二审程序",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "提起审判监督的方式有(ABCD)",
+     "options": [
+      {
+       "id": "A",
+       "text": "各级法院自行提起"
+      },
+      {
+       "id": "B",
+       "text": "检察院抗诉"
+      },
+      {
+       "id": "C",
+       "text": "上级法院提审"
+      },
+      {
+       "id": "D",
+       "text": "上级法院指令再审"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.同级人民代表大会或其常务委员会指定重新审判",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "原判适用法律确有错误的情形有(ABC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "适用法律不当"
+      },
+      {
+       "id": "B",
+       "text": "定性定罪错误"
+      },
+      {
+       "id": "C",
+       "text": "量刑过轻过重"
+      },
+      {
+       "id": "D",
+       "text": "不符合有关领导意图"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.与现行政策矛盾",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "报请死刑复核的报告应当包括的内容有(ABCD)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "案由"
+      },
+      {
+       "id": "B",
+       "text": "案情"
+      },
+      {
+       "id": "C",
+       "text": "审理过程"
+      },
+      {
+       "id": "D",
+       "text": "判决结果"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.死刑案件综合报告",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "对中级人民法院判处死刑的第一审案件，高级人民法院复核后不同意判处死刑的，可以(BC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "指令再审"
+      },
+      {
+       "id": "B",
+       "text": "提审"
+      },
+      {
+       "id": "C",
+       "text": "发还重审"
+      },
+      {
+       "id": "D",
+       "text": "直接改判"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.报请人民法院审理",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "复核死刑案件时，对被告人自身来说，应着重审查的内容有(ABCD)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "犯罪时是否满18周岁"
+      },
+      {
+       "id": "B",
+       "text": "审判时是否是怀孕的妇女"
+      },
+      {
+       "id": "C",
+       "text": "有无刑事责任能力"
+      },
+      {
+       "id": "D",
+       "text": "有无法定或酌定从轻、减轻或免除处罚的情节"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.犯罪时年龄是否超过70周岁",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "以下的判决和裁定，属于发生法律效力的判决和裁定有(ACD)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院的判决和裁定"
+      },
+      {
+       "id": "B",
+       "text": "中级以上地方人民法院作出的第一审判决和裁定"
+      },
+      {
+       "id": "C",
+       "text": "高级人民法院核准的死刑缓期两年执行的判决"
+      },
+      {
+       "id": "D",
+       "text": "地方各级人民，法院作出的第一审判决和裁定，在上诉期间内，没有提出上诉、抗诉的"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.高级人民法院二审维持死刑的判决",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "监狱或劳动改造机关在刑罚执行中，如果认为判决有错误或者罪犯提出申诉，应当转请处理的机关有(BC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "公安机关"
+      },
+      {
+       "id": "B",
+       "text": "人民检察院"
+      },
+      {
+       "id": "C",
+       "text": "原判人民法院"
+      },
+      {
+       "id": "D",
+       "text": "主管的司法行政机关"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.上级人民法院",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "在执行死刑前，应当停止执行，报请原核准死刑的人民法院依法改判的情形有(ABCD)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "在执行前发现判决可能有错误的"
+      },
+      {
+       "id": "B",
+       "text": "在执行前罪犯揭发重大犯罪事实，可能需要改判的"
+      },
+      {
+       "id": "C",
+       "text": "在执行前发现罪犯有其他重大立功表现，可能需要改判的"
+      },
+      {
+       "id": "D",
+       "text": "罪犯正在怀孕的"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.罪犯不服判决的",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "王某被人民法院以盗窃罪判处有期徒刑2年，并已执行，1年后经再审改判为无罪。王某对此可以提出刑事赔偿请求的机关有(AC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "作出逮捕决定的机关"
+      },
+      {
+       "id": "B",
+       "text": "作出再审判决的人民法院"
+      },
+      {
+       "id": "C",
+       "text": "作出原生效判决的人民法院"
+      },
+      {
+       "id": "D",
+       "text": "作出逮捕决定的机关和作出再审判决的人民法院"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.作出再审判决的人民法院和作出原生效判决的人民法院",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "根据我国国家赔偿法的有关规定，下列属于国家不应当承担赔偿责任的情形有(ABC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "李某因自己伪造有罪证据而被羁押"
+      },
+      {
+       "id": "B",
+       "text": "王某因盗窃而被羁押，但后来公安机关查明其未满15周岁，遂根据我国刑法的有关规定将其释放"
+      },
+      {
+       "id": "C",
+       "text": "孙某因抢劫罪被人民法院一审判处5年有期徒刑，后经二审改判为4年有期徒刑"
+      },
+      {
+       "id": "D",
+       "text": "钱某在被羁押期间，因公安人员的刑讯逼供行为而致残"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.赵某被执行公务的警察开枪误伤",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "multi",
+     "subject": "刑事诉讼法",
+     "stem": "行使侦查、检察、审判和监狱管理职权的机关及其工作人员在行使职权时造成受害人人身或财产损害的，应当对受害人进行赔偿的法定情形有(ABC)。",
+     "options": [
+      {
+       "id": "A",
+       "text": "违法使用武器造成公民身体伤害或死亡"
+      },
+      {
+       "id": "B",
+       "text": "对没有犯罪事实或没有事实证明有犯罪重大嫌疑的人错误拘留的"
+      },
+      {
+       "id": "C",
+       "text": "对没有犯罪事实的人错误逮捕的"
+      },
+      {
+       "id": "D",
+       "text": "对没有犯罪事实的人错误取保候审的"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "E.上述叙述全部正确 =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 司法部国家司法考试中心2025年法考主观题考试成绩查询入口：www.moj.gov.cn（已开通） 2025年天津市司法局国家统一法律职业资格考试天津考区公告 2025年河北省司法厅国家统一法律职业资格考试通告 2025年山西省司法厅国家统一法律职业资格考试公告 2025年内蒙古自治区司法厅国家统一法律职业资格考试公告查看国家司法考试全部文档 >> 2018司法考试《刑事诉讼法》练习题.docx 立即下载Word高清文档，方便收藏和打印（3355字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9072223.html",
+      "anchor": "二、多项选择题 第 14 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

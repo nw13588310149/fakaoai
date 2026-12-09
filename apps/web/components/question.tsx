@@ -1,11 +1,29 @@
 'use client';
 
 import { useState } from 'react';
-import type { ContentKp, ContentQuestion } from '@fakao/content';
-import { highlight, nodeText, TYPE_HINT, TYPE_LABEL } from '@/lib/logic';
+import type { ContentKp, ContentQuestion, QuestionOrigin } from '@fakao/content';
+import { difficultyOf, DIFFICULTY_LABEL, highlight, nodeText, TYPE_HINT, TYPE_LABEL } from '@/lib/logic';
 import type { DeckIndex } from '@/lib/logic';
 import { Mindmap } from './mindmap';
 import { Badge, cx, Icon, Tabs } from './ui';
+
+/**
+ * 机构模拟题的出处：机构名 + 套次，点得回原文。
+ * 它和真题不是一个级别的东西：答案是机构给的，所以徽章文字必须带「机构」两个字，不能只写年份。
+ */
+function OriginBadge({ origin }: { origin: QuestionOrigin }) {
+  const label = `${origin.institution ?? '机构'} · 模拟题`;
+  const tip = [origin.series, origin.year ? `${origin.year} 年` : '', '题干与答案是机构给的，不是司法部答案；点开核对原文'].filter(Boolean).join('｜');
+  return origin.url ? (
+    <a href={origin.url} target="_blank" rel="noreferrer noopener" title={tip} className="inline-flex rounded-md outline-offset-2 hover:opacity-80">
+      <Badge>{label}</Badge>
+    </a>
+  ) : (
+    <span title={tip}>
+      <Badge>{label}</Badge>
+    </span>
+  );
+}
 
 /** 没经过人工审核、或者是 AI 生成的内容，都要标出来，和审过的内容区分开 */
 export function ReviewBadge({ review }: { review: { status: string; aiGenerated: boolean } }) {
@@ -144,16 +162,40 @@ export function OptionAnalysis({ question, selected, misjudgedIds, index }: { qu
   );
 }
 
+/** 难度：三格条加文字。没人标过的写明是估算 */
+export function DifficultyBadge({ question }: { question: ContentQuestion }) {
+  const { level, estimated } = difficultyOf(question);
+  const tip = estimated ? '按题型和题干长短估算的难度，不是按考生的正确率统计的' : '以法考客观题真题为准标的难度';
+  return (
+    <span title={tip} data-difficulty={level} data-estimated={estimated} className="inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md bg-sunken px-2 text-xs font-medium text-ink-2">
+      <span aria-hidden className="flex items-end gap-[2px]">
+        {[1, 2, 3].map((n) => (
+          <span key={n} className={cx('w-[3px] rounded-full', n <= level ? 'bg-ink-2' : 'bg-line-strong')} style={{ height: 4 + n * 3 }} />
+        ))}
+      </span>
+      {DIFFICULTY_LABEL[level]}
+      {estimated ? <span className="text-ink-4">· 估</span> : null}
+      <span className="sr-only">{`难度：${DIFFICULTY_LABEL[level]}${estimated ? '（估算）' : ''}`}</span>
+    </span>
+  );
+}
+
 export function Stem({ question, lead }: { question: ContentQuestion; lead?: string }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="brand">{TYPE_LABEL[question.type]}</Badge>
+        <DifficultyBadge question={question} />
         <span className="text-xs text-ink-3">{TYPE_HINT[question.type]}</span>
         <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
           {question.origin?.kind === 'recall' ? (
             <span data-origin>
               <Badge>{question.origin.year} 年真题 · 回忆版</Badge>
+            </span>
+          ) : null}
+          {question.origin?.kind === 'mock' ? (
+            <span data-origin data-mock-origin>
+              <OriginBadge origin={question.origin} />
             </span>
           ) : null}
           <ReviewBadge review={question.review} />

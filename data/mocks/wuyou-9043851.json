@@ -1,0 +1,671 @@
+{
+ "id": "wuyou-9043851",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018年法律职业资格考试《民法》练习题（4）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 19,
+ "usableCount": 17,
+ "incompleteCount": 2,
+ "fetchedAt": "2026-12-09T20:03:45.600Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9043851.html",
+  "site": "www.51test.net",
+  "title": "2018年法律职业资格考试《民法》练习题（4）",
+  "fetchedAt": "2026-12-09T20:03:45.600Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民法",
+     "stem": "依法代表法人行使职权的负责人是法人的()人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "法定代理"
+      },
+      {
+       "id": "B",
+       "text": "法定代表"
+      },
+      {
+       "id": "C",
+       "text": "指定代理"
+      },
+      {
+       "id": "D",
+       "text": "法定代理和法定代表"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "民法",
+     "stem": "王某向某建材厂订购二万块砖，并预先付款，约定于一周后取砖。谁知一周后，建材厂分为砖厂和水泥厂。王某遂到砖厂取砖，但遭拒绝，而水泥厂又无砖可供，于是涉讼。此案应由()承担责任。",
+     "options": [
+      {
+       "id": "A",
+       "text": "原某建材厂的主管机关"
+      },
+      {
+       "id": "B",
+       "text": "砖厂独自"
+      },
+      {
+       "id": "C",
+       "text": "水泥厂独自"
+      },
+      {
+       "id": "D",
+       "text": "砖厂和水泥厂按划分时的比例共同"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "民法",
+     "stem": "企业法人从()之日起，方为终止。",
+     "options": [
+      {
+       "id": "A",
+       "text": "进行清算"
+      },
+      {
+       "id": "B",
+       "text": "申请破产"
+      },
+      {
+       "id": "C",
+       "text": "注销登记"
+      },
+      {
+       "id": "D",
+       "text": "主管机关的决定"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "民法",
+     "stem": "根据《民法通则》规定，法人的法定代表人是根据()产生的。",
+     "options": [
+      {
+       "id": "A",
+       "text": "主管机关指派"
+      },
+      {
+       "id": "B",
+       "text": "法律规定"
+      },
+      {
+       "id": "C",
+       "text": "法人章程的规定"
+      },
+      {
+       "id": "D",
+       "text": "法律规定或法人章程规定"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "民法",
+     "stem": "企业法人应当在()的经营范围内从事经营。",
+     "options": [
+      {
+       "id": "A",
+       "text": "董事会讨论决定"
+      },
+      {
+       "id": "B",
+       "text": "主管机关批准"
+      },
+      {
+       "id": "C",
+       "text": "企业章程规定"
+      },
+      {
+       "id": "D",
+       "text": "核准登记"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "民法",
+     "stem": "集体所有制企业法人以()的财产对外承担民事责任。",
+     "options": [
+      {
+       "id": "A",
+       "text": "企业成员"
+      },
+      {
+       "id": "B",
+       "text": "企业所有"
+      },
+      {
+       "id": "C",
+       "text": "企业成员和企业所有"
+      },
+      {
+       "id": "D",
+       "text": "国家授予它经营管理"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "民法",
+     "stem": "法人的出资人的有限责任，是指()",
+     "options": [
+      {
+       "id": "A",
+       "text": "法人出资人仅以其出资为限，对法人的债务承担民事责任"
+      },
+      {
+       "id": "B",
+       "text": "法人出资人在法人破产时，对法人的债务按出资比例承担民事责任"
+      },
+      {
+       "id": "C",
+       "text": "法人的出资人以自己的全部财产，对法人的债务承担民事责任"
+      },
+      {
+       "id": "D",
+       "text": "法人的出资人，仅以其自身有限的财产对法人的债务承担部分民事责任"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "民法",
+     "stem": "法定代表人变更后，原订立的合同()",
+     "options": [
+      {
+       "id": "A",
+       "text": "一律无效"
+      },
+      {
+       "id": "B",
+       "text": "部分有效"
+      },
+      {
+       "id": "C",
+       "text": "经追认后有效"
+      },
+      {
+       "id": "D",
+       "text": "应继续履行"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "民法",
+     "stem": "甲企业驾驶人员乙在运货途中超速行使，撞伤在公路上违章骑自行车的丙。其法律责任应由()",
+     "options": [
+      {
+       "id": "A",
+       "text": "丙自行承担某科研所"
+      },
+      {
+       "id": "B",
+       "text": "乙自行承担基金会"
+      },
+      {
+       "id": "C",
+       "text": "乙和丙分担某合作社"
+      },
+      {
+       "id": "D",
+       "text": "甲企业和丙承担某公司"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": "l0.下列()为财团法人。",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "民法",
+     "stem": "下列法人中，其设立无须登记的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "自然人自愿组建的事业单位"
+      },
+      {
+       "id": "B",
+       "text": "企业法人"
+      },
+      {
+       "id": "C",
+       "text": "机关法人"
+      },
+      {
+       "id": "D",
+       "text": "社会团体法人"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "民法",
+     "stem": "下列关于法人民事行为能力的说法中错误的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "法人的民事行为能力与其民事权利能力的范围一致"
+      },
+      {
+       "id": "B",
+       "text": "法人的民事行为能力与其民事权利能力享有的时间一致"
+      },
+      {
+       "id": "C",
+       "text": "法人的民事行为能力不受法人的经营范围限制"
+      },
+      {
+       "id": "D",
+       "text": "法人的民事行为能力通过法人机关或代表人实现"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "民法",
+     "stem": "法人在清算期间()",
+     "options": [
+      {
+       "id": "A",
+       "text": "不能从事任何民事活动，因为法人的主体资格已经消灭"
+      },
+      {
+       "id": "B",
+       "text": "不能从事任何民事活动，因为法人的主体资格即将消灭"
+      },
+      {
+       "id": "C",
+       "text": "可以从事任何民事活动，因为法人的主体资格并未消灭"
+      },
+      {
+       "id": "D",
+       "text": "只能从事清算范围内的各项民事活动，虽然法人资格未消灭，但法人的民事行为能力已受到清算目的的限制"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 13 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "根据《民法通则》规定，企业法人有下列()情形的，除法人承担民事责任外，对其法定代表人可以给予行政处分、罚款，构成犯罪的，依法追究刑事责任。",
+     "options": [
+      {
+       "id": "A",
+       "text": "超出登记机关核准登记的经营范围从事非法经营的"
+      },
+      {
+       "id": "B",
+       "text": "抽逃资金、隐匿财产选避债务的"
+      },
+      {
+       "id": "C",
+       "text": "欠债不还的"
+      },
+      {
+       "id": "D",
+       "text": "被撤销后，擅自处理财产的"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": "E.变更、终止时不及时申请办理登记和公告，使利害关系人道受重大损失的",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "法人的法定代表人是指()",
+     "options": [
+      {
+       "id": "A",
+       "text": "党委书记"
+      },
+      {
+       "id": "B",
+       "text": "工会主席"
+      },
+      {
+       "id": "C",
+       "text": "正职行政负责人"
+      },
+      {
+       "id": "D",
+       "text": "没有正职行政负责人时，主持I作的副职行政负责人"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": "E.职工代表",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "在我国境内设立的合资企业应属于()法人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "社团"
+      },
+      {
+       "id": "B",
+       "text": "财团"
+      },
+      {
+       "id": "C",
+       "text": "企业"
+      },
+      {
+       "id": "D",
+       "text": "中国"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "E.外国",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "企业法人终止的原因有()",
+     "options": [
+      {
+       "id": "A",
+       "text": "依法被撤销"
+      },
+      {
+       "id": "B",
+       "text": "依法被宣告破产"
+      },
+      {
+       "id": "C",
+       "text": "解散"
+      },
+      {
+       "id": "D",
+       "text": "合并"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": "E.章程所规定的企业法人不能再存续的事由发生",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列法人中，属于中国法人的有()",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国国有企业在国外设立的公司"
+      },
+      {
+       "id": "B",
+       "text": "在我国境内设立的中外合资企业"
+      },
+      {
+       "id": "C",
+       "text": "在我国境内设立的中外合作企业"
+      },
+      {
+       "id": "D",
+       "text": "外商在我国境内设立的独资公司"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": "E.依我国法律成立的其他企业法人【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民法",
+     "stem": "B2.D3.C4.D5.D6.B7.A8.D9.D10.B11.C12.C13.D",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "ABDE2.CD3.ACD4.ABCDE5.BCDE =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年法律职业资格考试时间：客观题9月12日、13日主观题10月18日司法部国家司法考试中心2025年法考主观题考试成绩查询入口：www.moj.gov.cn（已开通） 2025年法考客观题考试成绩将于9月19日公布主观题考试将于2025年10月12日举行司法部2025年法考报名入口已开通（开通时间：客观题6月16日起主观题9月19日起） 2025年法律职业资格考试准考证打印时间及入口（客观题9月3日起主观题10月7日起）查看国家司法考试全部文档 >> 2018年法律职业资格考试《民法》练习题.docx 立即下载Word高清文档，方便收藏和打印（2042字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043851.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

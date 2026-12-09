@@ -1,0 +1,1079 @@
+{
+ "id": "wuyou-9043845",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018年法律职业资格考试《民法》练习题（3）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 32,
+ "usableCount": 28,
+ "incompleteCount": 4,
+ "fetchedAt": "2026-12-09T20:03:47.185Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9043845.html",
+  "site": "www.51test.net",
+  "title": "2018年法律职业资格考试《民法》练习题（3）",
+  "fetchedAt": "2026-12-09T20:03:47.185Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民法",
+     "stem": "依《民法通则》的规定，无民事行为能力人只有()进行的民事活动才具有法律效力。",
+     "options": [
+      {
+       "id": "A",
+       "text": "在符合其智力和精神健康状况的基础上"
+      },
+      {
+       "id": "B",
+       "text": "通过委托代理人"
+      },
+      {
+       "id": "C",
+       "text": "通过法定代理人"
+      },
+      {
+       "id": "D",
+       "text": "通过委托代理人或法定代理人"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "民法",
+     "stem": "限制民事行为能力人可以独立进行与其()相适应的民事活动。",
+     "options": [
+      {
+       "id": "A",
+       "text": "年龄"
+      },
+      {
+       "id": "B",
+       "text": "智力"
+      },
+      {
+       "id": "C",
+       "text": "精神健康状况"
+      },
+      {
+       "id": "D",
+       "text": "年龄、智力和精神健康状况"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "民法",
+     "stem": "无民事行为能力人、限制民事行为能力人.只有其()才是他的法定代理人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "父母"
+      },
+      {
+       "id": "B",
+       "text": "监护人"
+      },
+      {
+       "id": "C",
+       "text": "配偶"
+      },
+      {
+       "id": "D",
+       "text": "子女"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "民法",
+     "stem": "确认精神病人为无民事行为能力人或限制民事行为能力人要经()申请，由人民法院依法认定。",
+     "options": [
+      {
+       "id": "A",
+       "text": "利害关系人"
+      },
+      {
+       "id": "B",
+       "text": "监护人"
+      },
+      {
+       "id": "C",
+       "text": "医院"
+      },
+      {
+       "id": "D",
+       "text": "公安机关"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "民法",
+     "stem": "公民某甲户籍地为河南，到北京住医院治病已1年以上。根据法律规定，应以()为其住所。",
+     "options": [
+      {
+       "id": "A",
+       "text": "河南"
+      },
+      {
+       "id": "B",
+       "text": "北京"
+      },
+      {
+       "id": "C",
+       "text": "河南和北京共同"
+      },
+      {
+       "id": "D",
+       "text": "某甲任意选择的住所地"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "民法",
+     "stem": "公民钱某失踪已满5年，其配偶、父母、子女和钱某所在单位领导经研究一致同意申请宣告其死亡。根据法律规定，应当由其()向人民法院提出该申请。",
+     "options": [
+      {
+       "id": "A",
+       "text": "配偶"
+      },
+      {
+       "id": "B",
+       "text": "父母"
+      },
+      {
+       "id": "C",
+       "text": "子女"
+      },
+      {
+       "id": "D",
+       "text": "所在单位"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "民法",
+     "stem": "公民在意外事故中下落不明.依照法律的规定.计算宣告失踪和宣告死亡的期间应当日()起算。",
+     "options": [
+      {
+       "id": "A",
+       "text": "事故发生之日"
+      },
+      {
+       "id": "B",
+       "text": "事故发生之次日"
+      },
+      {
+       "id": "C",
+       "text": "确知甲失踪之日"
+      },
+      {
+       "id": "D",
+       "text": "向法院申请之日"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "民法",
+     "stem": "有民事行为能力的公民在被宣告死亡期间实施的民事法律行为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "部分无效"
+      },
+      {
+       "id": "B",
+       "text": "无效"
+      },
+      {
+       "id": "C",
+       "text": "有效"
+      },
+      {
+       "id": "D",
+       "text": "在撤销死亡宣告后才有效"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "民法",
+     "stem": "某甲被宣告死亡后，其妻乙改嫁某丙，其后某丙死亡。一年后，乙确知甲仍然在世，经通信联系后遂向法院申请撤销原死亡宣告。依照法律规定，该死亡宣告撤销后，甲与乙的原婚姻关系()",
+     "options": [
+      {
+       "id": "A",
+       "text": "即自行恢复"
+      },
+      {
+       "id": "B",
+       "text": "并来自行恢复"
+      },
+      {
+       "id": "C",
+       "text": "视为自行恢复"
+      },
+      {
+       "id": "D",
+       "text": "一经甲同意即自行恢复"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "民法",
+     "stem": "在我国民法中.监护制度适用于()",
+     "options": [
+      {
+       "id": "A",
+       "text": "限制民事行为能力人"
+      },
+      {
+       "id": "B",
+       "text": "无民事行为能力人"
+      },
+      {
+       "id": "C",
+       "text": "未成年人"
+      },
+      {
+       "id": "D",
+       "text": "未成年人和精神病人"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "民法",
+     "stem": "夫妻离婚后.不与未成年子女共同生活的一方()",
+     "options": [
+      {
+       "id": "A",
+       "text": "无监护权"
+      },
+      {
+       "id": "B",
+       "text": "免负监护义务"
+      },
+      {
+       "id": "C",
+       "text": "有监护义务但无监护权"
+      },
+      {
+       "id": "D",
+       "text": "有监护权并负监护义务"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "民法",
+     "stem": "被宣告死亡的人，其死亡时间为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "其音讯消失之日"
+      },
+      {
+       "id": "B",
+       "text": "下落不明迭法定期间之次日"
+      },
+      {
+       "id": "C",
+       "text": "其音讯消失之次日"
+      },
+      {
+       "id": "D",
+       "text": "判决宣告之日"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "民法",
+     "stem": "有关组织指定监护人后，被指定人不服的，应当在接到通知的次日起()内向人民法院起诉。逾期起诉的，按变更监护关系处理。",
+     "options": [
+      {
+       "id": "A",
+       "text": "30日"
+      },
+      {
+       "id": "B",
+       "text": "1个月"
+      },
+      {
+       "id": "C",
+       "text": "15日"
+      },
+      {
+       "id": "D",
+       "text": "10日"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "民法",
+     "stem": "自然人从其()时起开始具有民事权利能力。",
+     "options": [
+      {
+       "id": "A",
+       "text": "母亲受孕"
+      },
+      {
+       "id": "B",
+       "text": "母亲分娩"
+      },
+      {
+       "id": "C",
+       "text": "出生"
+      },
+      {
+       "id": "D",
+       "text": "成年"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "民法",
+     "stem": "根据法律规定，自然人的出生时间以()证明为准。",
+     "options": [
+      {
+       "id": "A",
+       "text": "身份证"
+      },
+      {
+       "id": "B",
+       "text": "户籍"
+      },
+      {
+       "id": "C",
+       "text": "医生"
+      },
+      {
+       "id": "D",
+       "text": "两个以上见证人"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "民法",
+     "stem": "根据《民法通则》的规定，监护人只有在()的情况下，才能处分被监护人的财产。",
+     "options": [
+      {
+       "id": "A",
+       "text": "征得被监护人的同意"
+      },
+      {
+       "id": "B",
+       "text": "经被监护人所在单位同意"
+      },
+      {
+       "id": "C",
+       "text": "为了被监护人的利益"
+      },
+      {
+       "id": "D",
+       "text": "为了家庭的利益"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "民法",
+     "stem": "被宣告死亡的人重新出现，()撤销其死亡宣告。",
+     "options": [
+      {
+       "id": "A",
+       "text": "被宣告死亡的人有权"
+      },
+      {
+       "id": "B",
+       "text": "被宣告死亡的人的利害关系人可以"
+      },
+      {
+       "id": "C",
+       "text": "人民法院应当"
+      },
+      {
+       "id": "D",
+       "text": "经本人或利害关系人申请，人民法院应当"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "民法",
+     "stem": "下列关于自然人的民事行为能力的描述中，()是错误的。",
+     "options": [
+      {
+       "id": "A",
+       "text": "十六周岁以上不满十八周岁的自然人，以自己的劳动收入作为主要生活来源的，视为完全民事行为能力人"
+      },
+      {
+       "id": "B",
+       "text": "十周岁以上的未成年人的一切民事活动并不均由其法定代理人代理"
+      },
+      {
+       "id": "C",
+       "text": "无民事行为能力的监护人是无民事行为能力人的法定代理人"
+      },
+      {
+       "id": "D",
+       "text": "不能完全辨认自己行为的精神病人是无民事行为能力人"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "民法",
+     "stem": "人民法院受理宣告自然人死亡申请后，发出寻找失踪人的公告.因意外事故失踪的公告期为()",
+     "options": [
+      {
+       "id": "A",
+       "text": "2年"
+      },
+      {
+       "id": "B",
+       "text": "1年"
+      },
+      {
+       "id": "C",
+       "text": "6个月"
+      },
+      {
+       "id": "D",
+       "text": "3个月"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "民法",
+     "stem": "自然人下落不明满4年，但其利害关系人只申请宣告失踪的。人民法院应()",
+     "options": [
+      {
+       "id": "A",
+       "text": "不予受理"
+      },
+      {
+       "id": "B",
+       "text": "做出失踪宣告"
+      },
+      {
+       "id": "C",
+       "text": "做出死亡宣告"
+      },
+      {
+       "id": "D",
+       "text": "审查后具体决定作何种宣告"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 21,
+     "type": "single",
+     "subject": "民法",
+     "stem": "当被宣告死亡和自然死亡的时间不一致时，自然死亡前实施的民事法律行为与被宣告死亡引起的法律后果相抵触的，应()",
+     "options": [
+      {
+       "id": "A",
+       "text": "以被宣告死亡所引起的法律后果为准"
+      },
+      {
+       "id": "B",
+       "text": "以自然人实施的民事法律行为为准"
+      },
+      {
+       "id": "C",
+       "text": "视具体情况或者以被宣告死亡所引起的法律后果为准，或者以自然人实施的民事法律行为为准"
+      },
+      {
+       "id": "D",
+       "text": "以多数利害关系人的意见为准"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 21 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "10周岁以上的未成年人进行的民事活动是否与其年龄、智力状况相适应，可以从()等方面加以认定。",
+     "options": [
+      {
+       "id": "A",
+       "text": "行为与本人生活相关联的程度"
+      },
+      {
+       "id": "B",
+       "text": "本人的智力能否理解其行为"
+      },
+      {
+       "id": "C",
+       "text": "能否预见相应的行为后果"
+      },
+      {
+       "id": "D",
+       "text": "标的数额"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": "E.年龄大小",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列自然人中，()为完全民事行为能力人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "18周岁以上的人"
+      },
+      {
+       "id": "B",
+       "text": "无精神病的成年人"
+      },
+      {
+       "id": "C",
+       "text": "16周岁以上有独立财产的人"
+      },
+      {
+       "id": "D",
+       "text": "16周岁以上不满18周岁以自己的劳动收入作为主要生活来源的人"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": "E.15周岁以上有独立财产的人",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列自然人中，()为限制民事行为能力人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "未成年人"
+      },
+      {
+       "id": "B",
+       "text": "精神病人"
+      },
+      {
+       "id": "C",
+       "text": "10周岁以上的未成年人"
+      },
+      {
+       "id": "D",
+       "text": "不能完全辨认自己行为的精神病人"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": "E.完全不能辨认自己行为的精神病人",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "下列自然人中，()为无民事行为能力人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "未成年人"
+      },
+      {
+       "id": "B",
+       "text": "精神病人"
+      },
+      {
+       "id": "C",
+       "text": "不满10周岁的未成年人"
+      },
+      {
+       "id": "D",
+       "text": "不满10周岁的精神病人"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "E.不能辨认自己行为的精神病人",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "对担任精神病人的监护人有争议的，由()在近亲属中指定。",
+     "options": [
+      {
+       "id": "A",
+       "text": "精神病人的所在单位"
+      },
+      {
+       "id": "B",
+       "text": "精神病人住所地居民委员会或村民委员会"
+      },
+      {
+       "id": "C",
+       "text": "人民法院依法"
+      },
+      {
+       "id": "D",
+       "text": "精神病人所在单位和人民法院共同"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "E.精神病人住所地居委会或村委会与人民法院共同",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "可申请人民法院宣告公民死亡的利害关系人包括()",
+     "options": [
+      {
+       "id": "A",
+       "text": "配偶"
+      },
+      {
+       "id": "B",
+       "text": "父母"
+      },
+      {
+       "id": "C",
+       "text": "债权人"
+      },
+      {
+       "id": "D",
+       "text": "债务人"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "E.所在单位",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "监护人的职责包括()",
+     "options": [
+      {
+       "id": "A",
+       "text": "保护被监护人的身体健康"
+      },
+      {
+       "id": "B",
+       "text": "管理和教育被监护人"
+      },
+      {
+       "id": "C",
+       "text": "处理被监护人的财产"
+      },
+      {
+       "id": "D",
+       "text": "代理被监护人进行民事活动"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "E.代理被监护人进行民事诉讼【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 7 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "一、单项选择题",
+   "type": "single",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "民法",
+     "stem": "C2.D3.B4.A5.A",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "民法",
+     "stem": "A7.A8.C9.B10.D11.B12.D13.A14.C",
+     "options": [],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "民法",
+     "stem": "B16.C17.D18.D19.D20.B21.B",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "一、单项选择题 第 15 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "二、多项选择题",
+   "type": "multi",
+   "subject": null,
+   "note": null,
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "ABCDBD3.CD4.CDE5.AB6.ABCD7.ABDE =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年法律职业资格考试时间：客观题9月12日、13日主观题10月18日司法部国家司法考试中心2025年法考主观题考试成绩查询入口：www.moj.gov.cn（已开通） 2025年法考客观题考试成绩将于9月19日公布主观题考试将于2025年10月12日举行司法部2025年法考报名入口已开通（开通时间：客观题6月16日起主观题9月19日起） 2025年法律职业资格考试准考证打印时间及入口（客观题9月3日起主观题10月7日起）查看国家司法考试全部文档 >> 2018年法律职业资格考试《民法》练习题.docx 立即下载Word高清文档，方便收藏和打印（3080字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9043845.html",
+      "anchor": "二、多项选择题 第 1 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

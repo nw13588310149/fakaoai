@@ -4,7 +4,7 @@
  */
 import { DEFAULT_TIERS } from '@fakao/core';
 import type { QuestionType } from '@fakao/core';
-import type { ContentDeck, MindmapNode } from '@fakao/content';
+import type { ContentDeck, Difficulty, MindmapNode } from '@fakao/content';
 
 export const INGEST_LIMITS = {
   /** 一次导入的资料最多多少字 */
@@ -36,6 +36,8 @@ export interface GeneratedQuestion {
   type: QuestionType;
   stem: string;
   options: GeneratedOption[];
+  /** 审稿对照真题打的难度；没打就不写，界面上改用估算 */
+  difficulty?: Difficulty;
 }
 /** 一个考点生成并检查完以后的结果 */
 export interface GeneratedKp {
@@ -84,6 +86,7 @@ export function assembleDeck(title: string, items: readonly GeneratedKp[], now: 
         primaryKpId: kp.id,
         stem: q.stem,
         options: q.options.map((o, n) => ({ id: LETTERS[n] ?? String(n + 1), text: o.text, correct: o.correct, kpId: kp.id, nodeId: o.nodeId, why: o.why })),
+        ...(q.difficulty ? { difficulty: q.difficulty } : {}),
         review: { status: 'pending' as const, aiGenerated: true },
       })),
     ),

@@ -1,0 +1,749 @@
+{
+ "id": "wuyou-9332125",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2019司法考试练习试题2",
+ "year": 2019,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 22,
+ "usableCount": 20,
+ "incompleteCount": 2,
+ "fetchedAt": "2026-12-09T20:01:53.750Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9332125.html",
+  "site": "www.51test.net",
+  "title": "2019司法考试练习试题2",
+  "fetchedAt": "2026-12-09T20:01:53.750Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": null,
+   "note": "2019司法考试练习试题2 首页 > 司法考试 > 模拟试题 > 2019司法考试练习试题2 2019司法考试练习试题2 时间：2019-03-14 12:28:00 [字体： 小 中 大 ] 【# 国家司法考试 #】生命不是一篇“文摘”，不接受平淡，只收藏精彩。对于司法考试而言，每天进步一点点，基础扎实一点点， ® 无忧考网 为您提供了“2019司法考试练习试题2”，欢迎阅读参考！更多相关讯息请关注 ® 无忧考网 ！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": null,
+     "stem": "下列有关古罗马《国法大全》的说法哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "《国法大全》包括《查士丁尼法典》、《法学阶梯》、《法学汇编》、《查士丁尼新律》"
+      },
+      {
+       "id": "B",
+       "text": "《国法大全》是由乌尔比安主持编纂的"
+      },
+      {
+       "id": "C",
+       "text": "《国法大全》的问世，标志着罗马法达到了最发达、最完备的阶段"
+      },
+      {
+       "id": "D",
+       "text": "12世纪意大利注释法学派将《国法大全》的研究变成一门科学，为罗马法复兴作出了开创性的贡献"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": null,
+     "stem": "某县审计局4月20日开会决定对该县国有企业A进行审计，22日该审计局的一名审计人员先期到达A企业进行审计，审计过程中发现A企业与该县另一企业B之间的一笔购销木材合同存在疑点，遂决定到B企业进行调查。4月29日，该审计局的两名审计人员来到B企业，并向B企业的负责人口头说明了自己的身份，要求其提供与A企业木材购销合同的相关情况。该审计局的上述审计活动中，哪些不符合关于审计程序的法律规定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "实施审计前未组成审计组"
+      },
+      {
+       "id": "B",
+       "text": "实施审计前未向被审计单位的上级主管部门通报情况"
+      },
+      {
+       "id": "C",
+       "text": "实施审计3日前未向被审计单位送达审计通知书"
+      },
+      {
+       "id": "D",
+       "text": "审计人员进行调查时，未出示审计人员的工作证件和审计通知书副本"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "知识产权法",
+     "stem": "甲从国外低价购得一项未获当地政府批准销售的专利产品\"近视治疗仪\"。甲将产品样品和技术资料提交给我国X市卫生局指定的医疗产品检验机构。该机构未作任何检验，按照甲书写的文稿出具了该产品的检验合格报告。随后，该市退休医师协会的秘书长乙又以该协会的名义出具了该产品的质量保证书。该产品投入市场后，连续造成多起青少年因使用该产品致眼睛严重受损的事件。现除要求追究甲的刑事责任外，受害者还可以采用哪些民事补救方法?",
+     "options": [
+      {
+       "id": "A",
+       "text": "要求甲承担损害赔偿责任"
+      },
+      {
+       "id": "B",
+       "text": "要求该卫生局承担连带赔偿责任"
+      },
+      {
+       "id": "C",
+       "text": "要求该检验机构承担连带赔偿责任"
+      },
+      {
+       "id": "D",
+       "text": "要求该退休医师协会承担连带赔偿责任"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "根据《银行业监督管理法》的规定，银行业金融机构违反审慎经营规则且逾期未改正的，国务院银行业监督管理机构可以对其采取下列哪些措施?",
+     "options": [
+      {
+       "id": "A",
+       "text": "限制资产转让"
+      },
+      {
+       "id": "B",
+       "text": "限制分配红利"
+      },
+      {
+       "id": "C",
+       "text": "责令暂停部分业务"
+      },
+      {
+       "id": "D",
+       "text": "促成机构重组"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "经济法",
+     "stem": "某商业银行发放的下列贷款，哪些应计入不良贷款?",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲公司的一笔流动资金贷款于本周到期，现银行同意其延展还款期1个月"
+      },
+      {
+       "id": "B",
+       "text": "乙公司的一笔房地产项目贷款于2005年6月到期，2004年7月该项目因资金短缺而停建"
+      },
+      {
+       "id": "C",
+       "text": "丙公司的一笔委托贷款于2005年9月到期，2004年7月该公司已进入破产清算程序"
+      },
+      {
+       "id": "D",
+       "text": "丁公司的一笔拖欠多年的固定资产贷款，现已按规定以呆账准备金予以冲销"
+      }
+     ],
+     "answer": "BC",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "商法",
+     "stem": "下列哪些属于法律禁止的证券交易行为?",
+     "options": [
+      {
+       "id": "A",
+       "text": "发行人在公司成立之日起3年内转让其所持股票"
+      },
+      {
+       "id": "B",
+       "text": "公司董事、经理、监事在任职期间转让本公司股票"
+      },
+      {
+       "id": "C",
+       "text": "为股票发行出具审计报告的专业人员在该股票承销期内买卖该种股票"
+      },
+      {
+       "id": "D",
+       "text": "为上市公司出具法律意见书的律师在该文件公开后5日内买卖该公司股票"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "甲公司与银行签订借款合同，约定甲公司以自有的流光大厦作为抵押，贷款8000万元。双方办理抵押手续后，银行发放了贷款。现甲公司在流光大厦的土地上新建一幢溢彩楼。有关本案中房地产抵押借款合同的下列说法哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲公司不履行债务时，银行有权将流光大厦单独拍卖，并由所得价款优先受偿"
+      },
+      {
+       "id": "B",
+       "text": "甲公司在流光大厦的土地上新建的溢彩楼不是抵押财产"
+      },
+      {
+       "id": "C",
+       "text": "甲公司不按期还款时，银行可以将流光大厦和溢彩楼一同拍卖，但只能由流光大厦拍卖所得的价款优先受偿"
+      },
+      {
+       "id": "D",
+       "text": "溢彩楼是在建工程，依照法律规定，不得设置抵押，也不得拍卖转让"
+      }
+     ],
+     "answer": "BC",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "甲国白鹭公司与乙国黑鹰公司签订了一项进口化工废料到甲国的合同。该化工废料是被《控制危险废物越境转移及其处置的巴塞尔公约》列为附件中的危险废物，现位于乙国境内。甲乙两国都是公约的缔约国。根据相关的国际法规则，下列判断哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "乙国政府或黑鹰公司应将拟出口废料事项通知甲国政府，并得到甲国政府的书面准许，才能出口"
+      },
+      {
+       "id": "B",
+       "text": "甲国政府必须证实黑鹰公司和白鹭公司对该废料已作出无害环境的处置安排，包括详尽的处置办法和相关合同，才有准许进口"
+      },
+      {
+       "id": "C",
+       "text": "该种废料如果进行越境转移，必须有相关的保险或担保"
+      },
+      {
+       "id": "D",
+       "text": "如果甲国退出了《巴塞尔公约》，这种废料就不得再由乙国向甲国出口"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "国际法",
+     "stem": "甲国船东的货轮\"欢乐号\"(在乙国注册)在丙国港口停泊期间，非丙国籍船员詹某和卡某在船舱内因口角引发斗殴。根据国际法相关规则和实践，下列判断哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "丙国通常根据詹某或卡某的请求，对该事件进行管辖"
+      },
+      {
+       "id": "B",
+       "text": "丙国通常根据该船船长的请求，对该事件进行管辖"
+      },
+      {
+       "id": "C",
+       "text": "丙国通常根据甲国驻丙国领事的请求，对该事件进行管辖"
+      },
+      {
+       "id": "D",
+       "text": "丙国通常根据乙国驻丙国领事的请求，对该事件进行管辖"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "国际私法",
+     "stem": "根据我国的司法解释，我国法院在依法应适用外国法律时，如果该外国的不同地区实施不同的法律，应如何确定准据法?",
+     "options": [
+      {
+       "id": "A",
+       "text": "依据该国的区际冲突规则确定准据法"
+      },
+      {
+       "id": "B",
+       "text": "可以直接选择适用该国任一地区的实体法"
+      },
+      {
+       "id": "C",
+       "text": "在无法根据该国的区际冲突规则确定时，依据最密切联系原则确定准据法"
+      },
+      {
+       "id": "D",
+       "text": "依当事人的住所地确定准据法"
+      }
+     ],
+     "answer": "AC",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "multi",
+     "subject": "商法",
+     "stem": "根据我国《海商法》关于船舶物权问题的规定，下列表述哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "船舶抵押权适用抵押地法律"
+      },
+      {
+       "id": "B",
+       "text": "船舶优先权适用受理案件的法院所在地法律"
+      },
+      {
+       "id": "C",
+       "text": "船舶所有权的取得、转让和消灭适用行为地法律"
+      },
+      {
+       "id": "D",
+       "text": "船舶在光船租赁期间设立船舶抵押权的，适用原船舶登记国法律"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "multi",
+     "subject": "国际法",
+     "stem": "某外国法院依照该国与我国缔结或共同参加的国际条约的规定提出司法协助请求，我国法院应该依照什么程序提供司法协助?",
+     "options": [
+      {
+       "id": "A",
+       "text": "依照国际惯例进行"
+      },
+      {
+       "id": "B",
+       "text": "依照我国法律规定的程序进行"
+      },
+      {
+       "id": "C",
+       "text": "依照该外国法律规定的程序进行，但该程序不得违反我国的公共秩序"
+      },
+      {
+       "id": "D",
+       "text": "在一定条件下，也可依照外国法院请求的特殊方式进行"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "multi",
+     "subject": "国际经济法",
+     "stem": "中国山东某公司于2003年6月14日收到甲国某公司来电称：\"×××设备3560台，每台270美元CIF青岛，7月甲国×××港装船，不可撤销即期信用证支付，2003年6月22日前复到有效。\"中国山东公司于2003年6月17日复电：\"若单价为240美元CIF青岛，可接受3560台×××设备;如有争议在中国国际经济贸易仲裁委员会仲裁。\"甲国公司于2003年6月18日回电称仲裁条款可以接受，但价格不能减少。此时，该机器价格上涨，中方又于2003年6月21日复电：\"接受你14日发盘，信用证已经由中国银行福建分行开出。\"但甲国公司未予答复并将货物转卖他人。关于该案，依1980年《联合国国际货物销售合同公约》的规定，下列选项哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲国公司要约中所采用的是在甲国完成交货的贸易术语"
+      },
+      {
+       "id": "B",
+       "text": "甲国公司将货物转卖他人的行为是违约行为"
+      },
+      {
+       "id": "C",
+       "text": "中国山东公司于2003年6月17日的复电属于反要约"
+      },
+      {
+       "id": "D",
+       "text": "甲国公司于2003年6月18日回电是在要约有效期内发出，属有效承诺"
+      }
+     ],
+     "answer": "AC",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "multi",
+     "subject": null,
+     "stem": "依据我国2004年修订的《中华人民共和国对外贸易法》的规定，关于货物的进出口管理，下列选项哪些是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "对自由进出口的货物无需办理任何手续"
+      },
+      {
+       "id": "B",
+       "text": "全部自由进出口的货物均应实行进出口自动许可"
+      },
+      {
+       "id": "C",
+       "text": "实行自动许可的进出口货物，国务院对外贸易主管部门有权决定是否许可"
+      },
+      {
+       "id": "D",
+       "text": "自动许可的进出口货物未办理自动许可手续的，海关不予放行"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "multi",
+     "subject": null,
+     "stem": "依《海牙规则》规定，下列哪些货损承运人可以免责?",
+     "options": [
+      {
+       "id": "A",
+       "text": "船舶在开航前和开航时不具有适航性引起的货损"
+      },
+      {
+       "id": "B",
+       "text": "船长和船员在驾驶或管理船舶中的疏忽引起的货损"
+      },
+      {
+       "id": "C",
+       "text": "未谨慎积载引起的货损"
+      },
+      {
+       "id": "D",
+       "text": "包装不当引起的货损"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "中国太宏公司与法国莱昂公司签订了出口1000吨水果的合同，价格术语为CFR里昂，规定货物可以有6%的溢短装，付款方式为银行托收，付款交单(D/P)。卖方实际装船995吨，船长签发了清洁提单。货到目的港后经法国莱昂公司验收后发现水果总重短少8%，且水果的质量也与合同规定不符。法国公司拒绝付款提货，并要求减价。后来水果全部腐烂。关于本案，依国际商会《托收统一规则》，下列选项哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "当法国莱昂公司拒绝付款赎单时，代收行应当主动提货以减少损失"
+      },
+      {
+       "id": "B",
+       "text": "当法国莱昂公司拒付时，代收行应当主动制作拒绝证书，以便收款人追索"
+      },
+      {
+       "id": "C",
+       "text": "如损失是因代收行没有执行托收行的指示造成的，托收行无须向委托人承担责任"
+      },
+      {
+       "id": "D",
+       "text": "本案采用的是跟单托收的付款方式"
+      }
+     ],
+     "answer": "CD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "multi",
+     "subject": "民法",
+     "stem": "甲乙两国均为《多边投资担保机构公约》和《解决国家与他国国民之间投资争端的公约》的缔约国。A公司是甲国投资者在乙国依乙国法设立的一家外商独资企业。乙国政府对A公司采取了征收措施。根据前述两公约，下列说法哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "遵循一定的程序，A公司有资格事先向多边投资担保机构申请投保征收或类似措施险"
+      },
+      {
+       "id": "B",
+       "text": "如甲国投资者、A公司和乙国政府同意，A公司可以请求\"解决投资争端的国际中心\"解决该争端"
+      },
+      {
+       "id": "C",
+       "text": "甲国投资者本人不可以请求\"解决投资争端的国际中心\"解决该争端"
+      },
+      {
+       "id": "D",
+       "text": "多边投资担保机构在向投保人赔付后，可以向甲国政府代位求偿"
+      }
+     ],
+     "answer": "AB",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "multi",
+     "subject": null,
+     "stem": "下列哪些情形违反了有关规范法官与律师相互关系的规定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "律师陈某在接案时称该案主办法官是其大学同学"
+      },
+      {
+       "id": "B",
+       "text": "法官王某让被告去找律师田某咨询"
+      },
+      {
+       "id": "C",
+       "text": "某律师事务所邀请法官杨某参加该所庆典"
+      },
+      {
+       "id": "D",
+       "text": "某律师事务所邀请某法院审判庭全体人员外出旅游"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "multi",
+     "subject": null,
+     "stem": "下列哪些行为违反了律师执业行为规范?",
+     "options": [
+      {
+       "id": "A",
+       "text": "律师申某主动向当事人出具意见，论证一审判决错误应予改判"
+      },
+      {
+       "id": "B",
+       "text": "律师潘某向多个法院的院长、庭长写信，承诺介绍案件将提供中介费"
+      },
+      {
+       "id": "C",
+       "text": "律师刘某明知当事人提供的证据是编造的，仍向法院提交"
+      },
+      {
+       "id": "D",
+       "text": "律师韩某的名片上印有\"某法院经济庭前庭长\""
+      }
+     ],
+     "answer": "BCD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "multi",
+     "subject": "刑法",
+     "stem": "检察官徐某因泄露国家秘密构成犯罪而被追诉。下列关于徐某纪律责任的说法哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "无论徐某主观上是否出于故意，只要被判处3年以上有期徒刑，即应予开除"
+      },
+      {
+       "id": "B",
+       "text": "如果徐某主观上出于故意，被判处3年以下有期徒刑或者判处管制拘役，即应予开除"
+      },
+      {
+       "id": "C",
+       "text": "如果徐某主观上出于过失，被判处3年以下有期徒刑宣告缓刑，不一定予以开除"
+      },
+      {
+       "id": "D",
+       "text": "如果徐某被依法免于刑事处罚，应予降级或撤职处分"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": "答案附录",
+     "analysis": "【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": null,
+     "stem": "ACD2.ACD3.ACD4.ABC5.BC6.ABCD7.BC8.ABCD9.BD10.AC",
+     "options": [],
+     "answer": "ACD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "multi",
+     "subject": null,
+     "stem": "BD12.BD13.AC14.ABC15.BD16.CD17.AB18.ABD19.BCD20.ABCD =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 司法部国家司法考试中心2025年法考主观题考试成绩查询入口：www.moj.gov.cn（已开通） 2025年天津市司法局国家统一法律职业资格考试天津考区公告 2025年河北省司法厅国家统一法律职业资格考试通告 2025年山西省司法厅国家统一法律职业资格考试公告 2025年内蒙古自治区司法厅国家统一法律职业资格考试公告查看国家司法考试全部文档 >> 2019司法考试练习试题2.docx 立即下载Word高清文档，方便收藏和打印（4509字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "options": [],
+     "answer": "BD",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9332125.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

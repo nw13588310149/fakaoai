@@ -45,10 +45,18 @@ export interface ContentSource {
   excerpt?: string;
 }
 
-/** 一道题的出处。recall = 考生回忆版真题：官方不公布真题，题干和选项可能和原卷有出入，界面要标出来 */
+/** 一道题的出处。recall = 考生回忆版真题（官方不公布真题，题干和选项可能和原卷有出入）；mock = 机构模拟题 */
 export interface QuestionOrigin {
-  kind: 'recall';
+  kind: 'recall' | 'mock';
   year: number;
+  /** 模拟题：哪家机构出的，例如「厚大」。recall 不填 */
+  institution?: string;
+  /** 模拟题：哪一套，例如「2026 万人模考 第四期 卷二」。界面要显示它，用户才知道出处 */
+  series?: string;
+  /** 模拟题：原始页面。出处要能点回去核对 */
+  url?: string;
+  /** 答案是谁给的：机构模拟题的答案不是司法部答案 */
+  answerBy?: 'institution' | 'official';
 }
 
 export interface ContentKp extends KnowledgePoint {
@@ -70,11 +78,16 @@ export interface ContentOption extends Option {
   why: string;
 }
 
+/** 难度，以法考客观题真题为准：1 比真题简单 / 2 和真题相当 / 3 比一般真题难 */
+export type Difficulty = 1 | 2 | 3;
+
 export interface ContentQuestion extends Omit<Question, 'options' | 'aiGenerated'> {
   stem: string;
   options: ContentOption[];
   /** 不写 = 自己出的题（或者 AI 按资料出的题） */
   origin?: QuestionOrigin;
+  /** 有人（或审稿的模型）标过的难度；不写时界面按题型和题干估算，并注明是估算 */
+  difficulty?: Difficulty;
   review: Review;
 }
 

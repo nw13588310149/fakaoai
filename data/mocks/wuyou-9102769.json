@@ -1,0 +1,1089 @@
+{
+ "id": "wuyou-9102769",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018国家司法考试《行政诉讼》练习题（1）",
+ "year": 2018,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 31,
+ "usableCount": 31,
+ "incompleteCount": 0,
+ "fetchedAt": "2026-12-09T20:02:34.824Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9102769.html",
+  "site": "www.51test.net",
+  "title": "2018国家司法考试《行政诉讼》练习题（1）",
+  "fetchedAt": "2026-12-09T20:02:34.824Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "行政法与行政诉讼法",
+   "note": "2018国家司法考试《行政诉讼》练习题（1） 首页 > 司法考试 > 模拟试题 > 2018国家司法考试《行政诉讼》练习题（1） 2018国家司法考试《行政诉讼》练习题（1） 时间：2018-09-19 11:00:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无忧 考网整理了2018国家司法考试《行政诉讼》练习题（1），希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "某县政府所属林业局在某林区设立木材检查站，对过往木材进行检查，并委托其行使处罚权，木材检查站应当以谁的名义行使处罚权?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "县林业局"
+      },
+      {
+       "id": "B",
+       "text": "林业木材检查站"
+      },
+      {
+       "id": "C",
+       "text": "县人民政府"
+      },
+      {
+       "id": "D",
+       "text": "县政府法制办"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "派出机关是由地方行政机关设立的派出组织。我国可以设立派出机关的地方人民政府主要有：()",
+     "options": [
+      {
+       "id": "A",
+       "text": "省级政府"
+      },
+      {
+       "id": "B",
+       "text": "县级人民政府"
+      },
+      {
+       "id": "C",
+       "text": "县级以上人民政府论坛"
+      },
+      {
+       "id": "D",
+       "text": "国务院部门"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "邓某经某村同意在该村地界建房作经营场地。后某区土地管理局、某乡政府等有关人员在现场指出，此建筑未办理土地使用手续和建房许可证，属违章建筑，应予以拆除。市城管监察大队某区中队未向邓某下达任何处理决定，即带民工10余人将房拆除。邓某欲起诉，应以何行政主体为被告?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "某市城管监察大队"
+      },
+      {
+       "id": "B",
+       "text": "某市城管监察大队某区中队"
+      },
+      {
+       "id": "C",
+       "text": "某区土地管理局"
+      },
+      {
+       "id": "D",
+       "text": "某乡政府"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列各项中不属于国家行政机关的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "市消费者协会"
+      },
+      {
+       "id": "B",
+       "text": "民政部"
+      },
+      {
+       "id": "C",
+       "text": "北京市税务局"
+      },
+      {
+       "id": "D",
+       "text": "县级人民政府"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列选项中，哪一个不属于地方人民政府的派出机关?",
+     "options": [
+      {
+       "id": "A",
+       "text": "区公所"
+      },
+      {
+       "id": "B",
+       "text": "街道办事处"
+      },
+      {
+       "id": "C",
+       "text": "行政公署"
+      },
+      {
+       "id": "D",
+       "text": "派出所"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "受行政机关委托的组织实施行政处罚的法律后果由以下哪个机关承担?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "受委托组织"
+      },
+      {
+       "id": "B",
+       "text": "委托行政机关"
+      },
+      {
+       "id": "C",
+       "text": "委托行政机关的上一级行政机关"
+      },
+      {
+       "id": "D",
+       "text": "行政复议机关"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "在我国，国家公务员是指哪些人员()",
+     "options": [
+      {
+       "id": "A",
+       "text": "指包括工勤人员在内的各级行政机关的工作人员"
+      },
+      {
+       "id": "B",
+       "text": "指各级政府中担任国家公职的人员"
+      },
+      {
+       "id": "C",
+       "text": "指各级行政机关中担任国家公职的人员"
+      },
+      {
+       "id": "D",
+       "text": "指各级政府机关中工作的全部人员"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列哪些不是监察机关应当履行的职责?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "检查国家行政机关在遵守和执行法律、法规和人民政府的决定、命令中的问题"
+      },
+      {
+       "id": "B",
+       "text": "受理对国家行政机关、国家公务员和国家行政机关任命的其他人员违反行政纪律行为的控告、检举"
+      },
+      {
+       "id": "C",
+       "text": "调查处理国家行政机关、国家公务员和国家行政机关任命的其他人员违反行政纪律的行为他人员违法犯罪的案件"
+      },
+      {
+       "id": "D",
+       "text": "受理对行政行为的复议审核"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "以下各项中，不属于公务员的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "国务院总理"
+      },
+      {
+       "id": "B",
+       "text": "北京市东城区公安局局长"
+      },
+      {
+       "id": "C",
+       "text": "桂林市工商局局长"
+      },
+      {
+       "id": "D",
+       "text": "广州市消费者协会会长"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "选项所列的哪些组织不享有行政主体资格?",
+     "options": [
+      {
+       "id": "A",
+       "text": "接受乡政府委托从事计划生育管理工作的村委会"
+      },
+      {
+       "id": "B",
+       "text": "税务局稽查大队"
+      },
+      {
+       "id": "C",
+       "text": "国家工商行政管理局商标评审委员会"
+      },
+      {
+       "id": "D",
+       "text": "市政府行政复议办公室"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "甲村对某县人民政府将一土地所有权确认给乙村的决定不服，向法院提起行政诉讼。法院为核实证据，决定对现场进行勘察。请问下列哪种说法正确?",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院进行现场勘察应依当事人申请进行"
+      },
+      {
+       "id": "B",
+       "text": "人民法院勘察现场应当制作勘验笔录"
+      },
+      {
+       "id": "C",
+       "text": "人民法院勘察现场必须绘制现场图"
+      },
+      {
+       "id": "D",
+       "text": "当事人对勘验结论不能提出异议"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "某环保局对甲厂作出罚款1万元的决定，后因甲厂逾期不缴纳罚款，又对甲厂每日加处300元罚款。请问下列哪种说法正确?",
+     "options": [
+      {
+       "id": "A",
+       "text": "1万元罚款和300罚款均属于行政处罚"
+      },
+      {
+       "id": "B",
+       "text": "某环保局对甲厂加处300元罚款属违法行为"
+      },
+      {
+       "id": "C",
+       "text": "某环保局对甲厂的1万元罚款属违法行为"
+      },
+      {
+       "id": "D",
+       "text": "300元罚款属于执行罚"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "某海关对李某作出罚款的行政处罚决定，李某以海关违法为由向海事法院提起行政诉讼，该海事法院应如何处理?",
+     "options": [
+      {
+       "id": "A",
+       "text": "予以受理;"
+      },
+      {
+       "id": "B",
+       "text": "不予受理;"
+      },
+      {
+       "id": "C",
+       "text": "告知李某先申请复议再到本院起诉;"
+      },
+      {
+       "id": "D",
+       "text": "先受理，待立案后再审查决定是否受理"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "某个体工商户不服税务局对其罚款5000元的处罚决定，提起行政诉讼，法院经审查以税务局的处罚决定主要证据不足为由判决撤销处罚决定。下列哪种说法正确?",
+     "options": [
+      {
+       "id": "A",
+       "text": "税务局不得对某个体工商户再作出行政处罚"
+      },
+      {
+       "id": "B",
+       "text": "税务局不得再对某个体工商户作出罚款5000元的决定，但可以作出其他行政处罚"
+      },
+      {
+       "id": "C",
+       "text": "税务局可以以不同的理由和事实重新对某个体工商户作出罚款5000元的处罚决定"
+      },
+      {
+       "id": "D",
+       "text": "税务局可以以原处罚理由及主要事实维持原处罚决定"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "s市A区个体运输户秦某某拖欠养路费2万元，市交通局(设在B区)作出决定令秦某某补交所拖欠的养路费2万元，并处以罚款4万元。秦某某逾期既不履行义务也未向人民法院起诉。市交通局拟向法院申请强制执行，它应向哪一法院申请强制执行?",
+     "options": [
+      {
+       "id": "A",
+       "text": "A区人民法院"
+      },
+      {
+       "id": "B",
+       "text": "B区人民法院"
+      },
+      {
+       "id": "C",
+       "text": "A区或B区人民法院皆可"
+      },
+      {
+       "id": "D",
+       "text": "市交通局根据便利选择最恰当的法院"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "程序正当是当代行政法的主要原则之一，它不包括以下原则()",
+     "options": [
+      {
+       "id": "A",
+       "text": "行政公开原则"
+      },
+      {
+       "id": "B",
+       "text": "信赖利益保护原则"
+      },
+      {
+       "id": "C",
+       "text": "回避原则"
+      },
+      {
+       "id": "D",
+       "text": "公众参与原则"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "我国行政诉讼的一个突出特点是人民法院依法审查具体行政行为的()",
+     "options": [
+      {
+       "id": "A",
+       "text": "合法性"
+      },
+      {
+       "id": "B",
+       "text": "合理性"
+      },
+      {
+       "id": "C",
+       "text": "合法性与合理性"
+      },
+      {
+       "id": "D",
+       "text": "适当性"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "1995年6月1日，李某因打架斗殴而被公安机关予以500元罚款和7天拘留，李某不服，释放后申请复议，但是复议决定维持原具体行政行为，李某于是到法院提起行政诉讼，一审判决依旧维持，李某说：我就不信这个邪，还没有说理的地方了!于是向上级法院上诉。则下列说法正确的是()。(1)李某申请复议的最晚时间是释放后2个月。(2)李某一审起诉应当在收到复议决定书15天内提出。(3)一审人民法院应当在立案起3日内将起诉状副本发送被告，被告应当在10日之内提出答辩状，法院应当在收到答辩状之日起3日内将答辩状副本发送原告。(4)李某应当在判决书送达之日起15日内提起上诉。(5)上级法院应当在收到李某上诉状2个月内作出判决。(6)李某若申请再审，应当在判决发生法律效力后1年内提出。",
+     "options": [
+      {
+       "id": "A",
+       "text": "(1)(2)(4)"
+      },
+      {
+       "id": "B",
+       "text": "(2)(4)(5)"
+      },
+      {
+       "id": "C",
+       "text": "(3)(4)(5)"
+      },
+      {
+       "id": "D",
+       "text": "(3)(5)(6)"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "北京市某县某村承包户李某于1998年承包了本村三亩水面，投资10余万元养鱼，头几年仅能收回投资，后来积累了经验，渐渐的发了大财，同村村民陈某眼红李某的鱼塘，于是找到在县政府工作的姐夫借口该鱼塘影响邻地灌溉设法收回了鱼塘的承包权，然后将承包权转归陈某，李某不服，向市政府提起行政复议。下列说法正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "若李某对市政府的复议决定不服，可以向法院提起行政诉讼"
+      },
+      {
+       "id": "B",
+       "text": "若李某对市政府的复议决定不服，不能向法院提起行政诉讼"
+      },
+      {
+       "id": "C",
+       "text": "李某对该具体行政行为，可以选择向市政府提起行政复议或者向法院提起行政复议"
+      },
+      {
+       "id": "D",
+       "text": "若李某对市政府的复议决定不服，可以向法院提起行政诉讼，但是应当向市中级人民法院起诉"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "行政赔偿诉讼与行政诉讼的最在区别是什么?",
+     "options": [
+      {
+       "id": "A",
+       "text": "复议前置"
+      },
+      {
+       "id": "B",
+       "text": "反诉"
+      },
+      {
+       "id": "C",
+       "text": "合议制"
+      },
+      {
+       "id": "D",
+       "text": "调解"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 21,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "有关行政赔偿诉讼的性质，下列表述哪一项是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "民事诉讼"
+      },
+      {
+       "id": "B",
+       "text": "行政附带民事诉讼"
+      },
+      {
+       "id": "C",
+       "text": "一种独立的特殊诉讼形式"
+      },
+      {
+       "id": "D",
+       "text": "一种新的民事诉讼"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 21 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 22,
+     "type": "single",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列哪一项是对行政诉讼和刑事诉讼之间关系的错误表述?",
+     "options": [
+      {
+       "id": "A",
+       "text": "移送关系，即人民法院在审理行政案件中发现本案涉及追究刑事责任的，应当将有关案件材料移交公安司法机关处理"
+      },
+      {
+       "id": "B",
+       "text": "先后关系，人民法院在审理案件中发现涉及犯罪事实与本案事实具有法律上的关联性，应当裁定中止行政诉讼，将有关案件材料移交公安司法机关"
+      },
+      {
+       "id": "C",
+       "text": "排斥关系，行政诉讼和刑事诉讼可能发生冲突的，原则上不同时进行，当事人也不得同时提起"
+      },
+      {
+       "id": "D",
+       "text": "补充关系，行政诉讼是刑事诉讼的补充"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 22 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 23,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列哪些活动形成的关系属于行政法律关系?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "公安局给所属干警纪律处分"
+      },
+      {
+       "id": "B",
+       "text": "县税务局干部上街宣传税法"
+      },
+      {
+       "id": "C",
+       "text": "财政局取消不合法的收费项目"
+      },
+      {
+       "id": "D",
+       "text": "人民法院审查工商局处罚决定"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 23 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 24,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "行政法所规范的行政具有特定的含义，下列选项中哪些是关于行政法所规范的行政的正确说法?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "行政法所规范的行政是指事业单位的组织管理活动"
+      },
+      {
+       "id": "B",
+       "text": "行政法所规范的行政是指公共行政"
+      },
+      {
+       "id": "C",
+       "text": "行政法所规范的行政是指所有由行政机关所实施的活动"
+      },
+      {
+       "id": "D",
+       "text": "行政法上的行政以形式意义的行政为主，以实质意义的行政为补充"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 24 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 25,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "我国行政法支配的公共行政主要是指国家行政，国家行政的主要特征是什么?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "具有国家职权性，可以使用国家强制力实现它的意志"
+      },
+      {
+       "id": "B",
+       "text": "具有执行性，即行政机关对我国国家权力机关各级人民代表大会的从属性"
+      },
+      {
+       "id": "C",
+       "text": "具有公共性，国家设置和实施行政职权的目的，是为了取得、发展和维护国家和社会公共利益"
+      },
+      {
+       "id": "D",
+       "text": "在行政行为方式上具有积极、直接性"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 25 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 26,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "行政法律规范的特征有哪些?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "缺乏统一完备的实体法法典"
+      },
+      {
+       "id": "B",
+       "text": "具有统一完备的实体法法典"
+      },
+      {
+       "id": "C",
+       "text": "行政职权职责的统一性"
+      },
+      {
+       "id": "D",
+       "text": "行政法律规范立、改、废的经常性"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 26 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 27,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "国际条约和协定作为行政法的法律渊源之一，下列哪些选项表述正确()",
+     "options": [
+      {
+       "id": "A",
+       "text": "国际条约和国际协定如果规定了中国行政机关的权利义务，可以直接适用"
+      },
+      {
+       "id": "B",
+       "text": "国际条约和国际协定如果规定了中国行政机关的权利义务，是否可以直接适用，需要根据实际内容进行确定"
+      },
+      {
+       "id": "C",
+       "text": "根据中国加入世界贸易组织文件的相关规定，wto协定和中国入世文件关于我国行政机关和其他有关机构权利义务的规定，应当转化为中国的国内立法后才能作为行政法的法律渊源予以适用"
+      },
+      {
+       "id": "D",
+       "text": "wto中有关行政机关的权利义务，我国行政机关和相关机构可以直接运用"
+      }
+     ],
+     "answer": "BC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 27 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 28,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列哪些不属于我国行政法的渊源?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "国际条约"
+      },
+      {
+       "id": "B",
+       "text": "人民法院的行政判例"
+      },
+      {
+       "id": "C",
+       "text": "人民法院关于行政诉讼证据若干问题的规定"
+      },
+      {
+       "id": "D",
+       "text": "行政法基本原则"
+      }
+     ],
+     "answer": "BD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 28 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 29,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "下列表述哪些是合法行政原则的内在涵义?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "行政活动必须遵守现行有效的法律"
+      },
+      {
+       "id": "B",
+       "text": "行政活动必须依照法律实行"
+      },
+      {
+       "id": "C",
+       "text": "行政机关采取措施必须有立法性规定的明确授权"
+      },
+      {
+       "id": "D",
+       "text": "行政行为必须符合公正原则"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 29 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 30,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "合理行政原则包含的涵义很广泛，下列表述哪些是行政合理性原则的内在涵义?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "行政行为必须具有合理的动机"
+      },
+      {
+       "id": "B",
+       "text": "行政行为必须考虑相关的因素"
+      },
+      {
+       "id": "C",
+       "text": "行政行为必须符合法律的目的、精神行政行为必须符合公正法则"
+      },
+      {
+       "id": "D",
+       "text": "行政行为必须符合公平原则"
+      }
+     ],
+     "answer": "AB",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 30 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 31,
+     "type": "multi",
+     "subject": "行政法与行政诉讼法",
+     "stem": "程序正当原则包含了下列哪些内容?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "保护公民信赖利益原则"
+      },
+      {
+       "id": "B",
+       "text": "行政公开原则"
+      },
+      {
+       "id": "C",
+       "text": "公众参与原则"
+      },
+      {
+       "id": "D",
+       "text": "回避原则"
+      }
+     ],
+     "answer": "BCD",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年国家统一法律职业资格考试将于6月15日起报名 2026年国家统一法律职业资格考试公告（9月12日、13日和10月18日举行考试） 2026年国家统一法律职业资格考试公告相关政策规定问答 2026年国家统一法律职业资格考试大纲将于近日出版发行！ 2025年国家统一法律职业资格主观题考试合格分数线公布查看国家司法考试全部文档 >> 2018国家司法考试《行政诉讼》练习题（.docx 立即下载Word高清文档，方便收藏和打印（4883字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9102769.html",
+      "anchor": "（未分小节） 第 31 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

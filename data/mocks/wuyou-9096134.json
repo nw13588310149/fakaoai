@@ -1,0 +1,643 @@
+{
+ "id": "wuyou-9096134",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "司法考试刑法学模拟试题 20 题",
+ "year": 2020,
+ "paper": "一",
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 20,
+ "usableCount": 11,
+ "incompleteCount": 9,
+ "fetchedAt": "2026-12-09T19:58:04.762Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9096134.html",
+  "site": "www.51test.net",
+  "title": "2018法律职业资格考试《卷一》模拟试题（1）",
+  "fetchedAt": "2026-12-09T19:58:04.762Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": null,
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "刑法",
+   "note": "2018法律职业资格考试《卷一》模拟试题（1） 首页 > 司法考试 > 模拟试题 > 2018法律职业资格考试《卷一》模拟试题（1） 2018法律职业资格考试《卷一》模拟试题（1） 时间：2018-09-14 10:55:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无 忧考网整理了2018法律职业资格考试《卷一》模拟试题（1），希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "刑法学是研究()的科学。",
+     "options": [
+      {
+       "id": "A",
+       "text": "刑事法律"
+      },
+      {
+       "id": "B",
+       "text": "刑法"
+      },
+      {
+       "id": "C",
+       "text": "犯罪"
+      },
+      {
+       "id": "D",
+       "text": "刑法及其所规定的犯罪和刑罚"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "有关贪污罪、侵犯公民民主权利罪、渎职罪的条件应由下列哪个机关直接受理()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院"
+      },
+      {
+       "id": "B",
+       "text": "公安机关"
+      },
+      {
+       "id": "C",
+       "text": "人民检察院"
+      },
+      {
+       "id": "D",
+       "text": "国家司法行政机关"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "下列哪种刑罚可单独使用，也可附加适用()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "有期徒刑"
+      },
+      {
+       "id": "B",
+       "text": "管制"
+      },
+      {
+       "id": "C",
+       "text": "剥夺政治权利"
+      },
+      {
+       "id": "D",
+       "text": "拘役"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "下列哪种强制措施不是刑事诉讼的强制措施()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "取保候审B.罚款"
+      },
+      {
+       "id": "C",
+       "text": "监视居住D.逮捕"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "我国刑法规定的一般刑事年龄为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "14周岁"
+      },
+      {
+       "id": "B",
+       "text": "16周岁"
+      },
+      {
+       "id": "C",
+       "text": "18周岁"
+      },
+      {
+       "id": "D",
+       "text": "男22周岁，女20周岁"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "我国刑罚主刑中规定犯罪分子在服刑期间每月可回家一至两天，有选举权的在选举期间可回原住地参加选举的刑种是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "管制B.拘役"
+      },
+      {
+       "id": "C",
+       "text": "有期徒刑D.劳动教养"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "我国普遍刑事犯罪中危险性的一类犯罪是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "******罪"
+      },
+      {
+       "id": "B",
+       "text": "破坏社会主义经济秩序罪"
+      },
+      {
+       "id": "C",
+       "text": "故意杀人罪"
+      },
+      {
+       "id": "D",
+       "text": "危害公共安全罪"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "****妇女罪侵害的对象是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "妇女性的不可侵犯的权利"
+      },
+      {
+       "id": "B",
+       "text": "14岁以上的少女或成年妇女"
+      },
+      {
+       "id": "C",
+       "text": "所有妇女"
+      },
+      {
+       "id": "D",
+       "text": "妇女的人身权利"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "贿赂罪所侵害的客体是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "行贿人的财产"
+      },
+      {
+       "id": "B",
+       "text": "行贿人的财产权利"
+      },
+      {
+       "id": "C",
+       "text": "国家机关的政党管理活动"
+      },
+      {
+       "id": "D",
+       "text": "公民的人格尊严权利"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "公安机关在紧急的情况下，对罪该逮捕的现行犯或重大嫌疑分子，采取的临时限制人身自由的强制方法是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "拘役B.拘留"
+      },
+      {
+       "id": "C",
+       "text": "拘传D.逮捕"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "拘役的缓刑考验期为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "原判刑期以上，一年以下，但不能少于二个月"
+      },
+      {
+       "id": "B",
+       "text": "一个月以上，二年以下"
+      },
+      {
+       "id": "C",
+       "text": "一年以下，半个月以上"
+      },
+      {
+       "id": "D",
+       "text": "原判刑期以上五年以下，但不能少于一年"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在数罪并罚中，如果数罪中有判处附加刑的，附加刑仍须执行;对数个附加刑采用()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "限制加重原则B.吸收原则"
+      },
+      {
+       "id": "C",
+       "text": "相加原则D.以上答案都不对"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在数罪并罚中，判决宣告以前一人犯数罪的，除判处死刑和无期徒刑的以外，采用限制加重原则，即应当在总和刑期以下、数刑中刑期以上，酌情决定执行的刑期，但是管制不能超过()，拘役不能超过()，有期徒刑不能超过()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "二年/一年/十五年B.三年/一年/二十五年"
+      },
+      {
+       "id": "C",
+       "text": "三年/一年/二十年D.一年/三年/二十年"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "犯罪后自首又有重大立功表现的()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "可以从轻或减轻处罚"
+      },
+      {
+       "id": "B",
+       "text": "可以免除处罚"
+      },
+      {
+       "id": "C",
+       "text": "可以减轻或者免除处罚"
+      },
+      {
+       "id": "D",
+       "text": "应当减轻或者免除处罚"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "累犯是指被判处有期徒刑以上刑罚的犯罪分子，刑罚执行完毕或者赦免以后，在()年以内再犯应当判处有期徒刑以上刑罚之罪的犯罪人。",
+     "options": [
+      {
+       "id": "A",
+       "text": "二B.三"
+      },
+      {
+       "id": "C",
+       "text": "四D.五"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "在一定期限剥夺犯罪分子的人身自由，强制其从事劳动生产，并进行教育和矫正的一种刑罚，被称为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "管制B.拘役"
+      },
+      {
+       "id": "C",
+       "text": "有期徒刑D.拘留"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "对犯罪分子在短时间内剥夺人身自由，就近予以监察的一种刑罚，被称为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "管制B.拘役"
+      },
+      {
+       "id": "C",
+       "text": "有期徒刑D.拘留"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "有期徒刑的期限一般是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "六个月以上，二十年以下"
+      },
+      {
+       "id": "B",
+       "text": "十五日以上，十五年以下"
+      },
+      {
+       "id": "C",
+       "text": "六个月以上，十五年以下"
+      },
+      {
+       "id": "D",
+       "text": "十五日以上，二十年以下"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "管制的期限为()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "半个月以上，三个月以下"
+      },
+      {
+       "id": "B",
+       "text": "三个月以上，二年以下"
+      },
+      {
+       "id": "C",
+       "text": "一个月以上，六个月以下"
+      },
+      {
+       "id": "D",
+       "text": "三个月以上，5年以下"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "刑法",
+     "stem": "某甲与某乙有仇，遂寻机报复。一天某甲得知某乙一人在家，便身带匕首向乙家走去，途中突然腹痛，便返回家中。某甲的行为属于()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "犯罪中止B.犯罪预备"
+      },
+      {
+       "id": "C",
+       "text": "犯意表示D.不构成犯罪"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年天津法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年上海法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年北京法律职业资格客观题考试成绩查询时间、入口及分数线发布时间：9月19日起 2026北京法律职业资格考试准考证打印时间及入口（客观题9月2日起主观题10月13日起） 2026年北京法律职业资格考试报名时间、报考条件及入口（客观题+主观题）查看国家司法考试全部文档 >> 2018法律职业资格考试《卷一》模拟试题.docx 立即下载Word高清文档，方便收藏和打印（1938字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": "选项 2 个（源如此）",
+     "source": {
+      "url": "https://www.51test.net/show/9096134.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

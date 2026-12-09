@@ -1,0 +1,375 @@
+{
+ "id": "wuyou-9091904",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "司法考试卷一《宪法》模拟练习题2",
+ "year": null,
+ "paper": "一",
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 10,
+ "usableCount": 10,
+ "incompleteCount": 0,
+ "fetchedAt": "2026-12-09T20:02:50.026Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9091904.html",
+  "site": "www.51test.net",
+  "title": "司法考试卷一《宪法》模拟练习题2",
+  "fetchedAt": "2026-12-09T20:02:50.026Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "宪法",
+   "note": "司法考试卷一《宪法》模拟练习题2 首页 > 司法考试 > 模拟试题 > 司法考试卷一《宪法》模拟练习题2 司法考试卷一《宪法》模拟练习题2 时间：2018-09-12 11:27:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无 忧考网整理了司法考试卷一《宪法》模拟练习题2，希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "下列表述，哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民代表大会制度是我国的政体"
+      },
+      {
+       "id": "B",
+       "text": "人民代表大会制度是我国的根本政治制度"
+      },
+      {
+       "id": "C",
+       "text": "人民代表大会制度是共和制政体的一种具体表现形式"
+      },
+      {
+       "id": "D",
+       "text": "人民代表大会是我国的政权组织形式"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "我国现阶段的爱国统一战线是由中国共产党领导的，由各民主党派和各人民团体参加的，包括()的广泛的政治联盟。",
+     "options": [
+      {
+       "id": "A",
+       "text": "全体社会主义劳动者"
+      },
+      {
+       "id": "B",
+       "text": "拥护社会主义的爱国者"
+      },
+      {
+       "id": "C",
+       "text": "拥护祖国统一的爱国者"
+      },
+      {
+       "id": "D",
+       "text": "社会主义的建设者"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "人民民主专政与无产阶级专政相比，具有下列那些特点",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国共产党领导的爱国统一战线的存在和发展"
+      },
+      {
+       "id": "B",
+       "text": "中国共产党是人民民主专政的领导核心"
+      },
+      {
+       "id": "C",
+       "text": "工农联盟是无产阶级专政的原则"
+      },
+      {
+       "id": "D",
+       "text": "中国共产党领导的多党合作和政治协商制度的存在和发展"
+      }
+     ],
+     "answer": "AD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "下列有关我国国家性质的论述，哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "我国的国家性质是指我国的国体，即我国的阶级本质"
+      },
+      {
+       "id": "B",
+       "text": "我国是人民民主专政的社会主义国家"
+      },
+      {
+       "id": "C",
+       "text": "人民民主专政的实质是无产阶级专政"
+      },
+      {
+       "id": "D",
+       "text": "在我国，人民民主专政和无产阶级专政可以通用"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "下列有关中国人民政治协商会议的论述，正确的是哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "它是中央国家机关"
+      },
+      {
+       "id": "B",
+       "text": "它属于一般的人民团体"
+      },
+      {
+       "id": "C",
+       "text": "它是中国人民爱国统一战线的组织形式"
+      },
+      {
+       "id": "D",
+       "text": "它的主要工作方式是政治协商.民主监督和参政议政"
+      }
+     ],
+     "answer": "CD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "国家性质主要由下列那些因素决定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "国家政权的阶级本质"
+      },
+      {
+       "id": "B",
+       "text": "统治阶级内部各阶层在国家中所处的不同地位"
+      },
+      {
+       "id": "C",
+       "text": "国家政权的经济基础"
+      },
+      {
+       "id": "D",
+       "text": "社会精神文明"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "下列有关国体和政体说法正确的是?",
+     "options": [
+      {
+       "id": "A",
+       "text": "政体从属于国体"
+      },
+      {
+       "id": "B",
+       "text": "国体从属于政体"
+      },
+      {
+       "id": "C",
+       "text": "政体对国体具有反作用"
+      },
+      {
+       "id": "D",
+       "text": "国体对政体具有反作用"
+      }
+     ],
+     "answer": "AC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "下列关于中国人民政治协商会议的论述正确的为",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国人民政治协商会议是具有广泛代表性的爱国统一战线的组织形式"
+      },
+      {
+       "id": "B",
+       "text": "中国人民政治协商会议是实现中国共产党领导下的多党合作和政治协商制度的重要组织形式"
+      },
+      {
+       "id": "C",
+       "text": "中国人民政治协商会议不同于一般的人民团体，属于重要的国家机关"
+      },
+      {
+       "id": "D",
+       "text": "中国人民政治协商会议的主要职能只是民主监督.参政议政"
+      }
+     ],
+     "answer": "AB",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "在现阶段，中国共产党领导的多党合作的形式主要有",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国共产党与各民主党派进行政治协商"
+      },
+      {
+       "id": "B",
+       "text": "无党派人士在各级人民代表大会参政议政"
+      },
+      {
+       "id": "C",
+       "text": "无党派人士担任各级司法机关的领导职务"
+      },
+      {
+       "id": "D",
+       "text": "民主党派成员担任各级人民政府的领导职务"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "multi",
+     "subject": "宪法",
+     "stem": "下列关于在社会主义现代化建设的新的历史时期，统一战线称谓的错误说法是哪些",
+     "options": [
+      {
+       "id": "A",
+       "text": "爱国统一战线"
+      },
+      {
+       "id": "B",
+       "text": "民族统一战线"
+      },
+      {
+       "id": "C",
+       "text": "社会主义统一战线"
+      },
+      {
+       "id": "D",
+       "text": "爱国者统一战线"
+      }
+     ],
+     "answer": "BCD",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 司法考试卷三《民法》考点：缔约过失责任与违约责任的区别司法考试卷一《宪法》模拟练习题3 司法考试卷一《宪法》模拟练习题1 查看国家司法考试全部文档 >> 司法考试卷一《宪法》模拟练习题2.docx 立即下载Word高清文档，方便收藏和打印（1395字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年法律职业资格考试时间：客观题9月12日、 2026年国家统一法律职业资格考试公告（9月12日 2026年国家统一法律职业资格考试大纲将于近日出版 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9091904.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

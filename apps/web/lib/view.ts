@@ -49,6 +49,8 @@ export interface RunStats {
   total?: number;
   /** 这一局在答题页顶上显示的名字；不写就按哪一种局来定 */
   title?: string;
+  /** 这一局什么时候开始的（设备上的真实时间，只用来给考生看用了多久）；刷新后总用时接着算 */
+  startedAt?: number;
 }
 
 export const newRun = (kind: RunKind, xpBefore: number, kpId?: string): RunStats => ({ kind, kpId, results: [], mastered: 0, xp: 0, bestCombo: 0, xpBefore, badges: [] });

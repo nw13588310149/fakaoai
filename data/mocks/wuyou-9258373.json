@@ -1,0 +1,443 @@
+{
+ "id": "wuyou-9258373",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2019法律职业资格考试模拟练习2",
+ "year": 2019,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 12,
+ "usableCount": 11,
+ "incompleteCount": 1,
+ "fetchedAt": "2026-12-09T20:02:05.625Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9258373.html",
+  "site": "www.51test.net",
+  "title": "2019法律职业资格考试模拟练习2",
+  "fetchedAt": "2026-12-09T20:02:05.625Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": null,
+   "note": "2019法律职业资格考试模拟练习2 首页 > 司法考试 > 模拟试题 > 2019法律职业资格考试模拟练习2 2019法律职业资格考试模拟练习2 时间：2019-01-10 09:58:00 [字体： 小 中 大 ] 【# 国家司法考试 #】中国有“书读百遍，其义自见”的古谚，一直在强调重复练习的重要性。多看书，勤做题是大有裨益的。 © 无忧考网 为您提供了“2019法律职业资格考试模拟练习2”，欢迎阅读参考！更多相关讯息请关注 © 无忧考网 ！ 单项选择题：",
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "司法制度和法律职业道德",
+     "stem": "下列关于法律职业道德的表述哪一项是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律职业道德是法律职业人员所应遵循的行为规范的总和"
+      },
+      {
+       "id": "B",
+       "text": "法律职业道德是社会道德体系的重要组成部分，与一般社会道德相比具有职业特殊性"
+      },
+      {
+       "id": "C",
+       "text": "法律职业道德具有规范作用和法律上的普遍强制作用"
+      },
+      {
+       "id": "D",
+       "text": "法律职业道德在一定层面上可以表现为特定的法律规范"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "民法",
+     "stem": "法官与律师的相互关系应当遵守人民法院与司法部制定发布的有关规定，下列哪些做法违反了相关规定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法官开庭时发现一方的律师沈某是其过去的同事，没有主动回避"
+      },
+      {
+       "id": "B",
+       "text": "律师裘某约请主办法官童某吃饭，了解所代理案件的案情"
+      },
+      {
+       "id": "C",
+       "text": "某律师事务所主办的所刊发表法官彭某的文章"
+      },
+      {
+       "id": "D",
+       "text": "某律师事务所举办法律实务研讨会，邀请法官周某出席演讲"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "司法制度和法律职业道德",
+     "stem": "关于法律职业道德的主体说法正确的是下列哪一项?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法官、检察官"
+      },
+      {
+       "id": "B",
+       "text": "律师、警察"
+      },
+      {
+       "id": "C",
+       "text": "法官、检察官、律师、警察"
+      },
+      {
+       "id": "D",
+       "text": "法官、检察官、律师等专职从事法律职业的专业人员"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": null,
+     "stem": "下列哪种人员不能担任法官、检察官",
+     "options": [
+      {
+       "id": "A",
+       "text": "李某毕业于某政法大学，现年25岁，已从事法律工作三年"
+      },
+      {
+       "id": "B",
+       "text": "陈某为法学博士，但曾因女票娼被判处拘役六个月"
+      },
+      {
+       "id": "C",
+       "text": "赵某系某高校讲师，讲授民法学，但个子只有一米六"
+      },
+      {
+       "id": "D",
+       "text": "张某系转业军人，自学法律，达到本科水平，在检察院工作了两年"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "司法制度和法律职业道德",
+     "stem": "下列关于法律职业道德基本原则的表述，哪一项是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律职业道德的基本原则是法律职业道德的基本尺度、基本纲领和基本要求"
+      },
+      {
+       "id": "B",
+       "text": "法律职业道德的基本原则可以直接作为确定法律职业人员具体职业责任的法律依据"
+      },
+      {
+       "id": "C",
+       "text": "由于法律职业道德基本原则是共同的，它们就构成法律职业人员共同遵循的基本要求"
+      },
+      {
+       "id": "D",
+       "text": "在不同的社会制度中，法律职业道德基本原则的要求有不同的内容"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": "多项选择题：",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "multi",
+     "subject": "司法制度和法律职业道德",
+     "stem": "关于法律职业道德与法律的关系，下列说法不正确是哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律职业道德可以取代法律"
+      },
+      {
+       "id": "B",
+       "text": "法律可以取代法律职业道德"
+      },
+      {
+       "id": "C",
+       "text": "法律无法取代职业道德"
+      },
+      {
+       "id": "D",
+       "text": "一个人行为如果符合法律，也就一定不违背法律职业道德"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "multi",
+     "subject": null,
+     "stem": "下列哪些情形违反了有关规范法官与律师相互关系的规定?",
+     "options": [
+      {
+       "id": "A",
+       "text": "律师陈某在接案时称该案主办法官是其大学同学"
+      },
+      {
+       "id": "B",
+       "text": "法官王某让被告去找律师田某咨询"
+      },
+      {
+       "id": "C",
+       "text": "某律师事务所邀请法官杨某参加该所庆典"
+      },
+      {
+       "id": "D",
+       "text": "某律师事务所邀请某法院审判庭全体人员外出旅游"
+      }
+     ],
+     "answer": "ABD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "multi",
+     "subject": "司法制度和法律职业道德",
+     "stem": "加强法律职业道德建设的作用",
+     "options": [
+      {
+       "id": "A",
+       "text": "示范作用"
+      },
+      {
+       "id": "B",
+       "text": "规范作用"
+      },
+      {
+       "id": "C",
+       "text": "提升作用"
+      },
+      {
+       "id": "D",
+       "text": "辐射作用"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "multi",
+     "subject": "司法制度和法律职业道德",
+     "stem": "关于法律职业道德建议的必要性的正确说法有哪些",
+     "options": [
+      {
+       "id": "A",
+       "text": "依法治国，促进司法公正"
+      },
+      {
+       "id": "B",
+       "text": "以德治国，加强社会主义精神文明建议"
+      },
+      {
+       "id": "C",
+       "text": "保障社会主义市场经济体制建设"
+      },
+      {
+       "id": "D",
+       "text": "维护社会秩序和社会稳定"
+      }
+     ],
+     "answer": "ABCD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "multi",
+     "subject": "司法制度和法律职业道德",
+     "stem": "关法律职业道德和法律职业责任的关系，下列表述正确的是()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律职业道德是法律职业责任的基础"
+      },
+      {
+       "id": "B",
+       "text": "法律职业道德是法律职业责任的体现"
+      },
+      {
+       "id": "C",
+       "text": "法律职业责任是法律职业道德的保障"
+      },
+      {
+       "id": "D",
+       "text": "法律职业道德和法律职业责任二者相辅相成，缺一不可"
+      }
+     ],
+     "answer": "ACD",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "multi",
+     "subject": "司法制度和法律职业道德",
+     "stem": "法律职业的含义有广义和狭义两种理解，我们通常讲“法律职业道德和职业责任”时，法律职业的含义是在狭义上使用的，这种含义下的法律职业具体包括()。",
+     "options": [
+      {
+       "id": "A",
+       "text": "法官"
+      },
+      {
+       "id": "B",
+       "text": "检察官"
+      },
+      {
+       "id": "C",
+       "text": "律师"
+      },
+      {
+       "id": "D",
+       "text": "警察"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "multi",
+     "subject": "司法制度和法律职业道德",
+     "stem": "下列哪些属于法律职业道德的特征()",
+     "options": [
+      {
+       "id": "A",
+       "text": "示范性"
+      },
+      {
+       "id": "B",
+       "text": "规范性"
+      },
+      {
+       "id": "C",
+       "text": "约束性"
+      },
+      {
+       "id": "D",
+       "text": "关联性"
+      }
+     ],
+     "answer": "ABC",
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年天津法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年上海法律职业资格考试时间：客观题9月12日、13日主观题10月18日 2026年北京法律职业资格客观题考试成绩查询时间、入口及分数线发布时间：9月19日起 2026北京法律职业资格考试准考证打印时间及入口（客观题9月2日起主观题10月13日起） 2026年北京法律职业资格考试报名时间、报考条件及入口（客观题+主观题）查看国家司法考试全部文档 >> 2019法律职业资格考试模拟练习2.docx 立即下载Word高清文档，方便收藏和打印（1841字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9258373.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

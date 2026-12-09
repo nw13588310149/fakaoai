@@ -7,6 +7,7 @@
  * 资料只发给模型处理，服务端不保存；日志里只记字数、用量和丢了几道题。
  */
 import { userOf } from '@/lib/auth';
+import { styleSamples } from '@/lib/decks';
 import { applyAudit, applyVerification, auditMessages, kpMessages, parseKp, verifyMessages } from '@/lib/ingest';
 import { INGEST_LIMITS } from '@/lib/ingest-shared';
 import type { Dropped, GeneratedKp } from '@/lib/ingest-shared';
@@ -37,7 +38,8 @@ export async function POST(request: Request): Promise<Response> {
   if (limiter.take(who) === null) return fail(429, 'daily_limit', `今天生成的考点数用完了（每天 ${limiter.max} 个），明天再来。`);
 
   const started = Date.now();
-  const made = await chatJson({ model: INGEST_MODEL, messages: kpMessages(title, section), maxTokens: 3500, temperature: 0.4, signal: request.signal });
+  /* 题干按真题的案例写法变长了，输出上限跟着放宽 */
+  const made = await chatJson({ model: INGEST_MODEL, messages: kpMessages(title, section, styleSamples()), maxTokens: 4500, temperature: 0.4, signal: request.signal });
   if (!made.ok) {
     limiter.giveBack(who);
     return fail(made.status, 'model', made.message);
@@ -62,10 +64,10 @@ export async function POST(request: Request): Promise<Response> {
   let auditUsage: Usage | null = null;
   if (kp && kp.questions.length) {
     const auditPrompt = auditMessages(section, kp.questions);
-    let audited = await chatJson({ model: AUDIT_MODEL, messages: auditPrompt, maxTokens: AUDIT_THINKING ? 10000 : 600, temperature: 0, thinking: AUDIT_THINKING, signal: request.signal });
+    let audited = await chatJson({ model: AUDIT_MODEL, messages: auditPrompt, maxTokens: AUDIT_THINKING ? 10000 : 800, temperature: 0, thinking: AUDIT_THINKING, signal: request.signal });
     /* 开着思考模式时，模型偶尔把字数都用在思考上、交不出完整的结果（真实试验里 9 个考点出过 3 次）：不带思考再审一次 */
     if (!audited.ok && AUDIT_THINKING && !request.signal.aborted) {
-      audited = await chatJson({ model: AUDIT_MODEL, messages: auditPrompt, maxTokens: 600, temperature: 0, signal: request.signal });
+      audited = await chatJson({ model: AUDIT_MODEL, messages: auditPrompt, maxTokens: 800, temperature: 0, signal: request.signal });
     }
     if (!audited.ok) {
       limiter.giveBack(who);

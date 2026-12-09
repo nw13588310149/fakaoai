@@ -1,0 +1,3146 @@
+{
+ "id": "wuyou-8572848",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2017年国家司法考试考点基础模拟试题及答案",
+ "year": 2017,
+ "paper": null,
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 94,
+ "usableCount": 79,
+ "incompleteCount": 15,
+ "fetchedAt": "2026-12-09T20:04:13.499Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/8572848.html",
+  "site": "www.51test.net",
+  "title": "2017年国家司法考试考点基础模拟试题及答案",
+  "fetchedAt": "2026-12-09T20:04:13.499Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": "国际法",
+   "note": "2017年国家司法考试考点基础模拟试题及答案 首页 > 司法考试 > 模拟试题 > 2017年国家司法考试考点基础模拟试题及答案 2017年国家司法考试考点基础模拟试题及答案 时间：2017-08-25 10:34:00 [字体： 小 中 大 ] # 国家司法考试 #： ® 无忧考网 小编特意为大家整理了司法考试国际法部分内容,希望对大家备战2017年国家司法考试有所帮助,祝广大考生司法考试金榜题名。 2017年国家司法考试考点基础模拟试题及答案(1)",
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "历史法学派是19世纪兴起的一个法学派别，下列哪个选项代表了该学派的观点?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法是由事物的性质产生出来的必然关系"
+      },
+      {
+       "id": "B",
+       "text": "法是一种历史现象，是阶级社会的产物"
+      },
+      {
+       "id": "C",
+       "text": "法象语言、风俗、政治一样，是随着民族的成长而成长的"
+      },
+      {
+       "id": "D",
+       "text": "法是在所有的人中确立的，并得到全人类平等遵守的自然理性"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》第53条规定：“省、自治区、直辖市的人民代表大会及其常务委员会根据本法可以制定实施细则，报全国人民代表大会常务委员会备案。”这一规范属于：",
+     "options": [
+      {
+       "id": "A",
+       "text": "授权性规范"
+      },
+      {
+       "id": "B",
+       "text": "准用性规范"
+      },
+      {
+       "id": "C",
+       "text": "委任性规范"
+      },
+      {
+       "id": "D",
+       "text": "非确定性规范"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据我国法律规定，下列哪种情况不能形成法律关系?",
+     "options": [
+      {
+       "id": "A",
+       "text": "张某(女)之父向李某索要5万元彩礼，否则不许二人登记结婚"
+      },
+      {
+       "id": "B",
+       "text": "医生丁某给患者王某某进行肾移植手术失败"
+      },
+      {
+       "id": "C",
+       "text": "张某欠李某2万4千元，到期未能偿还"
+      },
+      {
+       "id": "D",
+       "text": "居民刘某在家忘记关闭水阀，致使楼下其他住户被淹，被派出所罚款"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列何种表述属于法的规则?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律对诉讼时效另有规定的依照法律规定"
+      },
+      {
+       "id": "B",
+       "text": "党必须在宪法和法律范围内活动"
+      },
+      {
+       "id": "C",
+       "text": "本法所称律师，是指依法取得律师执业证书，接受委托或者指定，为当事人提供法律服务的执业人员"
+      },
+      {
+       "id": "D",
+       "text": "合同的当事人应当按照合同的约定，全部履行自己的义务"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "法律人适用法律的直接的目标就是要获得一个合理的法律决定。学生甲和学生乙就法适用的目标展开讨论。学生甲的观点是：①做法律决定的人在做决定的过程中应该尽可能地避免武断和恣意。②法律人保障其法律决定的正当性与非法律人相同的地方在于：通过运用特定法律人共同体所普遍承认的法学方法如客观目的解释保证其法律决定与实质价值或道德的一致性。③法律决定的可预测性的程度越高，人们有效地安排和计划自己的生活的可能性越大。法律决定的正当性程度越高，人们安排和计划自己满意的生活的可能性越大。学生乙的观点是：①武断性和恣意性的多少并不影响法律决定的可预测性。②如果法律决定不具有正当性或正当性程度非常低，一个社会就不可能是一个和谐的长治久安的社会，也就是说该社会的秩序终可能解体。对于上述观点进行分析，下列选项哪个是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "学生甲的观点①和观点②"
+      },
+      {
+       "id": "B",
+       "text": "学生甲的观点②和学生乙的观点②"
+      },
+      {
+       "id": "C",
+       "text": "学生甲的观点③和学生乙的观点②"
+      },
+      {
+       "id": "D",
+       "text": "学生甲的观点③和学生乙的观点①"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于法律解释的说法中不正确有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "《中华人民共和国宪法》第33条规定：“中华人民共和国公民在法律面前一律平等。”这里的“法律”不仅包括宪法和法律，还包括行政法规和地方性法规。这是文义解释中的扩大解释"
+      },
+      {
+       "id": "B",
+       "text": "我国《民法通则》第122条规定：“因产品质量不合格造成他人财产、人身损害的，产品制造者、销售者应当依法承担民事责任。运输者、仓储者对此负有责任的，产品制造者、销售者有权要求赔偿损失。”其责任性质是严格责任。这是一种体系解释"
+      },
+      {
+       "id": "C",
+       "text": "《中华人民共和国婚姻法》第21条规定：“父母对子女有抚养教育的义务;子女对父母有赡养扶助的义务”。其中“子女”是成年子女，这是限制解释"
+      },
+      {
+       "id": "D",
+       "text": "我国《刑法》第357条规定：“本法所称的毒品，是指鸦片、海洛因、甲基苯丙胺(冰毒)、吗啡、大麻、可卡因以及国家规定管制的其他能够使人形成瘾癖的麻醉药品和精神药品”。此条属于立法解释"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于法律责任与法律制裁的关系的描述不正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律责任是法律制裁的前提"
+      },
+      {
+       "id": "B",
+       "text": "法律责任是法律制裁的后果和体现"
+      },
+      {
+       "id": "C",
+       "text": "有法律责任不一定有法律制裁"
+      },
+      {
+       "id": "D",
+       "text": "有法律制裁时，法律责任的承担方式也有轻有重"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列有关精神病患者选举权的论述，不正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "根据我国宪法规定，年满18岁的精神病患者是选举权和被选举权的主体"
+      },
+      {
+       "id": "B",
+       "text": "年满18岁的精神病患者经选举委员会确认不应列入选民名单"
+      },
+      {
+       "id": "C",
+       "text": "根据我国宪法规定，年满18岁的精神病患者可暂不行使选举权"
+      },
+      {
+       "id": "D",
+       "text": "我国宪法规定，年满18岁的精神病患者可否行使选举权，须经选举委员会确认"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "以下对我国公民的物质帮助权理解不正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "该权利是一项受益权，享受者不一定具有劳动者的身份"
+      },
+      {
+       "id": "B",
+       "text": "暂时丧失劳动能力的公民也可以成为该权利的主体"
+      },
+      {
+       "id": "C",
+       "text": "成为该权利主体的前提是权利的享受者必须对社会作出过贡献"
+      },
+      {
+       "id": "D",
+       "text": "年老的、患有疾病的以及丧失劳动能力的中国公民都可以成为该权利的主体"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "所谓基本权利效力是基本权利对社会生活领域产生的拘束力，其目的在于保障宪法规定的****价值的实现。基本权利效力源于宪法本身的效力，通过具体主体的权利活动体现基本权利的价值。下列关于基本权利效力的说法哪项是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "宪法基本权利效力是一种抽象的权利宣言"
+      },
+      {
+       "id": "B",
+       "text": "在宪政运行过程中发生基本权利效力的争议时，可以通过具体的诉讼或其他规范化程序得到解决"
+      },
+      {
+       "id": "C",
+       "text": "宪法基本权利效力源于宪法本身的效力和法律权利的基本属性"
+      },
+      {
+       "id": "D",
+       "text": "基本权利效力具有广泛性，这种广泛性既包括作用的主体的广泛性，即包括一切形式的国家权力主体和非权力主体，也包括内容的广泛性，从公民的政治、社会、经济和文化权利领域到人身权利和自由领域"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "依据我国宪法和有关法律的规定，下列哪项表述是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "国务院有权改变或者撤销不适当的部门规章和地方政府规章"
+      },
+      {
+       "id": "B",
+       "text": "地方人民代表大会常务委员会有权撤销本级人民政府制定的不适当的规章"
+      },
+      {
+       "id": "C",
+       "text": "全国人民代表大会常委会有权改变或者撤销国务院制定的同宪法、法律相抵触的行政法规"
+      },
+      {
+       "id": "D",
+       "text": "授权机关有权撤销被授权机关制定的超越授权范围或者违背授权目的的法规，必要时可以撤销授权"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据我国《立法法》的规定，下列选项中哪个属于地方性法规可以规定的事项?",
+     "options": [
+      {
+       "id": "A",
+       "text": "对传染病人的强制隔离措施"
+      },
+      {
+       "id": "B",
+       "text": "本行政区内外资企业的财产征收制度"
+      },
+      {
+       "id": "C",
+       "text": "本行政区内经济、文化及公共事业建设"
+      },
+      {
+       "id": "D",
+       "text": "本行政区内乡政府的产生、组织和职权的规定"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "有关香港特别行政区基本法修改的表述错误的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "香港特别行政区基本法修改提案权属于全国人大、国务院和香港特别行政区"
+      },
+      {
+       "id": "B",
+       "text": "香港特别行政区的基本法修改议案，须经香港特别行政区的全国人大代表三分之二多数、香港特别行政区立法会全体议员三分之二多数和香港特别行政区行政长官同意"
+      },
+      {
+       "id": "C",
+       "text": "基本法的修改权属于全国人大"
+      },
+      {
+       "id": "D",
+       "text": "基本法的任何修改均不得同我国对香港既定的基本方针政策相抵触"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "关于我国公民的政治自由说法正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "我国已经制定了关于出版自由的《出版管理条例》，出版管理实行事前审查制"
+      },
+      {
+       "id": "B",
+       "text": "我国已经制定关于结社自由的《社会团体登记管理条例》，它不调整以营利为目的的结社"
+      },
+      {
+       "id": "C",
+       "text": "我国已经制定了关于**自由的《集会**法》，实行申请与许可制度"
+      },
+      {
+       "id": "D",
+       "text": "宗教信仰自由在我国受到宪法保障，我国目前已经有8个全国性宗教团体"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "《唐律疏议》是唐高宗永徽年间完成的一部极为重要的法典。下列关于《唐律疏议》的论述中，不正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "《唐律疏议》中的《律》是指《贞观律》"
+      },
+      {
+       "id": "B",
+       "text": "《唐律疏议》的称呼是元代以后才出现的"
+      },
+      {
+       "id": "C",
+       "text": "《唐律疏议》的完成，标志着中国古代立法达到了高水平"
+      },
+      {
+       "id": "D",
+       "text": "《唐律疏议》全面体现了中国古代法律制度的水平、风格和基本特征"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列不属于明朝中央司法机构的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "都察院"
+      },
+      {
+       "id": "B",
+       "text": "刑部"
+      },
+      {
+       "id": "C",
+       "text": "御史台"
+      },
+      {
+       "id": "D",
+       "text": "大理寺"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "秦朝时期，有张三和李四是邻居，但双方关系很差，互相仇视。张三某日到县令处告发李四，称李四在家偷习《诗》、《书》(秦律规定，有敢偶语《诗》、《书》者，处弃市)，要求县令对李四定罪。经县令调查，张三告发之事纯属捏造，是张三为泄私愤而编造的。根据案情，本案如何处理?",
+     "options": [
+      {
+       "id": "A",
+       "text": "张三积极向官府报告可能存在的犯罪，即使错误，亦不构成犯罪"
+      },
+      {
+       "id": "B",
+       "text": "张三为泄私愤而诬告李四，构成诬告罪，但因未造成损失，从轻发落"
+      },
+      {
+       "id": "C",
+       "text": "张三的行为构成诬告罪，以诬告罪惩处"
+      },
+      {
+       "id": "D",
+       "text": "张三的行为构成诬告罪，处以弃市的刑罚"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于唐宋时期的诉讼制度表述正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "唐代规定对于人赃俱获，但经拷讯仍不认罪的人犯，可以根据证据定罪"
+      },
+      {
+       "id": "B",
+       "text": "唐律规定对于有特权仅身份的人和老幼废疾之人禁止使用刑讯，必须有五人以上证实其犯罪事实才能定罪"
+      },
+      {
+       "id": "C",
+       "text": "两宋时期注重证据，仅被告有举证责任"
+      },
+      {
+       "id": "D",
+       "text": "南宋时期中央司法机关制有专门的检验科目，全国通行，并出现了《洗冤录》等世界早的法医学著作"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "以下有关罗马法的分类的论述中，正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "根据立法方式不同可划分为市民法与万民法"
+      },
+      {
+       "id": "B",
+       "text": "根据罗马法的适用范围可划分为公法与私法"
+      },
+      {
+       "id": "C",
+       "text": "长官法专指由罗马高级官吏发布的告示、命令等所构成的法律，内容多为公法"
+      },
+      {
+       "id": "D",
+       "text": "市民法是指仅适用于罗马市民的法律;万民法是调整外来人之间以及外来人与罗马市民之间关系的法律"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于法国****宣言与法国宪法说法正确的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "《****宣言》不仅奠定了法国宪政制度的基础，而且是多部法国宪法的序言"
+      },
+      {
+       "id": "B",
+       "text": "《****宣言》第2条规定了保护人的天赋和不可侵权的权利;这些权利是：自由、财产、教育和反抗压迫"
+      },
+      {
+       "id": "C",
+       "text": "1791年宪法是法国第一部宪法，确立了资产阶级共和制"
+      },
+      {
+       "id": "D",
+       "text": "1958年宪法是法国现行宪法，与1946年宪法大同小异"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "C2.C3.A4.D5.C6.C7.B8.A9.C10.A",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "C12.C13.A14.A15.A16.C17.D18.A19.D20.A 2017年国家司法考试考点基础模拟试题及答案(2)",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "甲国船东的货轮“和谐号”(在乙国注册)在丙国港口停泊期间，非丙国籍船员詹某和卡某在船舱内因口角引发斗殴。根据国际法相关规则和实践，下列判断哪项是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "丙国通常根据詹某或卡某的请求，对该事件进行管辖"
+      },
+      {
+       "id": "B",
+       "text": "丙国通常根据该船船长的请求，对该事件进行管辖"
+      },
+      {
+       "id": "C",
+       "text": "即使根据甲国驻丙国领事的请求，丙国不可对该事件进行管辖"
+      },
+      {
+       "id": "D",
+       "text": "丙国通常根据乙国驻丙国领事的请求，对该事件进行管辖"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列哪种情况下，根据国际法，国家可以对其公民提供外交保护?",
+     "options": [
+      {
+       "id": "A",
+       "text": "当一国公民在外国被抢劫后，其立即向该国领馆提出外交保护请求时"
+      },
+      {
+       "id": "B",
+       "text": "当一国公民在外国被抢劫后，该外国*将案情通知领事时"
+      },
+      {
+       "id": "C",
+       "text": "当一国公民在外国被抢劫后，该案正在外国法院的审理中"
+      },
+      {
+       "id": "D",
+       "text": "当一国公民在外国被抢劫后，其在向该外国*任何机构所提出的救济要求均被拒绝时"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "中国公民王某2001年通过其在甲国的亲戚代为申请甲国国籍，2006年获甲国批准。2007年5月王某在中国因违法行为被刑事拘留。此时，王某提出他是甲国公民，要求我国有关部门通知甲国驻华领事。经查，根据甲国法律王某持有的甲国护照真实有效;王某本人到案发时从未离开中国，也从未申请退出中国国籍。根据中国《国籍法》有关规定，下列哪一项判断是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "王某仍是中国人"
+      },
+      {
+       "id": "B",
+       "text": "王某是中国境内的外国人"
+      },
+      {
+       "id": "C",
+       "text": "王某是中国法律承认的具有双重国籍的人"
+      },
+      {
+       "id": "D",
+       "text": "王某的国籍状态不确定"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "国际争端的政治解决方法包括谈判与协商、斡旋与调停、调查与和解。其中，斡旋与调停的区别是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "进行斡旋的第三方可以是国家、国际组织或个人;而调停的第三方只能是国家或国际组织"
+      },
+      {
+       "id": "B",
+       "text": "斡旋结束后，无论争端是否解决，第三方的任务即告完成，无须承担任何法律责任;调停的第三方则需要承担责任"
+      },
+      {
+       "id": "C",
+       "text": "斡旋的第三方不参加当事国的谈判;调停的第三方直接参加或支持谈判"
+      },
+      {
+       "id": "D",
+       "text": "斡旋一般是第三方善意主动进行的;调停的第三国是应当事国一方或各方邀请而参与争端解决的"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列在我国法院提起的诉讼中，不构成涉外民事法律关系的是哪一项?",
+     "options": [
+      {
+       "id": "A",
+       "text": "发生在美国的犯罪行为因在我国发生结果而对犯罪嫌疑人追究刑事责任"
+      },
+      {
+       "id": "B",
+       "text": "中国公民和美国公民之间的婚姻关系"
+      },
+      {
+       "id": "C",
+       "text": "中国公民和德国公民之间的继承关系"
+      },
+      {
+       "id": "D",
+       "text": "因发生在印度的交通事故而产生的侵权行为关系"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "在中国，下列哪一项不属于国际私法的渊源?",
+     "options": [
+      {
+       "id": "A",
+       "text": "国际条约"
+      },
+      {
+       "id": "B",
+       "text": "国内立法"
+      },
+      {
+       "id": "C",
+       "text": "国际惯例"
+      },
+      {
+       "id": "D",
+       "text": "国内判例"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "住在美国伊利诺斯州的一对表兄妹因为该州禁止近亲通婚，遂到肯塔基州结婚，然后又回到伊利诺斯州居住。后来，男方在该州执行公务中死亡，女方即以死者遗孀的身份在明尼苏达州(被告所在地)依据《联邦雇主责任法》对男方的雇主提起赔偿诉讼。明尼苏达州法院应：",
+     "options": [
+      {
+       "id": "A",
+       "text": "承认女方的遗孀地位，受理赔偿诉讼"
+      },
+      {
+       "id": "B",
+       "text": "男女双方的婚姻依肯塔基州的法律有效，则到处有效"
+      },
+      {
+       "id": "C",
+       "text": "当事人规避伊利诺斯州的法律，拒绝承认当事人婚姻的效力，因此驳回诉讼"
+      },
+      {
+       "id": "D",
+       "text": "因为当事人的规避行为规避的是外州的法律，应视为有效"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "中国籍公民孙某与华侨赵某在某国相识后结婚并定居该国。12年后孙某在定居国起诉离婚，但该国法院以当事人双方均具有中国国籍为由拒绝受理该案。孙某遂向自己在中国的后居住地法院起诉。依我国法律及相关司法解释，下列哪一个选项是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "因双方在定居国结婚，不应受理"
+      },
+      {
+       "id": "B",
+       "text": "因双方已定居国外12年，不应受理"
+      },
+      {
+       "id": "C",
+       "text": "该中国法院有权受理"
+      },
+      {
+       "id": "D",
+       "text": "告知双方先订立选择中国法院管辖的书面协议"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "一位在法国有住所的瑞士人，在法国去世前曾立遗嘱，将包括在英国的财产在内的全部财产给其养子。但依瑞士法规定：死者的亲生子享有合法继承90%的应继份。为此，死者亲生子向英国法院起诉，根据瑞士法对遗产主张权利。而依英国法规定：关于动产继承依被继承人住所地法;依法国法规定：关于动产继承依被继承人本国法。英国法院终适用瑞士继承法的行为属于：",
+     "options": [
+      {
+       "id": "A",
+       "text": "反致"
+      },
+      {
+       "id": "B",
+       "text": "转致"
+      },
+      {
+       "id": "C",
+       "text": "间接反致"
+      },
+      {
+       "id": "D",
+       "text": "双重反致"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "在新西兰注册登记的破浪远洋运输公司，其主要办事机构设在新加坡，章程中规定的公司住所地在澳大利亚。现中国法院审理一起涉及破浪远洋运输公司中国业务的案件，根据我国有关法律规定，在判断破浪远洋运输公司的民事权利能力和民事行为能力问题时，我国应当如何适用法律?",
+     "options": [
+      {
+       "id": "A",
+       "text": "只能适用新西兰法"
+      },
+      {
+       "id": "B",
+       "text": "重叠适用新加坡法和澳大利亚法"
+      },
+      {
+       "id": "C",
+       "text": "重叠适用新西兰法和新加坡法"
+      },
+      {
+       "id": "D",
+       "text": "重叠适用新西兰法和中国法"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于在我国审理的涉外仲裁案件中财产保全的说法，正确的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "由仲裁委员会进行财产保全"
+      },
+      {
+       "id": "B",
+       "text": "裁定采取保全的，申请人可以不提供担保"
+      },
+      {
+       "id": "C",
+       "text": "仲裁申请应由被申请人住所地或其财产所在地中级人民法院裁定"
+      },
+      {
+       "id": "D",
+       "text": "仲裁委员会和人民法院都可裁定"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据中国对外签定的税收协定，对预提税的征税限定，一般规定的预提税的限制税率为多少?",
+     "options": [
+      {
+       "id": "A",
+       "text": "不超过10%"
+      },
+      {
+       "id": "B",
+       "text": "超过10%"
+      },
+      {
+       "id": "C",
+       "text": "20%"
+      },
+      {
+       "id": "D",
+       "text": "不超过20%"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《联合国国际货物销售合同公约》关于保全货物的规定，下列说法错误的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "保全货物是一方当事人违约时，如果另一方当事人仍持有或控制货物的处置权，该当事人有义务对他所持有的或控制的货物进行保全。保全货物是特定情况下，当事人依据公约必须承担的义务"
+      },
+      {
+       "id": "B",
+       "text": "有义务采取措施以保全货物的一方当事人，可以将货物寄放于第三方的仓库，由对方承担费用，但该费用应当合理"
+      },
+      {
+       "id": "C",
+       "text": "如果发运给买方的货物已经到达目的地，并交给买方处置，买方可根据货物与合同约定不符，拒绝接收货物。尽管卖方在目的地没有代表或代理人代为处置货物，因为卖方违约在先，买方也没有义务保全货物，可听任该批货物由承运人处置，货物损失由卖方承担"
+      },
+      {
+       "id": "D",
+       "text": "对易于迅速变坏的货物，保全货物的方式可以是将该批货物售出，出售货物的一方可以从出售货物的价款中扣除保全货物和销售货物发生的合理费用"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "甲国A公司(买方)与乙国B公司(卖方)签订一进口水果合同，价格条件为CFR，装运港的检验证书作为议付货款的依据，但约定买方在目的港有复验权。货物在装运港检验合格后交由C公司运输。由于乙国当时发生疫情，船舶到达甲国目的港外时，甲国有关*对船舶进行了熏蒸消毒，该工作进行了数天。之后，A公司在目的港复验时发现该批水果已全部腐烂。依据《海牙规则》及有关国际公约，下列哪一选项是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "C公司可以免责"
+      },
+      {
+       "id": "B",
+       "text": "A公司应向B公司提出索赔，因为其提供的货物与合同不符"
+      },
+      {
+       "id": "C",
+       "text": "A公司应向C公司提出索赔，因为其没有尽到保管货物的责任"
+      },
+      {
+       "id": "D",
+       "text": "A公司应向B公司提出索赔，因为其没有履行适当安排保险的义务"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "中国甲公司(卖方)与德国乙公司(买方)签订的国际货物买卖合同中使用了“CIP汉堡”贸易术语。下列哪一种说法符合该贸易术语的要求?",
+     "options": [
+      {
+       "id": "A",
+       "text": "货物应运至汉堡港"
+      },
+      {
+       "id": "B",
+       "text": "货物风险自货交第一承运人时转移"
+      },
+      {
+       "id": "C",
+       "text": "由甲公司负责办理进口手续"
+      },
+      {
+       "id": "D",
+       "text": "甲公司订立多式联运运输合同，乙公司负责办理保险"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "A与B两公司签订进口某批货物的买卖合同，并约定A公司应于约定期内开立以B公司为受益人的不可撤销的即期保兑信用证。A公司依约向甲银行申请开立了信用证，并由B公司所在国的乙银行保兑，B公司收到信用证即办理完装运手续，随后便向乙银行提交了符合信用证各项要求的单据，要求乙银行付款。对此，乙银行应该：",
+     "options": [
+      {
+       "id": "A",
+       "text": "依B公司的要求付款，而不得拒绝"
+      },
+      {
+       "id": "B",
+       "text": "拒绝B公司的付款要求"
+      },
+      {
+       "id": "C",
+       "text": "可以付款，但须在取得开证行甲银行的同意后付款"
+      },
+      {
+       "id": "D",
+       "text": "可以付款，但须取得A公司的同意后付款"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "关税同盟和自由贸易区(区域经济安排)是WTO下列哪个原则的例外?",
+     "options": [
+      {
+       "id": "A",
+       "text": "国民待遇原则"
+      },
+      {
+       "id": "B",
+       "text": "惠国待遇原则"
+      },
+      {
+       "id": "C",
+       "text": "一般性取消数量限制原则"
+      },
+      {
+       "id": "D",
+       "text": "对发展中成员特殊优惠的原则"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "张律师在一民事案件中，因故与原告谢某解除了委托关系。同案中有独立请求权的王某作为第三人委托张律师作他的诉讼代理人参加本案诉讼，张律师应如何处理?",
+     "options": [
+      {
+       "id": "A",
+       "text": "因法律无明文规定，由张律师自行决定"
+      },
+      {
+       "id": "B",
+       "text": "在征得谢某的同意后，可接受王某的委托"
+      },
+      {
+       "id": "C",
+       "text": "不得接受王某的委托"
+      },
+      {
+       "id": "D",
+       "text": "无需征得谢某的同意，可直接接受王某的委托"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "王某原是甲市A区法院法官，2005年11月通过司法考试。2006年11月11日辞去法院的工作并向甲市司法局申请执业，下列说法正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "不能作为辩护人或诉讼代理人执业"
+      },
+      {
+       "id": "B",
+       "text": "不能承办其女儿所任法官的法院管辖的案件，作为辩护人或诉讼代理人"
+      },
+      {
+       "id": "C",
+       "text": "在2008年11月11日以后才能到A区法院出庭担任辩护人或诉讼代理人"
+      },
+      {
+       "id": "D",
+       "text": "在2008年11月11日之前不得以律师身份担任诉讼代理人或辩护人"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于公证机构的表述中正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "公证机构是依法设立，以营利为目的，依法独立行使公正职能、承担民事责任的证明机构"
+      },
+      {
+       "id": "B",
+       "text": "公证机构进行公证不得向当事人收取任何费用"
+      },
+      {
+       "id": "C",
+       "text": "北京市只能设立一个公证机构"
+      },
+      {
+       "id": "D",
+       "text": "设立公证机构，由所在地的司法行政部门报省、自治区、直辖市人民政府司法行政部门按照程序批准后，颁发公证机构执业证书"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 21,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "针对市场上液化石油气泄露致消费者死亡事件时有发生，甲市政府办公厅下文规定，为了保障消费者的人身和财产安全，对申请办理液化石油气管道入户的用户，应在指定的五个知名产品的品牌中挑选灶具。关于上述行为有以下说法，其中哪一项是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲市政府的行为有利于维护消费者的安全，保护产品净化市场，是合法行为"
+      },
+      {
+       "id": "B",
+       "text": "甲市政府的行为是限制竞争行为，依法应当被禁止"
+      },
+      {
+       "id": "C",
+       "text": "甲市政府的所在地的相应级别工商局应当对该行为进行查处"
+      },
+      {
+       "id": "D",
+       "text": "对被指定的灶具生产厂家可以酌情给予1倍以上3倍以下的罚款"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 21 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 22,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "甲企业为纺织行业的龙头企业，在发展中形成了诸多具有竞争优势的技术，并对此采取了严格的保密措施，并与研发部的职工均签订了保守商业秘密合同。2006年王宏进入甲纺织企业研发部，工作期间王宏将机密文件从公司的电脑中下载到自己的电脑中，还制作成光盘。2007年10月，王宏辞职。2008年1月，王宏和其他4人设立乙有限公司，王宏占70%的股份并任公司总经理。凭借从甲纺织企业获得的机密文件，乙有限公司迅速占领东北市场。甲纺织企业于2008年3月知道此种情况后，便向人民法院提起诉讼，要求追究王宏与乙公司侵犯其商业秘密的责任。对此，下列说法正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "文件是王宏在工作期间正常获得的，因此，其行为没有侵犯甲企业的商业秘密"
+      },
+      {
+       "id": "B",
+       "text": "乙公司没有侵犯甲企业的商业秘密，因此，甲企业只能追究王宏的赔偿责任"
+      },
+      {
+       "id": "C",
+       "text": "甲企业应当举证是否对该核心技术采取了保密措施"
+      },
+      {
+       "id": "D",
+       "text": "甲企业没有在东北开拓业务，如果王宏和乙公司的行为没有造成甲公司的经济损失，那么也就没有侵犯其商业秘密"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 22 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 23,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "某商场实行“买一送一”的促销活动，买一盒洁面乳可以获赠一瓶由该市消费者协会推荐的洗发露。牟女士购得一件回去使用后，发现头发掉得厉害。经鉴定，该瓶洗发露中含有较强的有毒物质，使用之后会导致人的毛发脱落。针对以上事实，下面分析正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "由于洗发露是附赠品，所以厂家不对牟女士负赔偿责任"
+      },
+      {
+       "id": "B",
+       "text": "商场应对牟女士负过错责任，但是其是否存在过错由牟女士进行举证"
+      },
+      {
+       "id": "C",
+       "text": "该市消费者协会应对牟女士负连带赔偿责任"
+      },
+      {
+       "id": "D",
+       "text": "根据产品质量责任的特殊规定，牟女士要求赔偿的诉讼时效为1年"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 23 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 24,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《商业银行法》，关于商业银行的下列业务规则，正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "商业银行在贷款利率的上下限内，可以自主确定贷款利率投资人可以向实际控制人贺某主张权利，也可以向该上市公司主张"
+      },
+      {
+       "id": "B",
+       "text": "商业银行不得向关系人发放担保贷款和信用贷款该上市公司董事唐某应对此损失承担连带赔偿责任"
+      },
+      {
+       "id": "C",
+       "text": "因行使抵押权取得的不动产，应当自取得之日起1年内处分杉达证券承销公司应对此损失承担连带赔偿责任"
+      },
+      {
+       "id": "D",
+       "text": "商业银行利用拆入资金发放固定资产贷款提供上市咨询服务的宏达公司应对投资人的损失承担连带赔偿责任"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": "25某上市公司的实际控制人贺某操纵上市公司董事会，拟以公司名义作出虚假陈述，董事会成员唐某不同意该做法，但在意见书上签了字。杉达证券承销公司董事会怀疑该上市公司存在虚假陈述的情形，但是在经过一番讨论之后，决定对此不出具保留意见。宏达公司对该股票上市提供了咨询服务。结果投资人遭受了很大的损失，对此下列分析错误的是：",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 24 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 26,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《审计法》，下列审计活动中，符合关于审计程序的法律规定的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "对较小企业单位的审计采取独任审计制，即由一个审计人员单独进行"
+      },
+      {
+       "id": "B",
+       "text": "实施审计前未向被审计单位的上级主管部门通报情况"
+      },
+      {
+       "id": "C",
+       "text": "实施审计3日前未向被审计单位送达审计通知书"
+      },
+      {
+       "id": "D",
+       "text": "审计人员进行调查时，未出示审计人员的工作证件和审计通知书副本"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 26 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 27,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《劳动合同法》，下列情形中用人单位不可以单方面解除劳动合同的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "职工潘某被人民法院判处有期徒刑2年但缓期执行"
+      },
+      {
+       "id": "B",
+       "text": "女职工陆某因严重失职给单位造成重大损失，但她尚在怀孕期间"
+      },
+      {
+       "id": "C",
+       "text": "职工孙某因工负伤且部分丧失劳动能力，医疗期结束后不能从事原工作也不能从事由用人单位另行安排的工作"
+      },
+      {
+       "id": "D",
+       "text": "公司生产经营状况发生严重困难不得不裁员，公司决定与技术骨干沈某解除劳动合同"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 27 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 28,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《房地产管理法》，有关房地产的抵押，下列哪一项表述是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "以房地产作为抵押担保，当债务人不履行债务时，抵押权人有权取得该房地产的所有权"
+      },
+      {
+       "id": "B",
+       "text": "以划拨方式取得的土地使用权，不得单独设定抵押权"
+      },
+      {
+       "id": "C",
+       "text": "抵押合同签订后，土地上新增的房屋不属于抵押财产"
+      },
+      {
+       "id": "D",
+       "text": "划拨方式取得的土地使用权上建成的房屋抵押权实现时，应先缴纳土地使用权出让金后抵押权人方可优先受偿"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 28 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 29,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "民族自决原则是现代国际法的基本原则之一，根据这个原则，下列哪项判断是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "一国国内的不同民族都有权利平等地参与该国的政治经济文化等各项事务"
+      },
+      {
+       "id": "B",
+       "text": "一国国内的不同民族都有权利依据民族自决原则，主张从该国家中分离出来，建立自己的国家"
+      },
+      {
+       "id": "C",
+       "text": "对于其他国家某一少数民族以武力方式试图从一国分离出去的活动，任何国家都有义务给予援助与支持"
+      },
+      {
+       "id": "D",
+       "text": "对于其他国家某一少数民族以武力方式试图从一国分离出去的活动，任何国家都有权利给予援助与支持"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 29 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 30,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "甲公司是瑞士一集团公司在中国的子公司。该公司将SNS柔性防护技术引入中国，在做了大量的宣传后，开始被广大用户接受并取得了较大的经济效益。原甲公司员工古某利用工作之便，违反甲公司保密规定，与乙公司合作，将甲公司的14幅摄影作品制成宣传资料向外散发，乙公司还在其宣传资料中抄袭甲公司的工程设计和产品设计图、原理、特点、说明，由此获得一定的经济利益。甲公司起诉后，法院根据《中华人民共和国著作权法》、《伯尔尼保护文学艺术作品公约》的有关规定，判决乙公司立即停止侵权、公开赔礼道歉、赔偿损失5万元。针对本案和法院的判决，下列哪项说法是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "一切国际条约均不得直接作为国内法适用"
+      },
+      {
+       "id": "B",
+       "text": "《伯尔尼保护文学艺术作品公约》可以视为中国的法律渊源"
+      },
+      {
+       "id": "C",
+       "text": "《伯尔尼保护文学艺术作品公约》不是我国法律体系的组成部分，法院的判决违反了“以法律为准绳”的司法原则"
+      },
+      {
+       "id": "D",
+       "text": "《中华人民共和国著作权法》和《伯尔尼保护文学艺术作品公约》分属不同的法律体系，法院在判决时不应同时适用"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": "【答案】",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 30 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "A2.D3.A4.C5.A6.D7.C8.C9.B10.D",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "C12.A13.C14.A15.B16.A17.B18.C19.D20.D",
+     "options": [],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 21,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "B22.C23.C24.A25.D26.B27.C28.A29.A30.B 2017年国家司法考试考点基础模拟试题及答案(3)",
+     "options": [],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 21 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 1,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "纵观自然法理论的发展史，可以大体上划分为三个基本阶段。那么下列关于自然法理论的表述中哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "中世纪的神学的自然法将上帝的意志或者理性与法的两个层次联系起来，形成多层次的法理论。代表人物奥古斯丁认为按照效力的等级，法可以被划分为四个层次：永恒法、自然法、人法和神法"
+      },
+      {
+       "id": "B",
+       "text": "古希腊的哲学自然法理论将法划分为(作为本质的)自然法与(作为现象的)实在法两个层次"
+      },
+      {
+       "id": "C",
+       "text": "伴随着神之角色的消逝，“自然”一词的内容在近代的自然法观念上发生了极大的变化，人的理性成为自然的核心含义。这种理性的自然法以对人的预设为出发点，进而认为人的基本权利是自然法的关键"
+      },
+      {
+       "id": "D",
+       "text": "自然法的含义经历了从“本质”到“神意”再到“人的理性”的演变，但其基本的认识结构并未发生变化，这种认识结构就是自然法的一元论"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "关于我国的非正式法律渊源，下列说法不正确的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "在当代中国，所有的习惯都是可以作为补充制定法的渊源的"
+      },
+      {
+       "id": "B",
+       "text": "非正式法律渊源与刑法的基本原则并不矛盾，同样可以适用在刑事法律的领域"
+      },
+      {
+       "id": "C",
+       "text": "在普通法系国家，判例是非正式的法律渊源;而在民法法系国家，判例是正式的法律渊源"
+      },
+      {
+       "id": "D",
+       "text": "《民法通则》第6条明确规定：“民事活动必须遵守法律，法律没有规定的，应当遵守国家政策。”由此可见，政策是我国的正式的法律渊源之一"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列关于法适用的步骤的哪些说法正确?",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律解释对于法律适用来说是可有可无的，不是必要的"
+      },
+      {
+       "id": "B",
+       "text": "当法律人在选择法律规范时，他必须以该国的整个法律体系为基础"
+      },
+      {
+       "id": "C",
+       "text": "法律人适用有效法律规范解决个案纠纷的这三个步骤是各自独立且严格区分的单个行为"
+      },
+      {
+       "id": "D",
+       "text": "法律人适用法律解决个案纠纷的过程，首先要查明和确认案件事实，作为小前提;其次要选择和确定与上述案件事实相符合的法律规范，作为大前提;后以整个法律体系的目的为标准，从两个前提中推导出法律决定或法律裁决"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "吴某是一个的球星，相关消息经常出现在报纸杂志上。有个记者对吴某相关的某事做了报道，但吴某认为记者的报道失实，要求记者赔礼道歉并赔偿，记者拒绝。吴某恼羞成怒，出资雇佣几个人将该记者打伤。后来司法机关介入，将吴某以涉嫌故意伤害罪拘留。吴某声称，他明知打伤记者是要负法律责任的，但是记者的报道严重失实，他忍无可忍。社会公众对吴某的行为议论纷纷。关于此事，以下说法哪些是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "吴某明知故意伤害是违法的，但还执意去做，明知故犯，应当罪加一等"
+      },
+      {
+       "id": "B",
+       "text": "吴某明知故意伤害是违法的，但还执意去做，明知故犯，体现了法的指引作用"
+      },
+      {
+       "id": "C",
+       "text": "公众对于此事的议论和不同看法，体现了法的教育作用，无论什么样的情况下，都要通过正当的合法的手段来解决纠纷"
+      },
+      {
+       "id": "D",
+       "text": "吴某是公众人物，他应当容忍自己的私人生活曝光于公众，法律对他的隐私权的保护力度也就不如普通人那么高"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "韩某有一架700万像素的“三星”数码照相机。其同事胡某因到云南旅游，向韩某借用了该相机。但因登山中保管不善，相机摔下山遭损毁。归来时，胡某购买一架500万像素的“索尼”数码相机作为赔偿，韩某不允，遂至法院起诉，要求赔偿其所借出的相同型号的相机。法院审理后对韩某的诉讼请求予以支持。对于此事件，下列说法中正确的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "韩某对此“三星”相机享有的权利是一种相对权"
+      },
+      {
+       "id": "B",
+       "text": "在没有出借前，韩某对该相机的权利所针对的义务人是不特定的"
+      },
+      {
+       "id": "C",
+       "text": "韩某的照相机被胡某毁损，韩某便拥有了向胡某要求损害赔偿的权利，胡某则有义务赔偿韩某的损失。这种权利所针对的义务属于“对人义务”"
+      },
+      {
+       "id": "D",
+       "text": "根据法院的判决，在韩某和胡某之间形成的法律关系属于保护型法律关系，同时也是一种第二性法律关系"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下面关于法的普遍性的说法错误的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "在阶级社会中，法仅规范被统治阶级的行为"
+      },
+      {
+       "id": "B",
+       "text": "在法的精神实质上，法的普遍性与法的公正性是一致的，而非矛盾的"
+      },
+      {
+       "id": "C",
+       "text": "法的普遍性表现为法调整社会生活的各个方面、各种社会关系"
+      },
+      {
+       "id": "D",
+       "text": "法在一国国家权力管辖的范围之外也有法律效力，这充分体现了法的普遍性"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列选项中哪些表现了宪法的高效力?",
+     "options": [
+      {
+       "id": "A",
+       "text": "宪法是普通法律制定的基础和依据"
+      },
+      {
+       "id": "B",
+       "text": "宪法是一国之内所有组织和个人的高行为准则"
+      },
+      {
+       "id": "C",
+       "text": "宪法是一国政治力量对比关系的全面、集中表现"
+      },
+      {
+       "id": "D",
+       "text": "在制定和修改的程序上，宪法较之比普通法律更为严格"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "澳门特别行政区行政长官必须具备的条件有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "中国公民"
+      },
+      {
+       "id": "B",
+       "text": "年满40周岁"
+      },
+      {
+       "id": "C",
+       "text": "在外国无居留权"
+      },
+      {
+       "id": "D",
+       "text": "在澳门连续居住满20年的澳门特别行政区的永久性居民"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列有关我国国家主席的论述不正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "国家主席缺位时，由国家副主席代理"
+      },
+      {
+       "id": "B",
+       "text": "中华人民共和国主席代表中华人民共和国，进行国事活动"
+      },
+      {
+       "id": "C",
+       "text": "国家主席和中央军事委员会主席一样，连续任职可以超过两届"
+      },
+      {
+       "id": "D",
+       "text": "国家主席根据全国人大或者全国人大常委会的决定，发布戒严令"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "全国人大常委会的职权之一是监督国家机关的工作。根据宪法和法律，下列有关全国人大常委会行使监督权的表述中哪些是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "全国人大常委会组成人员10人以上联名有权提出对国务院的质询案"
+      },
+      {
+       "id": "B",
+       "text": "全国人大常委会组成人员10人以上联名无权提出对中央军事委员会的质询案"
+      },
+      {
+       "id": "C",
+       "text": "全国人大常委会组成人员10人以上联名无权提出对高人民法院的质询案"
+      },
+      {
+       "id": "D",
+       "text": "全国人大常委会组成人员10人以上联名无权提出对国家主席的质询案"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列选项中关于2004年宪法修正案的内容说法正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "规定农村集体经济组织实行家庭联产承包为基础、统分结合的双层经营体制"
+      },
+      {
+       "id": "B",
+       "text": "在宪法序言关于与爱国统一战线组成结构的表述中增加“社会主义事业的建设者”"
+      },
+      {
+       "id": "C",
+       "text": "增加关于国歌的规定"
+      },
+      {
+       "id": "D",
+       "text": "明确我国将长期处于社会主义初级阶段，增加三个代表重要思想这一指导思想"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "某自治州是青海省所辖的藏族自治州，下列各项有关该自治州的论述，不正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "该自治州的人大常委会不可以制定自治条例"
+      },
+      {
+       "id": "B",
+       "text": "自治州人民代表大会制定的自治条例需要由青海省人大常委会报全国人大常委会批准后生效"
+      },
+      {
+       "id": "C",
+       "text": "自治州人民法院院长必须由藏族人民担任"
+      },
+      {
+       "id": "D",
+       "text": "自治州人民政府的州长或副州长应由藏族人民担任"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列有关秦代法律所规定的有关司法官吏渎职的犯罪中，要求明知或者故意才能构成的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "“纵囚”罪"
+      },
+      {
+       "id": "B",
+       "text": "“见知不举”罪"
+      },
+      {
+       "id": "C",
+       "text": "“失刑”罪"
+      },
+      {
+       "id": "D",
+       "text": "“不直”罪"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下面对罗马婚姻家庭法理解正确的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "实行一夫一妻的家长制家庭制度"
+      },
+      {
+       "id": "B",
+       "text": "古罗马所称的家或家族包括家父、妻、子女，但是，奴隶不包括在内"
+      },
+      {
+       "id": "C",
+       "text": "家的特点是以家父权为基础"
+      },
+      {
+       "id": "D",
+       "text": "在帝国后期，民间婚姻主要以“无夫权婚姻”为主"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "甲经销商销售乙厂生产的皮鞋，租赁了在当地很有影响的丙商场的柜台。甲出于商业目的，为推销商品、占领市场，在销售时采取了一些措施。下列措施中哪些是法律不允许的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "以乙厂厂家销售的名义推销其皮鞋"
+      },
+      {
+       "id": "B",
+       "text": "所雇佣的销售人员均身着丙商场的工作服、佩戴丙商场的标志"
+      },
+      {
+       "id": "C",
+       "text": "以明示方式给购买者价格折扣，但不入账"
+      },
+      {
+       "id": "D",
+       "text": "标明甲自己的企业名称和标记，进行让利销售"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《反不正当竞争法》，下列行为中哪些不属于不正当竞争行为?",
+     "options": [
+      {
+       "id": "A",
+       "text": "某单位工会过节为职工搞福利发给职工购物券，限定职工只能到某商店购物"
+      },
+      {
+       "id": "B",
+       "text": "某微波炉生产厂家为了促销大减价。经查，减价后的价格仍在其生产成本之上"
+      },
+      {
+       "id": "C",
+       "text": "某商场伪造用户投诉新闻散布另一商场经销的甲品牌的空调质量不及自己经销的乙品牌的空调"
+      },
+      {
+       "id": "D",
+       "text": "某商业街因扩宽马路，需要拆迁的商家纷纷以低于成本的价格抛售商品，直接影响了马路对面不需拆迁的商家的经营"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "某小型五金商店的仓库屋顶漏水，导致库内存放的质量合格的接线板受潮。顾客甲从该店购买接线板，在正常使用时发生漏电，致使甲右臂触电伤残。关于甲的损失，以下说法正确的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲只能向该五金商店要求赔偿"
+      },
+      {
+       "id": "B",
+       "text": "甲还可以获得精神损害赔偿"
+      },
+      {
+       "id": "C",
+       "text": "甲要求赔偿的诉讼时效为二年"
+      },
+      {
+       "id": "D",
+       "text": "五金商店赔偿后有权向接线板的生产者要求赔偿"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "依据《商业银行法》的规定，下列表述中不正确的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "商业银行的工作人员不得在任何组织中兼职"
+      },
+      {
+       "id": "B",
+       "text": "商业银行的高级管理人员及信贷业务人员不能从本银行取得贷款"
+      },
+      {
+       "id": "C",
+       "text": "商业银行合并分立解散需要报经中国人民银行的批准"
+      },
+      {
+       "id": "D",
+       "text": "因经济犯罪被判处刑罚，刑满释放未逾5年的，不能担任商业银行的高级管理人员"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "马某是某律师事务所律师，接受发起人的委托，为其发起成立的大地股份有限公司发行股票出具了法律意见书，在该股票承销期即将届满时，马某认购了1000股。对马某的这种行为，证券监管机构可以采用下列何种方式予以处罚?",
+     "options": [
+      {
+       "id": "A",
+       "text": "责令依法处理非法持有的股票"
+      },
+      {
+       "id": "B",
+       "text": "没收违法所得"
+      },
+      {
+       "id": "C",
+       "text": "处以所认购股票等值以下的罚款"
+      },
+      {
+       "id": "D",
+       "text": "吊销其从事证券业务资格"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "某市国税局根据税收征收管理法责令某企业限期缴纳应纳税款，在限期内发现该企业有转移财产的迹象。在此情况下，税务局可以依法采取下列哪些措施?",
+     "options": [
+      {
+       "id": "A",
+       "text": "可以责成该企业提供纳税担保"
+      },
+      {
+       "id": "B",
+       "text": "可以经税务局长批准书面通知该企业的开户银行暂停支付其相当于应纳税款的存款"
+      },
+      {
+       "id": "C",
+       "text": "可以经税务局长批准书面通知该企业的开户银行扣缴其相当于应纳税款的存款"
+      },
+      {
+       "id": "D",
+       "text": "可以经税务局长批准扣押该企业价值相当于应纳税款的货物"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 21,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《劳动合同法》，在下列哪些情况下，用人单位应当向劳动者支付经济补偿?",
+     "options": [
+      {
+       "id": "A",
+       "text": "甲公司未依法为员工赵某缴纳社会保险费，赵某通知甲公司解除劳动合同"
+      },
+      {
+       "id": "B",
+       "text": "乙公司提出与员工钱某解除劳动合同，经双方协商一致解除劳动合同"
+      },
+      {
+       "id": "C",
+       "text": "丙公司员工孙某不能胜任工作，经过培训或者调整工作岗位，仍不能胜任工作，丙公司提前三十天书面通知其解除劳动合同"
+      },
+      {
+       "id": "D",
+       "text": "丁公司新录用的员工李某在试用期内被证明不符合录用条件，丁公司通知其解除劳动合同"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 21 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 22,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "某县劳动局对其境内的一家煤矿进行例行检查，发现该煤矿的劳动安全设施不符合国家规定，根据《劳动合同法》的规定，劳动局可以作出何种处理?",
+     "options": [
+      {
+       "id": "A",
+       "text": "责令改正"
+      },
+      {
+       "id": "B",
+       "text": "罚款"
+      },
+      {
+       "id": "C",
+       "text": "责令停产整顿"
+      },
+      {
+       "id": "D",
+       "text": "吊销营业执照"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 22 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 23,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "关于劳动争议仲裁委员会及《仲裁法》中的仲裁委员会，下列说法正确的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "二者设立规定不同，前者按县、市、市辖区设立，后者不按行政区划层层设立"
+      },
+      {
+       "id": "B",
+       "text": "受理案件性质不同，前者受理劳动争议案件，后者受理平等主体之间发生的合同纠纷和其他财产权益纠纷"
+      },
+      {
+       "id": "C",
+       "text": "受理案件范围不同，县、市、市辖区劳动争议仲裁委员会负责行政区域内发生的劳动争议案件，而后者可受理本行政区域以外纠纷"
+      },
+      {
+       "id": "D",
+       "text": "前者的仲裁裁决并不立即发生法律效力，后者的仲裁裁决书自作出之日起发生法律效力"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 23 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 24,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "四方物流公司与某村委会签订土地使用权转让合同，合同约定：村委会将50亩集体土地使用权转让给四方公司，用于建仓库。合同签订后，四方公司支付了2000万元的价款，并先后投入了1000万元的工程建设款。可是，工程还未完工，市政府开始清理整顿土地市场，将此工程列为非法用地项目，责令其停建。关于本案以下说法正确的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "农村集体土地不能转让，四方公司只有按照有关规定，报批国家建设项目，向政府土地管理部门申请用地，通过土地征收和国有土地使用权出让程序，才能使用这块土地"
+      },
+      {
+       "id": "B",
+       "text": "农村集体土地不能转让，但可以出租。四方公司可以通过长期租用这块土地进行使用"
+      },
+      {
+       "id": "C",
+       "text": "农村集体土地不能转让、出租，但可以联营。本案如采用四方公司出资、村委会出地的联营形式，经县级以上人民政府批准后，即为合法"
+      },
+      {
+       "id": "D",
+       "text": "农村集体土地可以依法转让，本案合法，但应补办有关手续"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 24 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 25,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "在下列哪些情况下，政府可以依照《土地管理法》的规定，收回国有土地使用权?",
+     "options": [
+      {
+       "id": "A",
+       "text": "某房地产开发公司有偿取得土地使用权后，因资金困难无力偿债，向人民法院提出破产申请"
+      },
+      {
+       "id": "B",
+       "text": "原用地单位系国有企业，现已通过股份制改造，被一家私营企业控股"
+      },
+      {
+       "id": "C",
+       "text": "县政府超越批准权限，将一片农用地批给某外商用于建设别墅区"
+      },
+      {
+       "id": "D",
+       "text": "某工厂的自用铁路，因该厂转产，长期弃置失修，现已经核准报废"
+      }
+     ],
+     "answer": "D",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 25 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 26,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据我国《环境保护法》的规定，下列关于污染物排放标准制定的说法正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "国务院环境保护行政主管部门有权制定国家污染物排放标准"
+      },
+      {
+       "id": "B",
+       "text": "省、自治区、直辖市人民政府对国家污染物排放标准中未作规定的项目，可以制定地方污染物排放标准"
+      },
+      {
+       "id": "C",
+       "text": "对国家污染物排放标准中已作规定的项目，县级环境保护行政主管部门可以制定严于国家标准的地方污染物排放标准"
+      },
+      {
+       "id": "D",
+       "text": "地方污染物排放标准须报国务院环境保护行政主管部门备案"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 26 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 27,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "假设某国分立为两个新的国家甲和乙。A国立即向甲国发表了照会表示对甲国的承认，B国与乙国建立了正式的外交关系，C国与甲国共同参加了一个新的国际环境条约，D国在乙国建立了一个商务机构。根据国际法中的承认制度，以下说法错误的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "A国的做法是对甲国的明示承认"
+      },
+      {
+       "id": "B",
+       "text": "B国的做法是对乙国的明示承认"
+      },
+      {
+       "id": "C",
+       "text": "C国的做法是对甲国的默示承认"
+      },
+      {
+       "id": "D",
+       "text": "D国的做法是对乙国的默示承认"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 27 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 28,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据《联合国宪章》，对于秘书长的选举程序，下列哪些表述是错误的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "由联合国安理会采取关于程序性事项的投票程序，直接表决选出秘书长"
+      },
+      {
+       "id": "B",
+       "text": "由联合国大会直接选举，大会成员2/3多数通过"
+      },
+      {
+       "id": "C",
+       "text": "由安理会采取实质性事项表决程序推荐秘书长候选人，经联合国大会以简单多数表决通过"
+      },
+      {
+       "id": "D",
+       "text": "由安理会采取程序性事项表决程序推荐秘书长候选人，经联合国大会表决获2/3多数通过"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 28 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 29,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "国际法院在对国家间的争端行使管辖权时，应满足以下哪些任一条件：",
+     "options": [
+      {
+       "id": "A",
+       "text": "争端当事国一方在另一方不同意的情况下，将争端提交国际法院"
+      },
+      {
+       "id": "B",
+       "text": "争端当事国双方均为《国际法院规约》的当事国，且都声明接受国际法院根据《国际法院规约》第36条规定的管辖权"
+      },
+      {
+       "id": "C",
+       "text": "争端当事国双方达成协议，同意将问题提交国际法院解决"
+      },
+      {
+       "id": "D",
+       "text": "争端当事国双方同为当事国的国际条约中规定争端应由国际法院解决的国家"
+      }
+     ],
+     "answer": "A",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 29 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 30,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据高人民法院《关于人民法院认可台湾地区有关法院民事判决的规定》的相关规定，下列选项不正确的有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "人民法院受理认可台湾地区有关法院民事判决的申请后，对当事人就同一案件事实起诉的，不予受理"
+      },
+      {
+       "id": "B",
+       "text": "案件虽经台湾地区有关法院判决，但当事人未申请认可，而是就同一案件事实向人民法院提起诉讼的，不予受理"
+      },
+      {
+       "id": "C",
+       "text": "人民法院受理认可申请后，作出裁定前，申请人要求撤回申请的，可以允许"
+      },
+      {
+       "id": "D",
+       "text": "对人民法院不予认可的民事判决，申请人不得再提出申请，但可以就同一案件事实向人民法院提起诉讼"
+      }
+     ],
+     "answer": "B",
+     "answerFrom": "答案附录",
+     "analysis": null,
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 30 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 31,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据我国的司法解释，我国法院在依法应适用外国法律时，如果该外国的不同地区实施不同的法律，应如何确定准据法?",
+     "options": [
+      {
+       "id": "A",
+       "text": "依据该国的区际冲突规则确定准据法"
+      },
+      {
+       "id": "B",
+       "text": "可以直接选择适用该国任一地区的实体法"
+      },
+      {
+       "id": "C",
+       "text": "在无法根据该国的区际冲突规则确定时，依据密切联系原则确定准据法"
+      },
+      {
+       "id": "D",
+       "text": "依当事人的住所地确定准据法"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 31 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 32,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "依据我国法律的规定，在下列选项中，当事人不得用书面协议选择其他国家法院管辖的案件有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "在中国履行的中外合资经营企业合同纠纷"
+      },
+      {
+       "id": "B",
+       "text": "在中国签定的国际货物买卖合同纠纷"
+      },
+      {
+       "id": "C",
+       "text": "接受外国公司技术转让的合同纠纷"
+      },
+      {
+       "id": "D",
+       "text": "因处于我国的不动产而发生的所有权纠纷"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 32 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 33,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "根据我国《反倾销条例》规定，倾销进口产品的出口经营者在反倾销调查期间，可向商务部作出改变价格或停止以倾销价格出口的价格。有关价格的规定，下列哪些选项是不正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "商务部可以向出口经营者提出价格的建议"
+      },
+      {
+       "id": "B",
+       "text": "商务部在对倾销及其损害作出肯定的初步裁定之前可以寻求或接受价格"
+      },
+      {
+       "id": "C",
+       "text": "对出口经营者作出的价格，商务部应予接受"
+      },
+      {
+       "id": "D",
+       "text": "出口经营者违反其价格的，商务部可以采取保障措施"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 33 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 34,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "2006年7月，甲公司与乙公司签订了一项买卖运动器材的国际货物销售合同。乙公司作为买方在收到货物后发现其与合同约定不符。依据1980年《联合国国际货物销售合同公约》的规定，下列哪些表述是正确的?",
+     "options": [
+      {
+       "id": "A",
+       "text": "如果货物与合同不符的情形构成根本违反合同，乙公司可以解除合同"
+      },
+      {
+       "id": "B",
+       "text": "根据货物与合同不符的情形，乙公司可以同时要求减价和赔偿损失"
+      },
+      {
+       "id": "C",
+       "text": "只有在货物与合同不符的情形构成根本违反合同时，乙公司关于交付替代物的要求才应当被支持"
+      },
+      {
+       "id": "D",
+       "text": "如果收到的货物数量大于合同规定的数量，乙应当拒绝接受多交部分的货物"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 34 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 35,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "某国A公司(卖方)与中国B公司(买方)订立了一份向中国进口化肥的合同。合同规定，2004年1月30日前开出信用证，2月5日前装船。1月28日买方开来信用证，有效期至2月10日。由于卖方按期装货发生困难，故电请买方将装船期限延至2月15日，并将信用证有效期延长至2月20日，买方回电表示同意，但未通知开证银行。2月14日货物装船后，卖方到银行议付时，遭到拒绝。关于本案，下列选项中正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "银行不能拒付，因为信用证的装船期限已经延至2月15日，实际装船日与之相符"
+      },
+      {
+       "id": "B",
+       "text": "银行有权拒付，因为信用证已到期"
+      },
+      {
+       "id": "C",
+       "text": "对信用证的修改只要买卖双方同意即可，不用通知银行"
+      },
+      {
+       "id": "D",
+       "text": "本案开证申请人应为中国B公司"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 35 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 36,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "美国甲公司以CIF价与中国乙公司签订了向中国出口一批变形金钢玩具的合同，合同总价13.7万美元，货物运输应当投保一切险，价款采用货到汇付的方式。在合同约定的交货时间，美国公司将共11，200包货物装上承运人丙公司的一艘货轮，船长签发了已装船清洁提单。货到目的地，经中国质量检验机构检验发现下列情况：(1)因2360包货物包装破损，部分玩具漏出，因挤压受损;(2)实收货物11，020包，短量180包。关于本案，下列选项正确的有哪些?",
+     "options": [
+      {
+       "id": "A",
+       "text": "因货物已经受损，中国公司无须再将货款汇付给美国公司"
+      },
+      {
+       "id": "B",
+       "text": "承运人应当对包装破损和短量承担赔偿责任"
+      },
+      {
+       "id": "C",
+       "text": "保险公司应当对包装破损和短量承担赔偿责任"
+      },
+      {
+       "id": "D",
+       "text": "保险公司无须承担包装破损和短量的损失，因为这些损失应当由承运人承担"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 36 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 37,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "有关法律职业道德和法律职业责任的关系，下列表述正确的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律职业道德是法律职业责任的基础"
+      },
+      {
+       "id": "B",
+       "text": "法律职业道德是法律职业责任的体现"
+      },
+      {
+       "id": "C",
+       "text": "法律职业责任是法律职业道德的保障"
+      },
+      {
+       "id": "D",
+       "text": "法律职业道德和法律职业责任二者相辅相成，缺一不可"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 37 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 38,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "下列哪些人员不得担任人民检察院检察官?",
+     "options": [
+      {
+       "id": "A",
+       "text": "小王，曾被开除公职"
+      },
+      {
+       "id": "B",
+       "text": "张某，曾被警告处分过"
+      },
+      {
+       "id": "C",
+       "text": "刘某，刚刚年满二十二周岁"
+      },
+      {
+       "id": "D",
+       "text": "韩某，曾因犯罪受过刑事处罚"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 38 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 39,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "参加合议庭审判或者独任审判案件是法官工作的中心，这也是法官基本的职责，下列属于法官的审判职责的是：",
+     "options": [
+      {
+       "id": "A",
+       "text": "领导书记员的工作"
+      },
+      {
+       "id": "B",
+       "text": "指导人民调解委员会的调解工作"
+      },
+      {
+       "id": "C",
+       "text": "依法参加合议庭审判或者独任审判第一审案件"
+      },
+      {
+       "id": "D",
+       "text": "依法参加合议庭审判不服第一审判决、裁定提出的上诉案件的审判"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 39 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 40,
+     "type": "single",
+     "subject": "国际法",
+     "stem": "几个律师准备筹办一家立通律师事务所，已经发布了律师招聘广告，并想要了解一些关于律师执业的条件，下列说法不正确的是有：",
+     "options": [
+      {
+       "id": "A",
+       "text": "小周已经具有律师资格，并且在律师事务所实习满1年，品行良好，这是申请律师执业证书的积极条件"
+      },
+      {
+       "id": "B",
+       "text": "贾某因为失火罪受过刑事处罚，这种情况是不可以被颁发律师执业证书的"
+      },
+      {
+       "id": "C",
+       "text": "老孙曾经被开除公职，但是经过一定的年限，可以颁发律师执业证书"
+      },
+      {
+       "id": "D",
+       "text": "肖某曾经被吊销律师执业证书，但是已经经过一年年限，所以可以"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": "=司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年国家统一法律职业资格考试将于6月15日起报名 2026年国家统一法律职业资格考试公告（9月12日、13日和10月18日举行考试） 2026年国家统一法律职业资格考试公告相关政策规定问答 2026年国家统一法律职业资格考试大纲将于近日出版发行！ 2025年国家统一法律职业资格主观题考试合格分数线公布查看国家司法考试全部文档 >> 2017年国家司法考试考点基础模拟试题及.docx 立即下载Word高清文档，方便收藏和打印（18982字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年黑龙江法律职业资格考试时间：客观题9月1",
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/8572848.html",
+      "anchor": "（未分小节） 第 40 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

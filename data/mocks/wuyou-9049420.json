@@ -1,0 +1,885 @@
+{
+ "id": "wuyou-9049420",
+ "institutionId": "wuyou",
+ "institution": "无忧考网（转载）",
+ "series": "2018国家司法考试《卷一》练习题及答案（1）",
+ "year": 2018,
+ "paper": "一",
+ "kind": "mock",
+ "tier": "C",
+ "channel": "article-gbk",
+ "questionCount": 30,
+ "usableCount": 1,
+ "incompleteCount": 29,
+ "fetchedAt": "2026-12-09T20:03:38.893Z",
+ "parsedAt": "2026-12-09",
+ "source": {
+  "url": "https://www.51test.net/show/9049420.html",
+  "site": "www.51test.net",
+  "title": "2018国家司法考试《卷一》练习题及答案（1）",
+  "fetchedAt": "2026-12-09T20:03:38.893Z",
+  "declaredBy": null
+ },
+ "usage": "题干、选项、答案、解析均照录该机构公开发布稿，未改动、未补写；答案是机构给的，不是司法部答案。只作题库语料，对外展示必须同时标出机构、期次和原文链接；没有经过人工复核前一律按待审处理。",
+ "note": "目录页发现",
+ "sections": [
+  {
+   "heading": "（未分小节）",
+   "type": null,
+   "subject": null,
+   "note": "2018国家司法考试《卷一》练习题及答案（1） 首页 > 司法考试 > 模拟试题 > 2018国家司法考试《卷一》练习题及答案（1） 2018国家司法考试《卷一》练习题及答案（1） 时间：2018-08-21 10:53:00 [字体： 小 中 大 ] 【# 国家司法考试 #】为了帮助各位考生系统的复习司法考试，全面的了解司法考试的相关重点， © 无忧考网 整理了2018国家司法考试《卷一》练习题及答案（1），希望对您参加本次考试有所帮助！",
+   "questions": [
+    {
+     "no": 1,
+     "type": "single",
+     "subject": null,
+     "stem": "牢固树立公平正义理念，应当做到合理合法。这里的合理不包括()",
+     "options": [
+      {
+       "id": "A",
+       "text": "权力行使应当符合法律赋予该项权力的目的"
+      },
+      {
+       "id": "B",
+       "text": "案件与处理结果轻重相当"
+      },
+      {
+       "id": "C",
+       "text": "执法者和社会成员的行为要依法进行"
+      },
+      {
+       "id": "D",
+       "text": "同样情形同样处理"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 1 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": null,
+     "stem": "()是严格执法的合法性基础。",
+     "options": [
+      {
+       "id": "A",
+       "text": "职权由法定"
+      },
+      {
+       "id": "B",
+       "text": "有权必有责"
+      },
+      {
+       "id": "C",
+       "text": "用权受监督"
+      },
+      {
+       "id": "D",
+       "text": "违法受追究"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "subject": null,
+     "stem": "牢固树立公平正义理念，应当做到及时高效。这里的及时高效不包括()",
+     "options": [
+      {
+       "id": "A",
+       "text": "提高时间效率"
+      },
+      {
+       "id": "B",
+       "text": "提高物质效率"
+      },
+      {
+       "id": "C",
+       "text": "提高制度的科学性"
+      },
+      {
+       "id": "D",
+       "text": "克服执法者的随意性"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 3 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": null,
+     "stem": "法治区别于人治的重要标志是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "严格依法办事"
+      },
+      {
+       "id": "B",
+       "text": "法律面前人人平等"
+      },
+      {
+       "id": "C",
+       "text": "树立和维护法律权威"
+      },
+      {
+       "id": "D",
+       "text": "职权法定"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 5,
+     "type": "single",
+     "subject": null,
+     "stem": "关于社会主义法治理念的理解，下列说法正确的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "依法治国理念的基本含义是依据法律政策而不是个人的意志管理国家和社会事务"
+      },
+      {
+       "id": "B",
+       "text": "执法机关的权力必须严格依照法定权限、程序行使，但不是整个行使过程都必须受到严格的监督和制约"
+      },
+      {
+       "id": "C",
+       "text": "树立程序公正的理念要求政法机关应当以实现程序公正为目标"
+      },
+      {
+       "id": "D",
+       "text": "要做到平等对待，只要反对特权就可以了"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 5 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": null,
+     "stem": "下列选项中，不属于责任法定原则要求的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "法无明文规定不处罚"
+      },
+      {
+       "id": "B",
+       "text": "法不溯及既往"
+      },
+      {
+       "id": "C",
+       "text": "罪刑法定主义"
+      },
+      {
+       "id": "D",
+       "text": "无罪推定"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 7,
+     "type": "single",
+     "subject": null,
+     "stem": "关于法律规范的效力问题，下列选项中说法正确的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "天津市的地方性法规和北京市的地方性法规发生冲突，由全国人大常委会裁决"
+      },
+      {
+       "id": "B",
+       "text": "部门规章的效力高于地方性规章"
+      },
+      {
+       "id": "C",
+       "text": "一般情况下，在法的实践效力上，程序法从新，实体法从旧"
+      },
+      {
+       "id": "D",
+       "text": "上位法优于下位法的意思是说在司法实践中总是优先适用上位法"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 7 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": null,
+     "stem": "下列选项中不属于实证主义法学和非实证主义法学的共同主张的有()",
+     "options": [
+      {
+       "id": "A",
+       "text": "良法亦法"
+      },
+      {
+       "id": "B",
+       "text": "法律与道德在内容上有重合之处，法律是最低限度的道德"
+      },
+      {
+       "id": "C",
+       "text": "法律是一种社会规范，具有规范性"
+      },
+      {
+       "id": "D",
+       "text": "法律与道德没有本质上的必然联系"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 9,
+     "type": "single",
+     "subject": null,
+     "stem": "西方法律格言说：“任何人不得因为自己的错误利益而获得利益。”关于这个格言的理解，下列哪一项说法错误的?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "错误不是构成合法利益的前提"
+      },
+      {
+       "id": "B",
+       "text": "任何时候，行为人只要没有错误，就应获得利益"
+      },
+      {
+       "id": "C",
+       "text": "任何人只要行为正确，其利益就应该得到保护"
+      },
+      {
+       "id": "D",
+       "text": "利益的获得在一定程度上取决于行为正确与否"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 9 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": "法理学",
+     "stem": "下列关于法律解释的说法中错误的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "只有当法律文本中出现歧义的时候才存在法律解释问题"
+      },
+      {
+       "id": "B",
+       "text": "对任何法律条文的进行解释，都必须首先从文意解释入手"
+      },
+      {
+       "id": "C",
+       "text": "如果文意解释得到的结果是单一的，则无需运用其他解释方法"
+      },
+      {
+       "id": "D",
+       "text": "法律解释是法律适用的基础"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 11,
+     "type": "single",
+     "subject": "民法",
+     "stem": "某家族存在如下习惯：“未按时参加家族祭祀祖先活动者，视为藐视祖先，因而剥夺其继承权”。家族成员A未能按时参加当年的祭祀活动而被剥夺了遗产的继承权。后A诉至人民法院。他所持的理由有两点：其一、A本身既缺乏劳动收入，又缺乏生活来源;其二，《中华人民共和国继承法》第13条第2款规定：“对生活有特殊困难的缺乏劳动能力的继承人，分配遗产时，应当予以照顾。”对于这个案件，下列说法正确的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "习惯是我国法律的正式渊源，法官在处理案件的时候应当首先选择适用习惯;"
+      },
+      {
+       "id": "B",
+       "text": "在法律适用过程中只有法的正式渊源才是法律推理的前提，非正式渊源(如习惯)不能成为法律推理的前提;"
+      },
+      {
+       "id": "C",
+       "text": "非正式渊源没有法律效力，本案中的家族习惯不应当成为剥夺家族成员继承权的理由;"
+      },
+      {
+       "id": "D",
+       "text": "在具体的法律推理过程中，法官应当首先考虑适用法的正式渊源，只有在没有正式渊源作为依据的情况下才能适用非正式渊源。"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 11 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": null,
+     "stem": "西方有法律谚语说：“法律不理会琐碎之事”，关于这句格言理解错误的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "法律不规定和处理过于轻微的事情，只规定和处理较为重大的事情"
+      },
+      {
+       "id": "B",
+       "text": "法律不理会琐碎之事，说明刑法应该具有谦抑性"
+      },
+      {
+       "id": "C",
+       "text": "琐碎之事不是法律调整的对象，应该留给宗教道德等其他社会规范"
+      },
+      {
+       "id": "D",
+       "text": "只要行为人认为是琐碎之事的，就可以不服从法律"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 13,
+     "type": "single",
+     "subject": null,
+     "stem": "关于“八议”制度，下列选项中的说法正确的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "八议制度是一种法律上公开保护贵族、官僚的等级特权，使他们在违法犯罪时得以减轻或免除其刑罚的制度"
+      },
+      {
+       "id": "B",
+       "text": "八议首次入律是隋朝的《开皇律》"
+      },
+      {
+       "id": "C",
+       "text": "八议制度来源于《论语》中规定的“八辟”之法"
+      },
+      {
+       "id": "D",
+       "text": "八议中的议宾是指外国人"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 13 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": null,
+     "stem": "《旧唐书》记载：兴平县人上官兴，因醉杀人亡窜，吏执其父下狱，兴自首请罪，以出其父。京兆尹杜悰、御史中丞宇文鼎，以其首罪免其父，有光孝义，请减死配流。彦威与谏官上言曰：“杀人者死，百王共守。若许杀人不死，是教杀人。兴虽免死，不合减死。”诏竟许决流。关于这段史料的理解，错误的选项是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "伤害他人的行为不适用自首"
+      },
+      {
+       "id": "B",
+       "text": "自首要求犯罪“未发”，上官兴自首在官府已经立案并抓获了其父亲，其行为不属于自首"
+      },
+      {
+       "id": "C",
+       "text": "按照唐律规定，出于孝道自首可以减刑"
+      },
+      {
+       "id": "D",
+       "text": "本案例反映了“礼”与“法”之间的冲突"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 15,
+     "type": "single",
+     "subject": "司法制度和法律职业道德",
+     "stem": "关于清末司法制度的改革，下列说法错误的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "改刑部为大理院，实行审检合署"
+      },
+      {
+       "id": "B",
+       "text": "建立新式监狱，改良狱政管理"
+      },
+      {
+       "id": "C",
+       "text": "在诉讼程序上实行四级三审"
+      },
+      {
+       "id": "D",
+       "text": "在审判制度上允许辩论，实行回避，审判公开"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 15 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": null,
+     "stem": "人们常形容英国早期的衡平法的诉讼程序时说“衡平法是‘大法官’的脚步，可大可小”，其含义最确切的是：()",
+     "options": [
+      {
+       "id": "A",
+       "text": "衡平法是大法官自己创制的，由大法官自由支配"
+      },
+      {
+       "id": "B",
+       "text": "衡平法是普通法的重要补充，但较普通法有更大的自主性"
+      },
+      {
+       "id": "C",
+       "text": "衡平法是英国法渊源之一，属于判例法的一种"
+      },
+      {
+       "id": "D",
+       "text": "其程序简捷，无须严格遵循先例，大法官具有极大的自由裁量权"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 17,
+     "type": "single",
+     "subject": null,
+     "stem": "下列有关我国选举制度基本原则的论述正确的是：()",
+     "options": [
+      {
+       "id": "A",
+       "text": "选举权的普遍性原则要求我国公民只要年满18周岁，都拥有选举权和被选举权"
+      },
+      {
+       "id": "B",
+       "text": "选举权的平等性原则要求在各级人民代表大会中，每一代表所代表的人口数都是相等的"
+      },
+      {
+       "id": "C",
+       "text": "我国各级人大代表都是选民直接选举产生的"
+      },
+      {
+       "id": "D",
+       "text": "秘密投票原则要求如果选民是文盲就不能参加投票，因为其如果委托别人代写，就违背了秘密投票原则"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 17 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": "法理学",
+     "stem": "下列有关宪法法律效力的哪一项表述是正确的?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "在不成文宪法的国家中，宪法的法律效力高于其他法律"
+      },
+      {
+       "id": "B",
+       "text": "在我国，任何法律法规都不得与宪法规范、宪法基本原则和宪法精神相抵触"
+      },
+      {
+       "id": "C",
+       "text": "宪法的法律效力主要表现为对公民的行为约束"
+      },
+      {
+       "id": "D",
+       "text": "宪法的法律效力不具有任何强制性"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 19,
+     "type": "single",
+     "subject": null,
+     "stem": "钱某因故意杀人罪被判处无期徒刑，剥夺政治权利终身。在行刑期间，他不能享有以下哪项权利?()",
+     "options": [
+      {
+       "id": "A",
+       "text": "信奉天主教的自由"
+      },
+      {
+       "id": "B",
+       "text": "控告国家机关工作人员的权利"
+      },
+      {
+       "id": "C",
+       "text": "继承其父遗产的权利"
+      },
+      {
+       "id": "D",
+       "text": "撰写文章发表自己对文化建设的意见的自由"
+      }
+     ],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 19 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": null,
+     "stem": "下列选项中，国家的政权组织形式不属于议会制君主立宪制的是()",
+     "options": [
+      {
+       "id": "A",
+       "text": "英国"
+      },
+      {
+       "id": "B",
+       "text": "西班牙"
+      },
+      {
+       "id": "C",
+       "text": "比利时"
+      },
+      {
+       "id": "D",
+       "text": "约旦"
+      }
+     ],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": "【答案】 1.",
+     "point": null,
+     "incomplete": null,
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：A",
+     "options": [],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": "3.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 2 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 4,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：A",
+     "options": [],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": "5.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 4 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 6,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：D",
+     "options": [],
+     "answer": "C",
+     "answerFrom": null,
+     "analysis": "7.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 6 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 8,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：D",
+     "options": [],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": "9.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 8 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 10,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：A",
+     "options": [],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": "11.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 10 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 12,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：D",
+     "options": [],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": "13.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 12 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 14,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：C",
+     "options": [],
+     "answer": "A",
+     "answerFrom": null,
+     "analysis": "15.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 14 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 16,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：D",
+     "options": [],
+     "answer": "B",
+     "answerFrom": null,
+     "analysis": "17.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 16 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 18,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：B",
+     "options": [],
+     "answer": "D",
+     "answerFrom": null,
+     "analysis": "19.",
+     "point": null,
+     "incomplete": "缺选项",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 18 题",
+      "site": "www.51test.net"
+     }
+    },
+    {
+     "no": 20,
+     "type": "single",
+     "subject": null,
+     "stem": "答案：D =司法考试试题推荐= 2017年国家司法考试试卷一真题及答案 2017年国家司法考试试卷二真题及答案 2017年国家司法考试试卷三真题及答案 2017年国家司法考试试卷四真题及答案 2016年国家司法考试试卷三真题及答案查看国家司法考试全部真题>> =司法考试文档推荐= 2026年国家统一法律职业资格考试将于6月15日起报名 2026年国家统一法律职业资格考试公告（9月12日、13日和10月18日举行考试） 2026年国家统一法律职业资格考试公告相关政策规定问答 2026年国家统一法律职业资格考试大纲将于近日出版发行！ 2025年国家统一法律职业资格主观题考试合格分数线公布查看国家司法考试全部文档 >> 2018国家司法考试《卷一》练习题及答案.docx 立即下载Word高清文档，方便收藏和打印（3280字）编辑推荐：下载Word文档司法考试热点文章排行榜 2026年国家统一法律职业资格考试大纲将于近日出版 2026年国家统一法律职业资格考试公告（9月12日 2026年法律职业资格考试时间：客观题9月12日、 2026年北京法考报名入口：www.moj.gov 2026年云南法考报名入口：www.moj.gov 2026年贵州法考报名入口：www.moj.gov 2026年新疆法考报名入口：www.moj.gov 2026年山东法考报名入口：www.moj.gov",
+     "options": [],
+     "answer": null,
+     "answerFrom": null,
+     "analysis": null,
+     "point": null,
+     "incomplete": "缺选项；缺答案",
+     "source": {
+      "url": "https://www.51test.net/show/9049420.html",
+      "anchor": "（未分小节） 第 20 题",
+      "site": "www.51test.net"
+     }
+    }
+   ]
+  }
+ ]
+}

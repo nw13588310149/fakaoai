@@ -96,7 +96,19 @@ export function validateContent(deck: ContentDeck): DeckProblem[] {
 
   for (const q of deck.questions) {
     if (blank(q.stem)) error(q.id, '没有题干');
-    if (q.origin !== undefined && (q.origin?.kind !== 'recall' || !Number.isInteger(q.origin.year) || q.origin.year < 2002)) error(q.id, '出处要写明是哪一年的回忆版真题');
+    const origin = q.origin;
+    if (origin !== undefined) {
+      const okKind = origin?.kind === 'recall' || origin?.kind === 'mock';
+      if (!okKind) error(q.id, '出处要么是考生回忆版真题（recall），要么是机构模拟题（mock）');
+      else if (!Number.isInteger(origin.year) || origin.year < 2002) error(q.id, '出处要写明是哪一年的');
+      else if (origin.kind === 'mock') {
+        /* 模拟题不写机构和套次就没法标来源，等于把机构题当自己出的题 */
+        if (blank(origin.institution)) error(q.id, '机构模拟题要写明是哪家机构出的');
+        if (blank(origin.series)) error(q.id, '机构模拟题要写明是哪一套（期次/卷别）');
+        if (blank(origin.url)) warn(q.id, '机构模拟题没有附原文链接，核对不了出处');
+      }
+    }
+    if (q.difficulty !== undefined && ![1, 2, 3].includes(q.difficulty)) error(q.id, '难度要是 1、2、3 之一');
     for (const o of q.options) {
       if (blank(o.text)) error(q.id, `选项 ${o.id} 没有文字`);
       if (blank(o.why)) error(q.id, `选项 ${o.id} 没有写为什么对或错`);
