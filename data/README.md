@@ -1,6 +1,6 @@
 # 法考资料库（data/）
 
-生成时间：2026-12-09　｜　生成脚本：`node scripts/build-data-index.js`
+生成时间：2026-12-10　｜　生成脚本：`node scripts/build-data-index.js`
 
 这份资料库是给 AI 法考项目用的**真实抓取语料**，不是编的。每条都能回溯到 `data/sources.json` 里的出处。
 
@@ -94,13 +94,6 @@
 结构：`{ id, institution, series, year, source{url,site,title}, sections[{ heading, subject, questions[{ no, stem, options[], answer, analysis, source{url,anchor} }] }] }`。`incomplete` 标出源本身残缺的地方，入题库时会被挡掉。
 
 怎么补：`node scripts/mock-fetch.mjs`（抓取）→ `node scripts/mock-parse.mjs`（拆题）→ `node scripts/build-mock-deck.mjs`（组装成题库）；机构官网拿不到、手上有文件的用 `node scripts/mock-import.mjs` 导入。细节见 `docs/11`。
-
-
-### 主观题（`data\mocks\subjective\juexiao-subjective.json`）
-
-觉晓法考的**主观题**：389 道大题 / 2082 个设问，其中 389 道带参考答案与采分点。
-科目分布：民法 47、民诉 36、商法 36、刑法 81、刑诉 119、行政法 70。
-进不了客观题题库（引擎要四个选项），是主观题练习与 AI 批改的语料，逐题带 `source.url`。
 
 
 ## 五、考试结构与合格线（官方口径）

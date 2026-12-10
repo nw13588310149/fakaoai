@@ -50,28 +50,42 @@
    "status": "partial",
    "channels": [
     {
-     "type": "官网",
+     "type": "官网课后练习/解析 API",
+     "url": "http://www.houdask.com/api/center/khlx/question/get/qts",
+     "status": "blocked:login",
+     "evidence": "解析页 /site/hd/resources/views/personal/analy.html 里调三个接口：/api/center/khlx/qtRecord/get/new、/api/center/khlx/question/get/qts、/api/center/khlx/question/get/qt/ids。实测 POST qts 先 302 到 /api/sys/login 并下发 hd.token cookie；带 cookie 重试返回 {\"code\":\"1009\",\"message\":\"您还没有登录，请先登录\"}。题库接口要登录态，且没有公开的卷/章节列表接口。",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "题库后台（厚大爱题库）",
+     "url": "http://hdtk.houdask.com/hdapp/a/login",
+     "status": "blocked:login",
+     "evidence": "hdtk.houdask.com 236 字节跳转页 → /hdapp/a/login，标题「厚大爱题库管理系统 登录」；/hdapp/ 下所有路径都指回同一个登录页（12,175 字节），/hdapp/api/ 是 404",
+     "checkedAt": "2026-12-10"
+    },
+    {
+     "type": "官网首页/免费课堂",
      "url": "https://www.houdask.com/",
      "status": "shell-only",
-     "evidence": "200，4,143 字节 JS 外壳（title 正常）；hdtk.houdask.com 只有 236 字节跳转页，题库在客户端",
+     "evidence": "4,143 字节静态壳（首页/免费课堂/图书/信息速递都是静态 HTML + JS 取数），没有题目正文",
      "checkedAt": "2026-12-10"
     },
     {
-     "type": "微信公众号（万人模考大赛试卷）",
-     "url": "https://mp.weixin.qq.com/s?__biz=MzU4NjM4Njk4MA==&mid=2247552081&idx=2",
-     "status": "blocked:captcha",
-     "evidence": "环境异常验证页，正文 17,761 字节无 js_content",
+     "type": "网易号「厚大法考」每日一题系列",
+     "url": "https://www.163.com/dy/article/GBM15VOA0518I0C1.html",
+     "status": "no-answer",
+     "evidence": "正文有题干 + 四个选项（如 2021 民法②古币题），但答案在图片/评论区，全页 0 处【答案】；已试 3 篇（民法②、三国法⑦、民法⑪），都是同一形态，未入库",
      "checkedAt": "2026-12-10"
     },
     {
-     "type": "网易号转载（模考高错题）",
+     "type": "网易号转载（万人模考高错题）",
      "url": "https://m.163.com/dy/article/J7SOKHQE0518I0C1.html",
      "status": "ok",
-     "evidence": "200，正文 4 道题，题干+四选项+【答案】，解析为图片",
+     "evidence": "200，4 道题齐全（题干+四选项+【答案】），解析是图片",
      "checkedAt": "2026-12-10"
     }
    ],
-   "note": "官网和公众号都拿不到成套试卷；能落地的只有网易号转载的高错题（题目与答案可读，解析是图片）。"
+   "note": "只能拿到 4 题（2024 万人模考第一/二卷高错题，网易号转载）。厚大题库在爱题库系统（hdtk.houdask.com）里，接口要登录（code 1009）；每日一题系列有题干和选项、没答案。要成规模只能：①用厚大账号登录后给 hd.token cookie（官网接口就能批量取题，做法同觉晓）；②或人工导入导出的 Word/PDF。"
   },
   {
    "id": "zhonghe",

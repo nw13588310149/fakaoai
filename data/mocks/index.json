@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "about": "各机构模拟题语料。每份是一套卷（或一个题库栏目），逐题带出处；来源台账见 data/sources.json 的 mocks 段，抓取状态见 .mygw/tasks/mock-fetch-report.json。",
  "rule": "机构模拟题是机构自己出的题，不是真题；答案是机构答案。tier 一律 C：只能当练习语料，不能当标准答案，引用必须带机构名、期次、原文链接。",
  "totals": {
@@ -2112,7 +2112,7 @@
   }
  ],
  "intake": {
-  "fetchedAt": "2026-12-09",
+  "fetchedAt": "2026-12-10",
   "ok": [
    {
     "id": "houda-site",
@@ -3008,6 +3008,21 @@
     "id": "sohu-585328687",
     "url": "https://www.sohu.com/a/585328687_121124316",
     "title": "竹马模考 | 行政法高频错题Top10_李某_被告_信息"
+   },
+   {
+    "id": "houda-163-GBM15VOA0518I0C1",
+    "url": "https://www.163.com/dy/article/GBM15VOA0518I0C1.html",
+    "title": "【厚大法考每日一题·民法② |2021客观题】|模拟题|多选题|古币_网易订阅"
+   },
+   {
+    "id": "houda-163-GIBQDGFQ0518I0C1",
+    "url": "https://www.163.com/dy/article/GIBQDGFQ0518I0C1.html",
+    "title": "【厚大法考每日一题·三国法⑦ | 2021客观题】|模拟题|法律_网易订阅"
+   },
+   {
+    "id": "houda-163-GCDUAI4E0518I0C1",
+    "url": "https://www.163.com/dy/article/GCDUAI4E0518I0C1.html",
+    "title": "【厚大法考每日一题·民法⑪ |2021客观题】|模拟题|邱小童_网易订阅"
    }
   ],
   "blocked": [],
@@ -3171,24 +3186,5 @@
    "id": "wuyou-8956711",
    "why": "页面里没解析出题目（可能要 JS 渲染或不是试卷页）"
   }
- ],
- "subjective": {
-  "id": "juexiao-subjective",
-  "institution": "觉晓法考",
-  "institutionId": "juexiao",
-  "items": 389,
-  "questions": 2082,
-  "withAnswer": 389,
-  "bySubject": {
-   "民法": 47,
-   "民诉": 36,
-   "商法": 36,
-   "刑法": 81,
-   "刑诉": 119,
-   "行政法": 70
-  },
-  "path": "data\\mocks\\subjective\\juexiao-subjective.json",
-  "updatedAt": "2026-12-09",
-  "note": "主观题（案情 + 设问 + 参考答案 + 采分点 + 法条），进不了客观题题库，供主观题练习/批改用"
- }
+ ]
 }
