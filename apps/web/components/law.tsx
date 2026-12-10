@@ -108,7 +108,7 @@ export function ExamCard() {
         </dl>
         {exam.structure.paper1 || exam.structure.paper2 ? (
           <details className="group mt-2 rounded-xl bg-sunken/70 px-3.5 py-2.5">
-            <summary className={cx('flex cursor-pointer list-none select-none items-center justify-between gap-2 rounded text-[13px] font-medium text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden', FOCUS)}>
+            <summary className={cx('flex min-h-10 cursor-pointer list-none select-none items-center justify-between gap-2 rounded text-[13px] font-medium text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden', FOCUS)}>
               <span>两卷各考哪些科目</span>
               <Icon name="down" className="h-4 w-4 text-ink-4 transition-transform duration-200 group-open:rotate-180" />
             </summary>
@@ -369,7 +369,7 @@ function LawView({ lawId, onUse, favs = [], onFav }: { lawId: string; onUse: (se
       {found ? (
         <>
           <p data-law-total className="mt-4 px-1 text-[13px] leading-6 text-ink-2">
-            {narrowed ? '找到' : '全文'} <span className="num font-bold text-ink">{found.total}</span> 条，<span className="num">{found.chars.toLocaleString('zh-CN')}</span> 字
+            {narrowed ? '找到' : '全文'} <span className="num font-bold text-ink">{found.total.toLocaleString('zh-CN')}</span> 条，<span className="num">{found.chars.toLocaleString('zh-CN')}</span> 字
             {narrowed && tooBig ? `。超过一次能出题的 ${INGEST_LIMITS.textChars.toLocaleString('zh-CN')} 字，再缩小一点。` : ''}
             {!narrowed ? '。输入条号范围或关键词，挑出要练的那几条，就能拿来出题。' : ''}
           </p>

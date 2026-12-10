@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { cancelMyOrder, fetchOrders, fetchWallet, placeOrder, yuan } from '@/lib/account';
 import type { MyOrder, PlanInfo, Wallet } from '@/lib/account';
 import { formatRoute } from '@/lib/route';
+import { loadTutorStatus } from './tutor';
 import { Badge, Button, Card, cx, Dialog, Icon, Notice, Page, PageTitle, Skeleton } from './ui';
 
 const STATUS: Record<MyOrder['status'], { text: string; tone: 'warn' | 'ok' | 'neutral' }> = {
@@ -49,6 +50,18 @@ export function Plans({ onPoints }: { onPoints: (points: number, plan: string) =
   useEffect(() => {
     void load();
   }, [load]);
+
+  /* 问答点只能用来问 AI：AI 暂时用不了的时候，买之前要让人知道（不拦着买，可能只是一时连不上） */
+  const [aiDown, setAiDown] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void loadTutorStatus().then((s) => {
+      if (alive) setAiDown(!s?.enabled);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const buy = async (plan: PlanInfo) => {
     setBusy(plan.id);
@@ -127,6 +140,11 @@ export function Plans({ onPoints }: { onPoints: (points: number, plan: string) =
       ) : null}
 
       <h2 className="mb-3 mt-6 text-base font-bold text-ink">套餐</h2>
+      {aiDown && wallet.plans.length ? (
+        <Notice tone="warn" className="mb-4" data-ai-down>
+          问 AI 现在暂时用不了，买了问答点也要等恢复以后才能用。不急的话可以晚点再买。
+        </Notice>
+      ) : null}
       {wallet.plans.length ? (
         <div className="grid gap-4 sm:grid-cols-2" data-plans={wallet.plans.length}>
           {wallet.plans.map((p, i) => (
@@ -138,7 +156,7 @@ export function Plans({ onPoints }: { onPoints: (points: number, plan: string) =
                 <span className="text-sm text-ink-2">¥</span>
                 <span className="text-4xl font-bold leading-none tracking-tight text-ink">{yuan(p.price)}</span>
               </p>
-              <p className="num mt-2 text-sm font-semibold text-brand-ink">送 {p.points} 个问答点</p>
+              <p className="num mt-2 text-sm font-semibold text-brand-ink">含 {p.points} 个问答点</p>
               <ul className="mt-4 flex-1 space-y-1.5 text-[13px] leading-6 text-ink-2">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-2">
@@ -147,7 +165,7 @@ export function Plans({ onPoints }: { onPoints: (points: number, plan: string) =
                   </li>
                 ))}
               </ul>
-              <Button className="mt-5 w-full" size="lg" variant={i === wallet.plans.length - 1 ? 'primary' : 'dark'} disabled={busy !== ''} data-buy={p.id} onClick={() => setBuying(p)}>
+              <Button className="mt-5 w-full" size="lg" variant={i === wallet.plans.length - 1 ? 'primary' : 'dark'} disabled={busy !== ''} data-buy={p.id} aria-label={`购买${p.name}套餐，¥${yuan(p.price)}`} onClick={() => setBuying(p)}>
                 购买
               </Button>
             </section>
@@ -221,8 +239,9 @@ export function Plans({ onPoints }: { onPoints: (points: number, plan: string) =
       {buying ? (
         <Dialog title={`购买「${buying.name}」`} onClose={() => setBuying(null)}>
           <p className="text-sm leading-7 text-ink-2">
-            ¥{yuan(buying.price)}，送 {buying.points} 个问答点。点「下单」只是生成一个订单，还不会扣钱；按收款说明付款、管理员确认后点数才到账。
+            ¥{yuan(buying.price)}，含 {buying.points} 个问答点。点「下单」只是生成一个订单，还不会扣钱；按收款说明付款、管理员确认后点数才到账。
           </p>
+          {aiDown ? <p className="mt-2 text-[13px] leading-6 text-warn-ink">提醒：问 AI 现在暂时用不了，点数要等恢复以后才能用。</p> : null}
           <div className="mt-5 flex gap-3">
             <Button className="flex-1" size="lg" disabled={busy !== ''} data-buy-confirm onClick={() => void buy(buying)}>
               {busy ? '请稍等……' : '下单'}

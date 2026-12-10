@@ -24,9 +24,12 @@ export const needLogin = (): Response => fail(401, 'login', '请先登录。');
 /** 不是管理员 */
 export const needAdmin = (): Response => fail(403, 'forbidden', '只有管理员能用。');
 
+/** 模型服务出错时给用户看的话。密钥无效、余额不足是运维要处理的：用户看到的是「暂时用不了」，真实原因写进服务器日志 */
 export function upstreamMessage(status: number): string {
-  if (status === 401) return '模型密钥无效。';
-  if (status === 402) return '模型账户余额不足。';
+  if (status === 401 || status === 402) {
+    console.error(`[model] upstream ${status}: ${status === 401 ? '模型密钥无效' : '模型账户余额不足'}`);
+    return 'AI 暂时用不了，过一会儿再来试。';
+  }
   if (status === 429) return '模型服务繁忙，稍后再试。';
   return '模型服务出错了，稍后再试。';
 }
@@ -85,7 +88,7 @@ export type ChatJsonResult = { ok: true; data: unknown; usage: Usage | null } | 
 /** 调一次模型，要它返回一个 JSON 对象（不是流式）。默认关掉思考模式（thinking 传 true 才开，开着时 maxTokens 要把思考用掉的也算上），最多等 150 秒 */
 export async function chatJson(opts: { model: string; messages: ModelMessage[]; maxTokens: number; temperature?: number; thinking?: boolean; signal?: AbortSignal }): Promise<ChatJsonResult> {
   const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) return { ok: false, status: 503, message: '服务器上没有配置模型密钥。' };
+  if (!apiKey) return { ok: false, status: 503, message: 'AI 暂时用不了，过一会儿再来试。' };
   const signals = [AbortSignal.timeout(150_000)];
   if (opts.signal) signals.push(opts.signal);
   let res: Response;

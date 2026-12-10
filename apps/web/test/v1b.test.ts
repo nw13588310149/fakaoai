@@ -27,6 +27,8 @@ test('模拟考试：题量档位、时间、组卷', () => {
   assert.deepEqual(examSizes(84), [20, 50, 84]);
   assert.deepEqual(examSizes(100), [20, 50, 100]);
   assert.deepEqual(examSizes(250), [20, 50, 100]);
+  assert.deepEqual(examSizes(21), [21], '和全部只差一两道的档不单列，免得出现「20 题 / 21 题」两个差不多的选项');
+  assert.deepEqual(examSizes(55), [20, 55], '55 离 50 太近，50 那档不要');
   assert.equal(examMinutes(100), 180);
   assert.equal(examMinutes(1), 5, '再少也给 5 分钟');
 

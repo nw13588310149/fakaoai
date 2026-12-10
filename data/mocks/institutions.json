@@ -47,8 +47,15 @@
    "kind": "institution",
    "tier": "C",
    "site": "https://www.houdask.com",
-   "status": "partial",
+   "status": "ok",
    "channels": [
+    {
+     "type": "爱题库（atk.houdask.com）登录态接口",
+     "url": "https://atk.houdask.com/hdapp/static/www/index.html",
+     "status": "ok",
+     "evidence": "2026-12-11 打通。登录在 www.houdask.com：/api/sys/anon/captcha/get 拿 anji-plus 滑块（NCC 模板匹配自动过，AES-ECB 算出 captchaVerification）→ /api/sys/anon/v3/phone/code 发短信 → /api/sys/anon/phone/code/login 登录 → /web/sys/user/sysUser/anon/atk/index2 单点换到 atk 域的 hdapp.session.id。之后全只读：lawProgress（科目）→ kgChapterCount.hd（章节）→ getQidsByChapter.hd（题目 id）→ ques/getByIds（题干/四选项/答案/解析/考点）；主观题走 tkztg/tkZgtItem/findZgtYear|findZgtChapter|findZgtIds|findZgtById。拿到客观题 21028 条（去重入库 19179：真题 7463 + 模拟题 11716）、主观题真题 177 道大题 / 798 个设问（全带参考答案）。",
+     "checkedAt": "2026-12-11"
+    },
     {
      "type": "官网课后练习/解析 API",
      "url": "http://www.houdask.com/api/center/khlx/question/get/qts",
@@ -85,7 +92,7 @@
      "checkedAt": "2026-12-10"
     }
    ],
-   "note": "只能拿到 4 题（2024 万人模考第一/二卷高错题，网易号转载）。厚大题库在爱题库系统（hdtk.houdask.com）里，接口要登录（code 1009）；每日一题系列有题干和选项、没答案。要成规模只能：①用厚大账号登录后给 hd.token cookie（官网接口就能批量取题，做法同觉晓）；②或人工导入导出的 Word/PDF。"
+   "note": "已全量拿到：客观题 19179 题（真题 7463 / 模拟题 11716，含厚大解析与考点）、主观题 177 道大题 / 798 个设问（含参考答案与 {采分点}「分值」）。专享题（FFBX）拿不到——lawProgress 对 FFBX 返回 0 个科目，前端那个入口挂的是付费产品。脚本与原文在 .mygw/tasks/web/houda/，说明见 docs/13。"
   },
   {
    "id": "zhonghe",

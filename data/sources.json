@@ -236,12 +236,12 @@
    "note": "只能说明「考过」，不能说明「没考过」：样本是三年约 600 道客观题里的 240 道。产品里只用这个文件，不用 data/exams/ 的题目文字"
   },
   {
-   "path": "packages/content/decks/mock-institutions.json",
-   "what": "机构模拟题题库：按科目归考点（导图用 2026 大纲章目录当骨架），逐题带机构、套次、原文链接",
+   "path": "packages/content/decks/mock/",
+   "what": "机构题题库：按法考板块拆成 9 份（manifest.json 是清单），板块内按科目分组、按机构标的考点建考点，逐题带机构、套次、原文链接",
    "from": "data/mocks/*.json（tier C，机构公开发布稿）",
    "how": "node scripts/build-mock-deck.mjs：只收四个选项齐全且带答案的题，去重后照录，不调模型",
    "tier": "C",
-   "generatedAt": "2026-12-10",
+   "generatedAt": "2026-12-11",
    "note": "全部 pending + aiGenerated:false，没人工审过之前 publishable() 挡住；选项解析照录机构解析，机构没逐项说明的如实写"
   }
  ],

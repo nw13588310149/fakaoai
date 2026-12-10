@@ -115,6 +115,7 @@ export function TopBar({ account, sync, levelTitle, level, reminders, onRemind, 
                 onClick={() => setMenu((v) => !v)}
                 aria-haspopup="menu"
                 aria-expanded={menu}
+                aria-label={`我的账号：${user.name}`}
                 data-account-menu
                 className={cx('flex h-10 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-1 text-sm font-medium text-ink transition-colors hover:border-line-strong sm:pr-2.5', FOCUS)}
               >

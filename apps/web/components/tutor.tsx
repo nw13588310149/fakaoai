@@ -174,7 +174,7 @@ export function Tutor({ deckId, questionId, selected, guessed, wrong, context, f
     return (
       <div className={frame} data-tutor>
         {header}
-        <p className="mt-3 rounded-xl bg-sunken px-3.5 py-2.5 text-[13px] leading-6 text-ink-3">AI 追问还没开通（服务器上没有配置模型密钥，或者暂时连不上）。</p>
+        <p className="mt-3 rounded-xl bg-sunken px-3.5 py-2.5 text-[13px] leading-6 text-ink-3">问 AI 暂时用不了。先看上面的解析和法条原文，过一会儿再来问。</p>
       </div>
     );
   }

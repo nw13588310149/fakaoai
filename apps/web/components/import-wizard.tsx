@@ -223,7 +223,7 @@ export function ImportWizard({ seed, onDone }: { seed?: { title: string; text: s
 
       {status === null || (status && !status.enabled) ? (
         <Notice tone="warn" className="mb-4">
-          导入要用到 AI 模型，现在还没开通（服务器上没有配置模型密钥，或者暂时连不上）。
+          导入资料要用 AI 出题，AI 现在暂时用不了，过一会儿再来试。已有的题库照常能练。
         </Notice>
       ) : null}
       {error ? (
@@ -255,6 +255,7 @@ export function ImportWizard({ seed, onDone }: { seed?: { title: string; text: s
             className="sr-only"
             aria-label="上传文件"
             tabIndex={-1}
+            aria-hidden
             onChange={(e) => {
               const file = e.target.files?.[0];
               e.target.value = '';

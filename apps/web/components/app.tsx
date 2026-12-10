@@ -70,6 +70,8 @@ function toLogin(): void {
 }
 /* 今天提醒过了没有（存的是日期）：每台设备自己记，不参加同步 */
 const REMINDED_KEY = 'fakao:reminded';
+/** 「我的」下面的二级页各有自己的标题，浏览器标签上分得清 */
+const ME_TITLES: Record<NonNullable<Extract<Route, { name: 'me' }>['section']>, string> = { record: '学习记录', plan: '学习计划', favorites: '我的收藏', badges: '成就', settings: '设置', feedback: '帮助与反馈', about: '关于' };
 const TITLES: Record<Route['name'], string> = { today: '今日', practice: '刷题', exam: '模拟考试', kps: '考点', kp: '考点', review: '错题', library: '题库与资料', import: '导入资料', law: '法条库', me: '我的', plans: '套餐与问答点', play: '练习', recheck: '抽查' };
 
 /** 从服务器取来的一份公共题库，连同各考点的考频 */
@@ -1063,7 +1065,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   /* 标题跟着页面变：React 会把 <title> 放进 <head> */
   const framed = (content: ReactNode) => (
     <>
-      <title>{`${TITLES[route.name]} · 爱上法考`}</title>
+      <title>{`${route.name === 'me' && route.section ? ME_TITLES[route.section] : route.name === 'kp' ? (deck?.kps.find((k) => k.id === route.id)?.title ?? TITLES.kp) : TITLES[route.name]} · 爱上法考`}</title>
       {content}
     </>
   );

@@ -5,7 +5,7 @@
  *   DELETE /api/auth/account   注销 { password }：账号和同步到服务器的数据一起删掉，浏览器本地的数据不动
  * 现在没有短信和邮件验证：不验证号码的归属，也还不能找回密码。
  */
-import { changePassword, cleanName, clearCookie, createAttemptLimiter, createSession, createUser, deleteUser, listSessions, maskAccount, normalizeAccount, passwordMatches, passwordProblem, publicUser, renameUser, sameOrigin, sessionCookie, userOf } from '@/lib/auth';
+import { changePassword, cleanName, clearCookie, createAttemptLimiter, createSession, createUser, defaultName, deleteUser, listSessions, normalizeAccount, passwordMatches, passwordProblem, publicUser, renameUser, sameOrigin, sessionCookie, userOf } from '@/lib/auth';
 import { changePoints, getConfig } from '@/lib/billing';
 import { fail, readBody, whoOf } from '@/lib/server';
 
@@ -29,7 +29,7 @@ export async function POST(request: Request): Promise<Response> {
   const who = whoOf(request);
   if (!signups.allowed(who, now)) return fail(429, 'too_many', '注册得太频繁了，过一小时再试。');
 
-  const name = cleanName(body?.name) ?? `考生${maskAccount(account).slice(-4)}`;
+  const name = cleanName(body?.name) ?? defaultName(account);
   const user = createUser(account, body?.password as string, name, now);
   if (!user) return fail(409, 'taken', '这个账号已经注册过了，直接登录就行。');
   signups.fail(who, now);

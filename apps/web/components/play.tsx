@@ -90,6 +90,19 @@ export function Play({ deck, index, saved, now, view, selected, run, combo, sess
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
+  /* 换题、交卷后刚点的按钮被卸载，焦点会掉回 body：把焦点放到这一步的内容上，键盘和读屏用户不用从页面顶上重新找 */
+  const stage = useRef<HTMLDivElement | null>(null);
+  const firstStep = useRef(true);
+  useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
+    const active = document.activeElement;
+    if (active && active !== document.body && document.contains(active)) return;
+    stage.current?.focus({ preventScroll: true });
+  }, [step]);
+
   /* 顶上的计时每秒跳一下 */
   const ticking = view.name === 'question' || view.name === 'feedback';
   useEffect(() => {
@@ -182,6 +195,7 @@ export function Play({ deck, index, saved, now, view, selected, run, combo, sess
         onExit={onExit}
         onReport={() => setReporting(true)}
       />
+      <div ref={stage} tabIndex={-1} className="outline-none" aria-label={answering ? `第 ${current} 题` : '答题结果与解析'}>
       {view.name === 'question' ? (
         <QuestionView key={step} question={question} reason={view.reason} selected={selected} onToggle={onToggle} onSubmit={onSubmit} />
       ) : (
@@ -204,6 +218,7 @@ export function Play({ deck, index, saved, now, view, selected, run, combo, sess
           onContinue={onContinue}
         />
       )}
+      </div>
       {reporting ? (
         <ReportDialog
           mine={mine}

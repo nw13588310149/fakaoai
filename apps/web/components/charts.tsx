@@ -122,10 +122,14 @@ export function Heatmap({ data }: { data: DayPoint[] }) {
       <div className="mt-1.5 grid grid-cols-7 gap-1.5">
         {data.map((d) => {
           const level = !d.answered ? 0 : d.answered >= max * 0.66 ? 3 : d.answered >= max * 0.33 ? 2 : 1;
+          const [, m, dd] = d.key.split('-').map(Number);
+          const said = `${m}月${dd}日${d.today ? '（今天）' : ''}，${d.answered ? `做了 ${d.answered} 道题${d.rate !== null ? `，正确率 ${d.rate}%` : ''}` : '没有做题'}`;
           return (
             <span
               key={d.key}
-              title={`${d.key}：${d.answered} 道题${d.rate !== null ? `，正确率 ${d.rate}%` : ''}`}
+              role="img"
+              aria-label={said}
+              title={said}
               className={cx('num flex h-9 items-center justify-center rounded-lg text-xs font-medium', LEVEL[level], d.today ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : '')}
             >
               {d.label.split('.')[1]}
@@ -133,7 +137,7 @@ export function Heatmap({ data }: { data: DayPoint[] }) {
           );
         })}
       </div>
-      <p className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-ink-4">
+      <p aria-hidden className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-ink-4">
         少
         {LEVEL.map((look, i) => (
           <span key={i} aria-hidden className={cx('h-3 w-3 rounded', look)} />

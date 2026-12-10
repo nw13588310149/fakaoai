@@ -3,9 +3,9 @@
  "about": "各机构模拟题语料。每份是一套卷（或一个题库栏目），逐题带出处；来源台账见 data/sources.json 的 mocks 段，抓取状态见 .mygw/tasks/mock-fetch-report.json。",
  "rule": "机构模拟题是机构自己出的题，不是真题；答案是机构答案。tier 一律 C：只能当练习语料，不能当标准答案，引用必须带机构名、期次、原文链接。",
  "totals": {
-  "series": 146,
-  "questions": 8358,
-  "usable": 7159
+  "series": 147,
+  "questions": 27537,
+  "usable": 26338
  },
  "byInstitution": {
   "fenbi": {
@@ -19,11 +19,12 @@
   },
   "houda": {
    "institution": "厚大法考",
-   "series": 1,
-   "questions": 4,
-   "usable": 4,
+   "series": 2,
+   "questions": 19183,
+   "usable": 19183,
    "seriesIds": [
-    "houda-163-J7SOKHQE"
+    "houda-163-J7SOKHQE",
+    "houda-objective"
    ]
   },
   "hqwx": {
@@ -315,6 +316,19 @@
    "url": "https://m.163.com/dy/article/J7SOKHQE0518I0C1.html",
    "site": "m.163.com",
    "fetchedAt": "2026-12-09T19:58:07.306Z"
+  },
+  {
+   "id": "houda-objective",
+   "institution": "厚大法考",
+   "institutionId": "houda",
+   "series": "厚大爱题库 · 客观题（真题/模拟题/专享题，含机构解析）",
+   "year": 2026,
+   "paper": null,
+   "questions": 19179,
+   "usable": 19179,
+   "url": "https://atk.houdask.com/hdapp/static/www/index.html",
+   "site": "atk.houdask.com",
+   "fetchedAt": "2026-12-10"
   },
   {
    "id": "sohu-569697133",
@@ -3186,5 +3200,28 @@
    "id": "wuyou-8956711",
    "why": "页面里没解析出题目（可能要 JS 渲染或不是试卷页）"
   }
- ]
+ ],
+ "subjectiveByInstitution": {
+  "houda": {
+   "id": "houda-subjective",
+   "institution": "厚大法考",
+   "institutionId": "houda",
+   "items": 177,
+   "questions": 798,
+   "withAnswer": 177,
+   "bySubject": {
+    "刑法": 26,
+    "民法": 21,
+    "行政法与行政诉讼法": 25,
+    "民事诉讼法": 17,
+    "刑事诉讼法": 26,
+    "商法": 21,
+    "理论法": 28,
+    "学科融合": 13
+   },
+   "path": "data\\mocks\\subjective\\houda-subjective.json",
+   "updatedAt": "2026-12-10",
+   "note": "主观题（案情 + 设问 + 厚大参考答案 + 采分点标记），进不了客观题题库，供主观题练习/批改用"
+  }
+ }
 }

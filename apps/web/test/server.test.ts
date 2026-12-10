@@ -8,6 +8,7 @@ import {
   createAttemptLimiter,
   createSession,
   createUser,
+  defaultName,
   deleteUser,
   deviceOf,
   dropSession,
@@ -52,6 +53,11 @@ test('账号和密码的规矩', () => {
 
   assert.equal(maskAccount('13800138000'), '138****8000');
   assert.equal(maskAccount('someone@example.com'), 'so***@example.com');
+  /* 没填昵称时的默认昵称：手机号用后 4 位，邮箱用 @ 前面的名字（以前邮箱会变成「考生.com」） */
+  assert.equal(defaultName('13800138000'), '考生8000');
+  assert.equal(defaultName('audit1211@test.com'), '考生audit121');
+  assert.equal(defaultName('li.ming@example.com'), '考生liming');
+  assert.equal(defaultName('...@example.com'), '考生');
   assert.equal(cleanName('  小明  '), '小明');
   assert.equal(cleanName('   '), null);
   assert.equal(cleanName('一'.repeat(30))?.length, 20);

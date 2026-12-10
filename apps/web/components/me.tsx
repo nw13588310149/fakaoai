@@ -257,7 +257,7 @@ function RecordPane({ deck, saved, profile, now, timeLog, exams }: MeProps) {
         <Stat label="已掌握考点" value={`${sum.done}/${sum.total}`} unit="个" />
       </div>
 
-      <Block title="学习时长" sub="按这个页面开着、并且有操作的时间算，从有这个功能起开始记" data-record-time>
+      <Block title="学习时长" sub="只算你开着页面、正在操作的时间，走开不计" data-record-time>
         <dl className="grid grid-cols-3 gap-3">
           {[
             { label: '今天', ms: totalMs(timeLog, now, 1) },
@@ -281,7 +281,7 @@ function RecordPane({ deck, saved, profile, now, timeLog, exams }: MeProps) {
       </Block>
 
       {stages.length ? (
-        <Block title="各科掌握度" sub={deck?.title}>
+        <Block title={deck?.kps.some((k) => k.group) ? '各科掌握度' : '各档掌握度'} sub={deck?.title}>
           <ul className="space-y-3.5" data-subject-mastery>
             {stages.map((s) => (
               <li key={s.title}>
@@ -407,7 +407,7 @@ function PlanPane({ deck, saved, settings, examDate, examDays, profile, now, onS
     plan.status === 'done'
       ? { tone: 'ok', title: '这一轮的考点都掌握了', text: '接下来按时做抽查，或者开始下一轮，把错过的再过一遍。' }
       : plan.status === 'noDate'
-        ? { tone: 'info', title: '新一年度考试日期暂未公布', text: '等待司法部年度公告发布后，服务器会自动更新全国统一倒计时。' }
+        ? { tone: 'info', title: '新一年度考试日期暂未公布', text: '司法部发布年度公告后，这里会自动换成新的倒计时。' }
         : plan.status === 'noPace'
           ? { tone: 'info', title: `每天至少掌握 ${plan.perDay} 个考点`, text: '最近 7 天还没有掌握过考点，学几天以后这里会告诉你赶不赶得上。' }
           : plan.status === 'onTrack'
@@ -465,9 +465,10 @@ function PlanPane({ deck, saved, settings, examDate, examDays, profile, now, onS
         <div className="flex justify-between gap-1">
           {week.map((d) => {
             const reached = (d.stat?.xp ?? 0) >= settings.dailyGoal;
+            const said = `${d.today ? '今天' : `周${WEEK[d.weekday]}`}，${reached ? '达到每日目标' : d.stat?.answered ? '学过但没达标' : '没有学习'}，${d.stat?.answered ?? 0} 道题，经验 ${d.stat?.xp ?? 0}`;
             return (
-              <span key={d.key} className="flex flex-1 flex-col items-center gap-1.5" title={`${d.key}：${d.stat?.answered ?? 0} 道题，经验 ${d.stat?.xp ?? 0}`}>
-                <span className={cx('num flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium', reached ? 'bg-ok text-white' : d.stat?.answered ? 'bg-ok-soft text-ok-ink' : 'bg-sunken text-ink-4', d.today ? 'ring-2 ring-brand ring-offset-2 ring-offset-surface' : '')}>
+              <span key={d.key} role="img" aria-label={said} className="flex flex-1 flex-col items-center gap-1.5" title={said}>
+                <span aria-hidden className={cx('num flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium', reached ? 'bg-ok text-white' : d.stat?.answered ? 'bg-ok-soft text-ok-ink' : 'bg-sunken text-ink-4', d.today ? 'ring-2 ring-brand ring-offset-2 ring-offset-surface' : '')}>
                   {reached ? <Icon name="check" className="h-4 w-4" /> : d.date}
                 </span>
                 <span className={cx('text-[11px]', d.today ? 'font-semibold text-brand-ink' : 'text-ink-4')}>{d.today ? '今天' : `周${WEEK[d.weekday]}`}</span>
@@ -480,7 +481,7 @@ function PlanPane({ deck, saved, settings, examDate, examDays, profile, now, onS
 
       <Block title="调整计划">
         <div className="space-y-5">
-          <Field label="统一法考日期" hint="全国法考日期统一，由服务器按司法部年度公告自动同步，无需手动填写。">
+          <Field label="统一法考日期" hint="全国统一，以司法部年度公告为准，公告一出这里会自动更新，不用自己填。">
             <div className="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink sm:max-w-md" data-server-exam-date={examDate ?? ''}>
               <Icon name="calendarCheck" className="h-4 w-4 text-brand" />
               <span className="num font-semibold">{examDate ?? '暂未公布'}</span>
@@ -533,7 +534,15 @@ function NoteList({ index, notes, now, onNote, onPractice }: MeProps) {
 
   if (!known.length || !index) {
     return (
-      <Empty title="还没有笔记" icon="edit">
+      <Empty
+        title="还没有笔记"
+        icon="edit"
+        action={
+          <a href={formatRoute({ name: 'practice' })} className={buttonClass('secondary', 'md')}>
+            去刷题
+          </a>
+        }
+      >
         答完一道题，在解析下面的「我的笔记」里写几句，就会记到这里。笔记按题库分开存。
       </Empty>
     );
@@ -631,7 +640,7 @@ function LawFavList({ lawFavs, now, onLawFav }: MeProps) {
         icon="scale"
         action={
           <a href={formatRoute({ name: 'law' })} className={buttonClass('secondary', 'md')}>
-            去法库
+            去法条库
           </a>
         }
       >
@@ -664,7 +673,15 @@ function FavQuestions({ index, favs, now, onPractice, onFavReview, onFav }: MePr
 
   if (!known.length || !index) {
     return (
-      <Empty title="还没有收藏的题" icon="star">
+      <Empty
+        title="还没有收藏的题"
+        icon="star"
+        action={
+          <a href={formatRoute({ name: 'practice' })} className={buttonClass('secondary', 'md')}>
+            去刷题
+          </a>
+        }
+      >
         答题时点右上角的星标，就能把这道题收到这里，以后可以回看、重做。收藏按题库分开存。
       </Empty>
     );
@@ -835,6 +852,9 @@ function SettingsPane({ deck, saved, settings, preview, demo, now, account, onAc
             type="file"
             accept=".json,application/json"
             className="sr-only"
+            /* 只由「导入备份」按钮触发：不单独占一个 Tab 位、不让读屏读到一个看不见的框 */
+            tabIndex={-1}
+            aria-hidden
             aria-label="选择备份文件"
             onChange={(e) => {
               const file = e.target.files?.[0];
@@ -951,7 +971,7 @@ function About() {
                 ? '正在查询模型状态……'
                 : status?.enabled
                   ? `追问和导入资料用的是 ${status.provider} 的模型（追问：${status.model}${status.filing ? `，备案号 ${status.filing}` : ''}）。问一次扣 ${status.askCost} 个问答点。`
-                  : 'AI 功能还没开通（服务器上没有配置模型密钥，或者暂时连不上）。'}
+                  : 'AI 功能暂时用不了：问 AI、导入资料出题先不能用，刷题、错题、模拟考试都照常。'}
             </span>
           </li>
           <li>AI 生成的内容都标了「AI 生成」，可能有错，以法条原文为准。没有经过人工审核的题标了「待审」，审过的标「已审核」。</li>

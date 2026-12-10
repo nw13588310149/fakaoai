@@ -142,6 +142,8 @@ export function BadgeMedal({ badge, got, pop, size = 'md' }: { badge: BadgeDef; 
   return (
     <span data-badge={badge.id} data-got={got} className={cx('flex shrink-0 items-center justify-center rounded-full', dim, got ? 'bg-brand-soft text-brand ring-1 ring-inset ring-brand-line' : 'bg-sunken text-ink-4', pop ? 'animate-pop' : '')}>
       <Icon name={got ? BADGE_ICON[badge.icon] : 'lock'} className={size === 'lg' ? 'h-7 w-7' : 'h-5 w-5'} />
+      {/* 图标对读屏是隐藏的：拿没拿到要用文字说出来 */}
+      <span className="sr-only">{got ? '已获得' : '还没拿到'}</span>
     </span>
   );
 }

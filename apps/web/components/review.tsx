@@ -96,6 +96,7 @@ export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPracti
         <button
           type="button"
           aria-expanded={on}
+          aria-controls={`wrong-kp-${g.kp.id}`}
           onClick={() => setExpanded(on ? null : g.kp.id)}
           className="group flex min-h-[72px] w-full cursor-pointer items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-sunken/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:px-5"
         >
@@ -117,6 +118,7 @@ export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPracti
           {on ? (
             <motion.div
               key="wrong-expand"
+              id={`wrong-kp-${g.kp.id}`}
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
@@ -126,9 +128,12 @@ export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPracti
               <div className="px-4 py-3 sm:px-5">
                 <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">{g.open.map(row)}</ul>
                 <div className="mt-3 flex flex-wrap gap-2.5">
-                  <Button size="sm" data-redo-kp onClick={() => onWrongReview(g.open.map((e) => e.q))}>
-                    重练这 {g.open.length} 道
-                  </Button>
+                  {/* 只有一道时和那一道的「重做这道」是一回事，不重复放 */}
+                  {g.open.length > 1 ? (
+                    <Button size="sm" data-redo-kp onClick={() => onWrongReview(g.open.map((e) => e.q))}>
+                      这个考点的 {g.open.length} 道全重练
+                    </Button>
+                  ) : null}
                   <a href={formatRoute({ name: 'kp', id: g.kp.id })} className={buttonClass('secondary', 'sm')}>
                     看考点精讲
                   </a>
@@ -225,7 +230,7 @@ export function Review({ deck, index, saved, now, wrongBook, onRecheck, onPracti
             }}
             tabs={[
               { id: 'kp', label: '按考点' },
-              { id: 'subject', label: '按科目' },
+              { id: 'subject', label: deck.kps.some((k) => k.group) ? '按科目' : '按档位' },
               { id: 'time', label: '按时间' },
               { id: 'fixed', label: `已订正${fixed.length ? ` ${fixed.length}` : ''}` },
             ]}
@@ -419,7 +424,7 @@ function WrongRow({ entry, index, now, onOpen, onRedo }: { entry: WrongEntry; in
         </span>
       </button>
       <Button size="sm" variant={isOpen ? 'outline' : 'secondary'} className="shrink-0" data-redo-one={entry.q} onClick={onRedo}>
-        再练一次
+        重做这道
       </Button>
     </li>
   );

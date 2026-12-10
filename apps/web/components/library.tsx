@@ -42,7 +42,8 @@ function DeckBadges({ item }: { item: DeckItem }) {
       <Badge>{item.mine ? '我的资料' : '公共题库'}</Badge>
       {item.recall ? <Badge>真题 · 回忆版</Badge> : null}
       {item.mock ? <Badge>机构模拟题</Badge> : null}
-      {item.pending ? <Badge tone="warn">待审 · AI 生成</Badge> : null}
+      {/* 机构题是照录机构原稿，不是 AI 写的：只标待审 */}
+      {item.pending ? <Badge tone="warn">{item.mock ? '待审' : '待审 · AI 生成'}</Badge> : null}
     </>
   );
 }
@@ -74,7 +75,7 @@ export function Library({ items, activeId, progressOf, onSwitch, onDelete }: Lib
                       <h3 className="mt-2 text-lg font-bold leading-7 text-ink">{item.title}</h3>
                       <p className="mt-0.5 text-[13px] leading-6 text-ink-3">
                         <span className="num">
-                          {item.kps} 个考点 · {item.questions} 道题
+                          {item.kps.toLocaleString('zh-CN')} 个考点 · {item.questions.toLocaleString('zh-CN')} 道题
                         </span>
                         {item.mine ? '。你自己的题库，别人看不到。' : item.blurb ? `。${item.blurb}` : ''}
                       </p>
@@ -88,7 +89,7 @@ export function Library({ items, activeId, progressOf, onSwitch, onDelete }: Lib
                             去练习
                           </a>
                         ) : (
-                          <Button size="sm" variant="secondary" data-switch onClick={() => onSwitch(item.id)}>
+                          <Button size="sm" variant="secondary" data-switch aria-label={`练这一份：${item.title}`} onClick={() => onSwitch(item.id)}>
                             练这一份
                           </Button>
                         )}
@@ -140,7 +141,7 @@ export function Library({ items, activeId, progressOf, onSwitch, onDelete }: Lib
       {deleting ? (
         <Dialog title="删除这份题库？" onClose={() => setDeleting(null)}>
           <Notice tone="bad" title={deleting.title} className="mb-3">
-            {deleting.kps} 个考点、{deleting.questions} 道题。
+            {deleting.kps.toLocaleString('zh-CN')} 个考点、{deleting.questions.toLocaleString('zh-CN')} 道题。
           </Notice>
           <p className="text-sm leading-6 text-ink-2">这份题库连同它的进度、错题本和收藏，都会从这台设备上删掉，不能恢复。经验值和成就不受影响。</p>
           <div className="mt-5 flex gap-3">

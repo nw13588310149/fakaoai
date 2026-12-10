@@ -1,0 +1,291 @@
+{
+ "generatedAt": "2026-12-10T22:34:44.566Z",
+ "note": "build-mock-deck.mjs 生成：机构题按板块拆成多份题库，服务端按需读（apps/web/lib/decks.ts）。不要手改。",
+ "decks": [
+  {
+   "id": "mock-xingfa",
+   "file": "mock-xingfa.json",
+   "title": "机构题 · 刑法",
+   "blurb": "刑法：3,507 道机构题，按机构标的考点分成 35 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 35,
+   "questions": 3507,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "刑法",
+     "kps": 35,
+     "questions": 3507
+    }
+   ],
+   "institutions": {
+    "厚大法考": 2956,
+    "觉晓法考": 382,
+    "无忧考网（转载）": 147,
+    "方圆众合": 10,
+    "众合（竹马模考）": 9,
+    "粉笔": 2,
+    "环球网校": 1
+   },
+   "bytes": 10240026,
+   "warnings": 0
+  },
+  {
+   "id": "mock-xingsu",
+   "file": "mock-xingsu.json",
+   "title": "机构题 · 刑事诉讼法",
+   "blurb": "刑事诉讼法：2,490 道机构题，按机构标的考点分成 39 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 39,
+   "questions": 2490,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "刑事诉讼法",
+     "kps": 39,
+     "questions": 2490
+    }
+   ],
+   "institutions": {
+    "厚大法考": 2068,
+    "觉晓法考": 361,
+    "无忧考网（转载）": 38,
+    "方圆众合": 20,
+    "粉笔": 3
+   },
+   "bytes": 7412288,
+   "warnings": 0
+  },
+  {
+   "id": "mock-minfa",
+   "file": "mock-minfa.json",
+   "title": "机构题 · 民法",
+   "blurb": "民法：3,656 道机构题，按机构标的考点分成 52 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 52,
+   "questions": 3656,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "民法",
+     "kps": 52,
+     "questions": 3656
+    }
+   ],
+   "institutions": {
+    "厚大法考": 3092,
+    "觉晓法考": 386,
+    "无忧考网（转载）": 148,
+    "方圆众合": 19,
+    "众合（竹马模考）": 10,
+    "粉笔": 1
+   },
+   "bytes": 10514196,
+   "warnings": 0
+  },
+  {
+   "id": "mock-minsu",
+   "file": "mock-minsu.json",
+   "title": "机构题 · 民事诉讼法与仲裁",
+   "blurb": "民事诉讼法与仲裁制度：2,075 道机构题，按机构标的考点分成 40 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 40,
+   "questions": 2075,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "民事诉讼法与仲裁制度",
+     "kps": 40,
+     "questions": 2075
+    }
+   ],
+   "institutions": {
+    "厚大法考": 1655,
+    "觉晓法考": 361,
+    "无忧考网（转载）": 29,
+    "方圆众合": 20,
+    "众合（竹马模考）": 10
+   },
+   "bytes": 6073012,
+   "warnings": 0
+  },
+  {
+   "id": "mock-xingzheng",
+   "file": "mock-xingzheng.json",
+   "title": "机构题 · 行政法与行政诉讼法",
+   "blurb": "行政法与行政诉讼法：2,984 道机构题，按机构标的考点分成 32 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 32,
+   "questions": 2984,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "行政法与行政诉讼法",
+     "kps": 32,
+     "questions": 2984
+    }
+   ],
+   "institutions": {
+    "厚大法考": 2389,
+    "觉晓法考": 455,
+    "无忧考网（转载）": 110,
+    "方圆众合": 18,
+    "众合（竹马模考）": 12
+   },
+   "bytes": 8862114,
+   "warnings": 0
+  },
+  {
+   "id": "mock-shangjing",
+   "file": "mock-shangjing.json",
+   "title": "机构题 · 商经知",
+   "blurb": "商法、经济法、知识产权法、环境资源法、劳动与社会保障法：3,760 道机构题，按机构标的考点分成 62 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 62,
+   "questions": 3760,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "商法",
+     "kps": 28,
+     "questions": 1750
+    },
+    {
+     "subject": "经济法",
+     "kps": 14,
+     "questions": 1095
+    },
+    {
+     "subject": "知识产权法",
+     "kps": 10,
+     "questions": 470
+    },
+    {
+     "subject": "环境资源法",
+     "kps": 6,
+     "questions": 185
+    },
+    {
+     "subject": "劳动与社会保障法",
+     "kps": 4,
+     "questions": 260
+    }
+   ],
+   "institutions": {
+    "厚大法考": 3072,
+    "觉晓法考": 594,
+    "无忧考网（转载）": 88,
+    "众合（竹马模考）": 5,
+    "环球网校": 1
+   },
+   "bytes": 11457858,
+   "warnings": 0
+  },
+  {
+   "id": "mock-lilun",
+   "file": "mock-lilun.json",
+   "title": "机构题 · 理论法",
+   "blurb": "习近平法治思想、法理学、宪法、中国法律史、司法制度和法律职业道德：2,481 道机构题，按机构标的考点分成 36 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 36,
+   "questions": 2481,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "习近平法治思想",
+     "kps": 3,
+     "questions": 324
+    },
+    {
+     "subject": "法理学",
+     "kps": 6,
+     "questions": 672
+    },
+    {
+     "subject": "宪法",
+     "kps": 11,
+     "questions": 768
+    },
+    {
+     "subject": "中国法律史",
+     "kps": 7,
+     "questions": 248
+    },
+    {
+     "subject": "司法制度和法律职业道德",
+     "kps": 9,
+     "questions": 469
+    }
+   ],
+   "institutions": {
+    "厚大法考": 2123,
+    "觉晓法考": 184,
+    "无忧考网（转载）": 166,
+    "方圆众合": 5,
+    "众合（竹马模考）": 3
+   },
+   "bytes": 7353301,
+   "warnings": 2
+  },
+  {
+   "id": "mock-sanguo",
+   "file": "mock-sanguo.json",
+   "title": "机构题 · 三国法",
+   "blurb": "国际法、国际私法、国际经济法：1,537 道机构题，按机构标的考点分成 27 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 27,
+   "questions": 1537,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "国际法",
+     "kps": 9,
+     "questions": 480
+    },
+    {
+     "subject": "国际私法",
+     "kps": 10,
+     "questions": 574
+    },
+    {
+     "subject": "国际经济法",
+     "kps": 8,
+     "questions": 483
+    }
+   ],
+   "institutions": {
+    "厚大法考": 1301,
+    "无忧考网（转载）": 123,
+    "觉晓法考": 112,
+    "环球网校": 1
+   },
+   "bytes": 4357302,
+   "warnings": 0
+  },
+  {
+   "id": "mock-zonghe",
+   "file": "mock-zonghe.json",
+   "title": "机构题 · 综合（未分科目）",
+   "blurb": "综合：169 道机构题，按机构标的考点分成 2 个考点。题干答案解析照录，每题标机构、期次和原文链接；不是真题，答案是机构答案。",
+   "kps": 2,
+   "questions": 169,
+   "approvedKps": 0,
+   "approvedQuestions": 0,
+   "subjects": [
+    {
+     "subject": "综合",
+     "kps": 2,
+     "questions": 169
+    }
+   ],
+   "institutions": {
+    "无忧考网（转载）": 153,
+    "众合（竹马模考）": 9,
+    "方圆众合": 5,
+    "粉笔": 2
+   },
+   "bytes": 374133,
+   "warnings": 0
+  }
+ ]
+}

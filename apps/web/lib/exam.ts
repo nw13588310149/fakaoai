@@ -17,7 +17,9 @@ export const examMinutes = (count: number): number => Math.max(5, Math.round(cou
 /** 题库里有这么多题时，可以选哪几档题量 */
 export function examSizes(total: number): number[] {
   if (total <= 0) return [];
-  const sizes = [20, 50, 100].filter((s) => s <= total);
+  /* 题不到 100 道时最后一档是「全部」；离全部太近的固定档（差不到 5 道、也不到这一档的四分之一）不单列 */
+  const near = (s: number): boolean => total < 100 && total - s < Math.max(5, s / 4);
+  const sizes = [20, 50, 100].filter((s) => s <= total && (s === total || !near(s)));
   if (total < 100 && !sizes.includes(total)) sizes.push(total);
   return sizes;
 }

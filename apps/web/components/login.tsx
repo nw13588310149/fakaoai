@@ -325,13 +325,13 @@ export function LoginPage() {
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 12 }}
             transition={{ duration: 0.65, delay: 0.16, ease: EASE_EDITORIAL }}
-            className="flex min-h-[210px] flex-col justify-end pt-32 sm:min-h-[240px] lg:hidden"
+            className="flex min-h-[150px] flex-col justify-end pt-16 sm:min-h-[220px] sm:pt-28 lg:hidden"
           >
             <div className="mb-2.5 flex items-center gap-2.5">
               <span aria-hidden className="block h-0.5 w-7 rounded-full bg-brand" />
               {examDays !== null ? (
-                <span className="num text-[11px] font-medium tracking-[0.14em] text-white/75" data-login-exam-days={examDays}>
-                  距全国法考还有 <strong className="font-semibold text-white">{examDays}</strong> 天
+                <span className="num inline-flex items-center rounded-full border border-white/15 bg-black/35 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.08em] text-white/85 backdrop-blur-md" data-login-exam-days={examDays}>
+                  距全国法考还有 <strong className="mx-0.5 font-semibold text-white">{examDays}</strong> 天
                 </span>
               ) : null}
             </div>
@@ -412,7 +412,7 @@ export function LoginPage() {
             initial={prefersReduced ? false : { opacity: 0, y: 22, scale: 0.985 }}
             animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 22, scale: revealed ? 1 : 0.985 }}
             transition={{ duration: 0.72, delay: 0.16, ease: EASE_EDITORIAL }}
-            className="w-full max-w-[440px] rounded-3xl border border-white/20 bg-surface/95 p-6 text-ink shadow-[0_24px_80px_-16px_rgba(0,0,0,0.68)] backdrop-blur-xl sm:p-8 dark:border-white/12 dark:bg-[#17181c]/84 dark:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.85)]"
+            className="w-full max-w-[440px] rounded-3xl border border-white/20 bg-surface/95 p-5 text-ink min-[400px]:p-6 shadow-[0_24px_80px_-16px_rgba(0,0,0,0.68)] backdrop-blur-xl sm:p-8 dark:border-white/12 dark:bg-[#17181c]/84 dark:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.85)]"
           >
             {user === undefined ? (
               <div className="flex flex-col items-center justify-center py-14 text-center" aria-busy="true" aria-label="正在确认登录状态">
@@ -481,7 +481,10 @@ export function LoginPage() {
                       inputMode="email"
                       autoFocus
                       value={account}
-                      onChange={(e) => setAccount(e.target.value)}
+                      onChange={(e) => {
+                        setAccount(e.target.value);
+                        if (error) setError('');
+                      }}
                       placeholder="输入 11 位手机号或常用邮箱"
                       aria-invalid={accountOdd || undefined}
                       className={cx(inputClass, 'mt-1.5 h-12 py-0 text-base')}
@@ -498,7 +501,10 @@ export function LoginPage() {
                         autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                         placeholder={mode === 'login' ? '输入登录密码' : '设置 8 位以上字母与数字组合'}
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => {
+                          setPassword(e.target.value);
+                          if (error) setError('');
+                        }}
                         aria-invalid={passwordOdd || undefined}
                         className={cx(inputClass, 'h-12 py-0 pr-12 text-base')}
                       />
@@ -540,7 +546,7 @@ export function LoginPage() {
                     </Notice>
                   ) : null}
 
-                  <Button type="submit" size="xl" className="w-full" disabled={busy !== '' || !account.trim() || !password} data-auth-submit>
+                  <Button type="submit" size="xl" className="w-full" disabled={busy !== '' || !account.trim() || !password || passwordOdd} data-auth-submit>
                     {busy !== '' ? <Icon name="refresh" className="h-4 w-4 animate-spin" /> : null}
                     {busy === 'auth' ? '正在验证身份……' : busy === 'sync' ? '正在同步学习记录……' : mode === 'login' ? '进入空间' : '创建账号并开启'}
                   </Button>

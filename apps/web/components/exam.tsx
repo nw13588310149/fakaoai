@@ -231,6 +231,21 @@ function ExamRun({ deck, index, run, onChange, onSubmit, onQuit }: { deck: Conte
     return () => window.clearInterval(timer);
   }, []);
 
+  /* 考场盖住了导航和顶部栏，但它们还在页面里：设成 inert，键盘 Tab 不会跑到看不见的按钮上，读屏也不会读到、点到它们 */
+  const room = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const locked: Element[] = [];
+    for (let node: Element | null = room.current; node && node !== document.body; node = node.parentElement) {
+      for (const sib of Array.from(node.parentElement?.children ?? [])) {
+        if (sib !== node && !sib.hasAttribute('inert')) {
+          sib.setAttribute('inert', '');
+          locked.push(sib);
+        }
+      }
+    }
+    return () => locked.forEach((el) => el.removeAttribute('inert'));
+  }, []);
+
   /* 时间到：自动交卷（只交一次） */
   useEffect(() => {
     if (leftMs <= 0 && !submitted.current) {
@@ -322,15 +337,16 @@ function ExamRun({ deck, index, run, onChange, onSubmit, onQuit }: { deck: Conte
   );
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto bg-paper" data-exam-run={`${run.at + 1}/${total}`}>
+    <div ref={room} className="fixed inset-0 z-40 overflow-y-auto bg-paper" data-exam-run={`${run.at + 1}/${total}`}>
       <header className="sticky top-0 z-10 border-b border-line bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 w-full max-w-[1120px] items-center gap-1 px-1.5 sm:px-4 lg:px-6">
           <IconButton label="退出考试" icon="close" data-exam-quit onClick={() => setConfirm('quit')} />
           <p className="min-w-0 flex-1 truncate text-[15px] font-semibold text-ink">
             模拟考试<span className="font-normal text-ink-3"> · {deck.title}</span>
           </p>
-          <span className={cx('num inline-flex items-center gap-1 px-2 text-sm font-semibold', leftMs < 5 * 60_000 ? 'text-brand-ink' : 'text-ink-2')} aria-label="剩余时间" data-exam-left>
+          <span className={cx('num inline-flex items-center gap-1 px-2 text-sm font-semibold', leftMs < 5 * 60_000 ? 'text-brand-ink' : 'text-ink-2')} role="timer" data-exam-left>
             <Icon name="timer" className="h-4 w-4" />
+            <span className="sr-only">剩余</span>
             {clockText(Math.max(0, leftMs))}
           </span>
           <Button size="sm" data-exam-submit onClick={() => setConfirm('submit')}>

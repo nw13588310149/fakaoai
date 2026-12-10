@@ -106,6 +106,8 @@ export function Practice({ deck, saved, now, loading, items, activeId, settings,
   const q = query.trim().toLowerCase();
   const found = q ? nodes.filter((n) => n.kp.title.toLowerCase().includes(q)).slice(0, 12) : [];
   const started = Boolean(round?.answered);
+  /* 和 stageTitleOf 一致：考点带科目就按科目分，否则按档位分 */
+  const byGroup = deck.kps.some((k) => k.group);
   /* 还没掌握的考点里，每种题型各有几道题 */
   const openIds = new Set(nodes.filter((n) => n.state !== 'done' && n.state !== 'skipped').map((n) => n.kp.id));
   const typeCount = (type: QuestionType): number => deck.questions.filter((x) => x.type === type && openIds.has(x.primaryKpId)).length;
@@ -115,7 +117,7 @@ export function Practice({ deck, saved, now, loading, items, activeId, settings,
 
   return (
     <Page wide>
-      <PageTitle title="刷题" sub="接着上次的练，或者挑一个科目、一个考点专门练。" />
+      <PageTitle title="刷题" sub={`接着上次的练，或者挑一个${byGroup ? '科目' : '档位'}、一个考点专门练。`} />
 
       <SearchInput value={query} onChange={setQuery} label="搜考点" placeholder={`在「${deck.title}」里搜考点`} className="mb-5" />
 
@@ -146,7 +148,7 @@ export function Practice({ deck, saved, now, loading, items, activeId, settings,
                   {active?.recall ? <Badge>真题 · 回忆版</Badge> : null}
                   {active?.mock ? <Badge>机构模拟题</Badge> : null}
                   {active?.mine ? <Badge>我的资料</Badge> : null}
-                  {active?.pending ? <Badge tone="warn">待审 · AI 生成</Badge> : null}
+                  {active?.pending ? <Badge tone="warn">{active.mock ? '待审' : '待审 · AI 生成'}</Badge> : null}
                 </div>
                 <h2 className="mt-2 truncate text-xl font-bold leading-7 text-ink">{deck.title}</h2>
                 <p className="num mt-0.5 text-[13px] text-ink-3">
@@ -235,10 +237,10 @@ export function Practice({ deck, saved, now, loading, items, activeId, settings,
             </div>
           </section>
 
-          {/* 按科目练习 */}
-          <section className="mt-6" aria-label="按科目练习">
+          {/* 按科目练习；题库没给考点分科目时，分组就是档位 */}
+          <section className="mt-6" aria-label={byGroup ? '按科目练习' : '按档位练习'}>
             <SectionTitle
-              title="按科目练习"
+              title={byGroup ? '按科目练习' : '按档位练习'}
               action={
                 <a href={formatRoute({ name: 'kps' })} className={cx('inline-flex h-8 items-center gap-0.5 rounded-lg px-1.5 text-[13px] font-medium text-ink-3 hover:text-brand-ink', FOCUS)}>
                   全部 {deck.kps.length} 个考点

@@ -288,9 +288,20 @@ function KpRow({ node, progress, on, frequent }: { node: JourneyNode; progress: 
       <span className="min-w-0 flex-1">
         <span className={cx('block text-[15px] font-medium leading-6', on ? 'text-brand-ink' : 'text-ink')}>{kp.title}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs leading-5 text-ink-3">
+          {/* 几段之间用「·」隔开：不隔的话读屏会连成「等再考错 1 次」，意思就反了 */}
           <span>{statusText(progress)}</span>
-          {progress?.errorCount ? <span className="num font-medium text-bad-ink">错 {progress.errorCount} 次</span> : null}
-          {frequent ? <span className="num">近三年考过 {frequent} 题</span> : null}
+          {progress?.errorCount ? (
+            <>
+              <span aria-hidden className="text-ink-4">·</span>
+              <span className="num font-medium text-bad-ink">错过 {progress.errorCount} 次</span>
+            </>
+          ) : null}
+          {frequent ? (
+            <>
+              <span aria-hidden className="text-ink-4">·</span>
+              <span className="num">近三年考过 {frequent} 题</span>
+            </>
+          ) : null}
         </span>
       </span>
       {state === 'done' ? <Stars count={node.stars} size="sm" /> : null}

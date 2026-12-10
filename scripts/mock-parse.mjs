@@ -218,11 +218,11 @@ if (fs.existsSync(SOURCES_FILE)) {
 /* derived 里补一条：这份模拟题组装成的题库。手工维护的别的条目不动 */
 if (fs.existsSync(SOURCES_FILE)) {
   const sources = JSON.parse(fs.readFileSync(SOURCES_FILE, 'utf8'));
-  const deckPath = 'packages/content/decks/mock-institutions.json';
-  const rest = (sources.derived ?? []).filter((d) => d.path !== deckPath);
+  const deckPath = 'packages/content/decks/mock/';
+  const rest = (sources.derived ?? []).filter((d) => d.path !== deckPath && d.path !== 'packages/content/decks/mock-institutions.json');
   rest.push({
     path: deckPath,
-    what: '机构模拟题题库：按科目归考点（导图用 2026 大纲章目录当骨架），逐题带机构、套次、原文链接',
+    what: '机构题题库：按法考板块拆成多份（manifest.json 是清单），板块内按科目分组、按机构标的考点建考点，逐题带机构、套次、原文链接',
     from: 'data/mocks/*.json（tier C，机构公开发布稿）',
     how: 'node scripts/build-mock-deck.mjs：只收四个选项齐全且带答案的题，去重后照录，不调模型',
     tier: 'C',

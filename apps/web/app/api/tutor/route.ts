@@ -42,7 +42,7 @@ export async function POST(request: Request): Promise<Response> {
   const me = userOf(request);
   if (!me) return needLogin();
   const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) return fail(503, 'not_configured', 'AI 追问还没开通：服务器上没有配置模型密钥。');
+  if (!apiKey) return fail(503, 'not_configured', '问 AI 暂时用不了，过一会儿再来试。');
 
   let body: Record<string, unknown>;
   try {

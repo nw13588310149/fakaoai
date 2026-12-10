@@ -196,7 +196,7 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
               </div>
               {!round ? (
                 <details className="group mt-4">
-                  <summary className={cx('inline-flex cursor-pointer select-none items-center gap-1 rounded-lg text-[13px] font-medium text-ink-3 hover:text-ink [&::-webkit-details-marker]:hidden', FOCUS)}>
+                  <summary className={cx('inline-flex min-h-10 cursor-pointer select-none items-center gap-1 rounded-lg text-[13px] font-medium text-ink-3 hover:text-ink [&::-webkit-details-marker]:hidden', FOCUS)}>
                     <Icon name="sliders" className="h-4 w-4" />
                     时间紧？可以先跳过不常考的档
                     <Icon name="down" className="h-4 w-4 transition-transform group-open:rotate-180" />
@@ -388,7 +388,7 @@ export function Welcome({ goal, onGoal, onDone, examDate, examDays, userName, sh
   ];
   return (
     <main data-welcome className="mx-auto flex min-h-dvh w-full max-w-xl items-center px-4 py-8 sm:px-6">
-      <div className="w-full animate-rise overflow-hidden rounded-3xl border border-line bg-surface shadow-raise">
+      <div className="w-full animate-rise overflow-clip rounded-3xl border border-line bg-surface shadow-raise">
         <div className="relative flex items-center overflow-hidden border-b border-line bg-paper px-6 py-5 sm:px-9 sm:py-6">
           <img
             src="/assets/v1/hero-study-card.jpg"
@@ -402,7 +402,7 @@ export function Welcome({ goal, onGoal, onDone, examDate, examDays, userName, sh
           </div>
         </div>
         <div className="p-6 sm:p-9">
-        <h1 className="text-[26px] font-bold leading-9 tracking-tight text-ink sm:text-[30px] sm:leading-10">把时间花在真正重要的考点上</h1>
+        <h1 className="text-balance text-[26px] font-bold leading-9 tracking-tight text-ink sm:text-[30px] sm:leading-10">把时间花在真正重要的考点上</h1>
         <p className="mt-1.5 text-sm leading-6 text-ink-3">花半分钟定好节奏，然后就可以开始练了。</p>
 
         <ul className="mt-6 space-y-4">
@@ -439,24 +439,21 @@ export function Welcome({ goal, onGoal, onDone, examDate, examDays, userName, sh
           ) : null}
         </div>
 
-        <Button size="xl" className="mt-7 w-full" data-welcome-start onClick={onDone}>
-          开始备考
-          <Icon name="arrowRight" className="h-5 w-5" />
-        </Button>
-        {userName ? (
-          <p className="mt-3 text-center text-xs leading-5 text-ink-3" data-welcome-user>
-            已登录：{userName}。学习记录会自动同步到账号里。
-          </p>
-        ) : (
-          <p className="mt-3 text-center text-xs leading-5 text-ink-3">
-            不注册也能用，学习记录存在这台设备的浏览器里。
+        {/* 手机上内容比一屏长：开始按钮贴在屏幕底部，不用先往下翻才找得到下一步 */}
+        <div className="sticky bottom-0 -mx-6 mt-7 border-t border-line bg-surface/95 px-6 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 backdrop-blur-sm sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+          <Button size="xl" className="w-full" data-welcome-start onClick={onDone}>
+            开始备考
+            <Icon name="arrowRight" className="h-5 w-5" />
+          </Button>
+          <p className="mt-2.5 text-center text-xs leading-5 text-ink-3" data-welcome-user>
+            {userName ? `已登录：${userName}。` : ''}学习记录会自动同步到账号，换设备登录接着练。
             {showLogin ? (
               <a href="/login" data-welcome-login className="ml-1 rounded font-semibold text-brand-ink underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-                已有账号？登录
+                换个账号
               </a>
             ) : null}
           </p>
-        )}
+        </div>
         </div>
       </div>
     </main>

@@ -88,6 +88,16 @@ export function maskAccount(account: string): string {
   return `${name.slice(0, 2)}***@${domain ?? ''}`;
 }
 
+/**
+ * 注册时没填昵称，给一个看得出是谁的默认昵称：手机号用后 4 位（考生1234），邮箱用 @ 前面的名字（考生zhang，最多 8 个字）。
+ * 只留字母、数字、下划线和汉字，取不出来就叫「考生」。
+ */
+export function defaultName(account: string): string {
+  if (PHONE.test(account)) return `考生${account.slice(-4)}`;
+  const local = (account.split('@')[0] ?? '').replace(/[^\p{L}\p{N}_]/gu, '').slice(0, 8);
+  return local ? `考生${local}` : '考生';
+}
+
 /** 发给浏览器的账号信息：账号打星号，不带密码相关的任何东西 */
 export const publicUser = (user: User): PublicUser => ({ id: user.id, name: user.name, account: maskAccount(user.account), createdAt: user.createdAt, role: user.role, points: user.points, plan: user.plan });
 

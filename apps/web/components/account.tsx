@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { changePassword, deleteAccount, kickDevice, rename, sendFeedback } from '@/lib/account';
 import type { Me } from '@/lib/account';
@@ -231,6 +231,11 @@ export function FeedbackPane({ page }: { page: string }) {
   const [contact, setContact] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  /* 提交后表单整个换成「收到了」：刚点的按钮没了，焦点放到这条提示上，读屏也会念出来 */
+  const doneBox = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (done) doneBox.current?.focus();
+  }, [done]);
   const [error, setError] = useState('');
   const faq: { q: string; a: string }[] = [
     { q: '为什么答对了考点还没掌握？', a: '一个考点要确定地答对够数（常考的要两道不同的题）才算掌握。点「没把握」答对的不算。' },
@@ -260,7 +265,7 @@ export function FeedbackPane({ page }: { page: string }) {
         <div className="mt-2 divide-y divide-line">
           {faq.map((item) => (
             <details key={item.q} className="group py-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded text-[15px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded text-[15px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <Icon name="down" className="h-4 w-4 text-ink-4 transition-transform group-open:rotate-180" />
               </summary>
@@ -273,12 +278,14 @@ export function FeedbackPane({ page }: { page: string }) {
       <Card data-feedback>
         <h2 className="text-base font-bold text-ink">提意见</h2>
         {done ? (
-          <Notice tone="ok" title="收到了，谢谢" className="mt-3" data-feedback-done>
-            我们会看每一条。
-            <button type="button" className="ml-1 font-medium underline" onClick={() => setDone(false)}>
-              再提一条
-            </button>
-          </Notice>
+          <div ref={doneBox} tabIndex={-1} role="status" className="outline-none">
+            <Notice tone="ok" title="收到了，谢谢" className="mt-3" data-feedback-done>
+              我们会看每一条。
+              <button type="button" className="ml-1 inline-flex min-h-10 items-center font-medium underline" onClick={() => setDone(false)}>
+                再提一条
+              </button>
+            </Notice>
+          </div>
         ) : (
           <form className="mt-3 space-y-4" onSubmit={(e) => void submit(e)}>
             <div className="flex flex-wrap gap-2" role="group" aria-label="类型">
