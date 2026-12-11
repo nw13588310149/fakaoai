@@ -262,3 +262,19 @@ test('题库校验：缺题、正确项数不对算错误；题数或题型不�
   assert.ok(got.includes('error k2 这个考点没有题'));
   assert.ok(got.includes('warn k1 过关要 2 种题型，只有 1 种'));
 });
+
+test('今日方向：只在指定的考点里出题，范围里的都掌握了返回 scope，这一轮的进度不受影响', () => {
+  let s = startSession(startRound(deck, TIERS));
+  const scope = new Set(['k5']);
+  const n = nextQuestion(s, deck, scope);
+  assert.equal(n.done, false);
+  if (!n.done) assert.equal(n.kpId, 'k5');
+  for (const p of Object.values(s.progress)) if (p.kpId === 'k5') p.status = 'MASTERED';
+  assert.deepEqual(nextQuestion(s, deck, scope), { done: true, why: 'scope' });
+  const all = nextQuestion(s, deck);
+  assert.equal(all.done, false);
+  if (!all.done) assert.equal(all.kpId, 'k1');
+  for (const p of Object.values(s.progress)) p.status = 'MASTERED';
+  assert.deepEqual(nextQuestion(s, deck, scope), { done: true, why: 'round' });
+  s = startSession(s);
+});

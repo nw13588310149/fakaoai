@@ -34,7 +34,7 @@ export interface PlaySession {
 const KINDS: readonly RunKind[] = ['round', 'recheck', 'practice'];
 const RESULTS = ['right', 'guess', 'wrong'];
 const REASONS = ['retry', 'verify', 'new', 'squeeze', 'recheck', 'practice'];
-const WHYS = ['length', 'parked', 'done'];
+const WHYS = ['length', 'parked', 'done', 'scope'];
 
 const obj = (x: unknown): Record<string, unknown> | null => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null);
 const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);

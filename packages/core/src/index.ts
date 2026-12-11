@@ -11,6 +11,7 @@ export {
   dueRechecks,
   nextQuestion,
   remaining,
+  reorderRound,
   startRound,
   startSession,
   submitAnswer,

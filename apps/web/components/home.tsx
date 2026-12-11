@@ -14,6 +14,8 @@ import type { Profile } from '@/lib/profile';
 import { DAILY_GOALS } from '@/lib/progress-store';
 import type { Saved, Settings } from '@/lib/progress-store';
 import { formatRoute } from '@/lib/route';
+import { boardLabel } from '@/lib/focus';
+import type { BoardStat, SubjectStat, Suggestion } from '@/lib/focus';
 import { agoText, fixedToday, greeting, minutesFor, percent, recommend, stageTitleOf, todayTasks, WRONG_PER_DAY } from '@/lib/today';
 import type { TodayTask } from '@/lib/today';
 import type { WrongEntry } from '@/lib/wrong-book';
@@ -23,6 +25,15 @@ import { Badge, Button, buttonClass, Card, cx, Empty, FOCUS, Icon, Logo, MoreLin
 import type { IconName } from './ui';
 
 interface HomeProps {
+  /** 今日方向：所有板块（题库）的进度、建议先练哪个 */
+  boards: BoardStat[];
+  suggestion: Suggestion | null;
+  /** 当前板块里的科目（只有一个时不显示第二排）、建议先练的科目、今天选的科目（null = 整个板块） */
+  subjects: SubjectStat[];
+  subjectHint: { subject: string; label: string } | null;
+  focus: string | null;
+  onFocus: (subject: string | null) => void;
+  onBoard: (deckId: string) => void;
   deck: ContentDeck | null;
   loading: boolean;
   problem: string;
@@ -39,6 +50,8 @@ interface HomeProps {
   wrongBook: WrongEntry[];
   onStart: (opts: StartOptions) => void;
   onContinue: () => void;
+  /** 学习计划一句话（节奏、每天几个考点、约几道题）；还没定是 null */
+  planLine?: string | null;
   onRecheck: () => void;
   onPractice: (kpId: string) => void;
   /** 把这几道错题连着重做一遍 */
@@ -57,7 +70,7 @@ const TASK_ICON: Record<TodayTask['id'], IconName> = { practice: 'practice', rec
  * 今日（首页）。只有一个核心行动：开始（或继续）今日练习。其余都是围着它的：今天的任务、学到哪了、接下来该补什么。
  * 页面上每个数都来自引擎记的进度和学习档案，没有占位数据。
  */
-export function Home({ deck, loading, problem, saved, now, notice, profile, settings, examDays, currentKpId, freq, wrongBook, onStart, onContinue, onRecheck, onPractice, onWrongReview }: HomeProps) {
+export function Home({ boards, suggestion, subjects, subjectHint, focus, onFocus, onBoard, deck, loading, problem, saved, now, notice, profile, settings, examDays, currentKpId, freq, wrongBook, onStart, onContinue, planLine, onRecheck, onPractice, onWrongReview }: HomeProps) {
   const [skip, setSkip] = useState<string[]>([]);
   const stages = useMemo(() => (deck ? journey(deck, saved?.round ?? null, now) : []), [deck, saved, now]);
   const index = useMemo(() => (deck ? indexDeck(deck) : null), [deck]);
@@ -117,7 +130,9 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
   const openWrong = known.filter((e) => e.fixedAt === undefined);
   const tasks = todayTasks({ answered: today.answered, sessionSize: settings.sessionSize, due: due.length, openWrong: openWrong.length, fixedToday: fixedToday(known, now), xp: today.xp, goal: settings.dailyGoal });
   const tasksDone = tasks.filter((t) => t.done).length;
-  const picks = cleared ? [] : recommend(nodes, freq, currentKpId, 3);
+  /* 今天选了某个科目：推荐也只在这个科目里挑 */
+  const inFocus = focus && subjects.length > 1 ? nodes.filter((n) => stageTitleOf(deck, n.kp) === focus) : nodes;
+  const picks = cleared ? [] : recommend(inFocus, freq, currentKpId, 3);
   const rate = percent(profile.totals.correct, profile.totals.answered);
   const mastery = percent(sum.done, sum.total);
   const pending = deck.kps.some((k) => k.review.status !== 'approved') || deck.questions.some((q) => q.review.status !== 'approved');
@@ -180,6 +195,13 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
                   第 {round?.round ?? 1} 轮 · 还剩 <strong className="font-bold text-ink" data-left>{sum.left}</strong> 个考点
                 </span>
               </div>
+              <FocusPicker deckId={deck.id} boards={boards} suggestion={suggestion} subjects={subjects} subjectHint={subjectHint} focus={focus} onFocus={onFocus} onBoard={onBoard} />
+              <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-ink-2" data-plan-line>
+                <span>{planLine ? `学习计划：${planLine}` : '还没有学习计划，开始前先定一下每天练多少'}</span>
+                <a href={formatRoute({ name: 'setup' })} className={cx('font-medium text-brand-ink underline-offset-2 hover:underline', FOCUS)} data-plan-edit>
+                  {planLine ? '调整计划' : '制定计划'}
+                </a>
+              </p>
               <p className="mt-4 text-[13px] text-ink-3">{cleared ? '可以开始下一轮了' : next ? `${started ? '接着练' : '第一个考点'} · ${stageTitleOf(deck, next.kp)}` : deck.title}</p>
               <h2 className="mt-1 max-w-xl text-[22px] font-bold leading-8 tracking-tight text-ink sm:text-[26px] sm:leading-9">{headline}</h2>
               <p className="mt-1.5 text-sm leading-6 text-ink-3">
@@ -358,6 +380,68 @@ export function Home({ deck, loading, problem, saved, now, notice, profile, sett
         </div>
       ) : null}
     </Page>
+  );
+}
+
+/** 一个可选的方向：选中的实心，建议先练的带个小标 */
+function FocusChip({ active, label, meta, tag, onClick, data }: { active: boolean; label: string; meta?: string; tag?: string; onClick: () => void; data: string }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={active}
+      data-focus-chip={data}
+      onClick={onClick}
+      className={cx(
+        'inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors',
+        active ? 'border-brand bg-brand text-white' : 'border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink',
+        FOCUS,
+      )}
+    >
+      {label}
+      {meta ? <span className={cx('num text-xs font-normal', active ? 'text-white/80' : 'text-ink-4')}>{meta}</span> : null}
+      {tag ? <span className={cx('rounded-full px-1.5 text-[11px] font-semibold leading-5', active ? 'bg-white/20 text-white' : 'bg-gold-soft text-gold-ink')}>{tag}</span> : null}
+    </button>
+  );
+}
+
+/**
+ * 今天练什么：第一排是板块（换题库），板块里有几个科目时第二排选科目（只在这些考点里出题）。
+ * 下面一句是平台的建议和理由；建议只是建议，考生选什么就练什么。
+ */
+export function FocusPicker({ deckId, boards, suggestion, subjects, subjectHint, focus, onFocus, onBoard }: { deckId: string; boards: BoardStat[]; suggestion: Suggestion | null; subjects: SubjectStat[]; subjectHint: { subject: string; label: string } | null; focus: string | null; onFocus: (subject: string | null) => void; onBoard: (deckId: string) => void }) {
+  const row = 'flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible';
+  const suggested = suggestion ? boards.find((b) => b.id === suggestion.deckId) : undefined;
+  return (
+    <div className="mt-4" data-focus={focus ?? ''}>
+      <p className="text-[13px] font-medium text-ink-2">今天练什么</p>
+      {boards.length > 1 ? (
+        <div role="radiogroup" aria-label="选板块" className={cx('mt-2', row)}>
+          {boards.map((b) => (
+            <FocusChip key={b.id} data={b.id} active={b.id === deckId} label={boardLabel(b.title)} meta={b.left ? `剩 ${b.left}` : '清零'} tag={suggestion?.deckId === b.id && b.id !== deckId ? '建议' : undefined} onClick={() => (b.id === deckId ? undefined : onBoard(b.id))} />
+          ))}
+        </div>
+      ) : null}
+      {subjects.length > 1 ? (
+        <div role="radiogroup" aria-label="选科目" className={cx('mt-2', row)}>
+          <FocusChip data="" active={!focus} label="整个板块" onClick={() => onFocus(null)} />
+          {subjects.map((s) => (
+            <FocusChip key={s.title} data={s.title} active={focus === s.title} label={s.title} meta={s.left ? `剩 ${s.left}` : '清零'} tag={subjectHint?.subject === s.title && focus !== s.title ? '建议' : undefined} onClick={() => onFocus(s.title)} />
+          ))}
+        </div>
+      ) : null}
+      {suggested && suggested.id !== deckId ? (
+        <p className="mt-1.5 text-xs leading-5 text-ink-3" data-suggest={suggestion?.reason}>
+          建议先练 <button type="button" onClick={() => onBoard(suggested.id)} className={cx('cursor-pointer rounded font-semibold text-brand-ink underline-offset-2 hover:underline', FOCUS)}>{boardLabel(suggested.title)}</button>：{suggestion?.label}
+        </p>
+      ) : subjectHint && focus !== subjectHint.subject ? (
+        <p className="mt-1.5 text-xs leading-5 text-ink-3" data-suggest="subject">
+          建议先练 <button type="button" onClick={() => onFocus(subjectHint.subject)} className={cx('cursor-pointer rounded font-semibold text-brand-ink underline-offset-2 hover:underline', FOCUS)}>{subjectHint.subject}</button>：{subjectHint.label}
+        </p>
+      ) : suggested ? (
+        <p className="mt-1.5 text-xs leading-5 text-ink-3" data-suggest={suggestion?.reason}>今天就练这个：{suggestion?.label}</p>
+      ) : null}
+    </div>
   );
 }
 

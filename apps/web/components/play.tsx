@@ -668,7 +668,7 @@ function NewBadges({ ids }: { ids: string[] }) {
 }
 
 /** 练习结算（设计包里没有原稿，按同一套规范推导） */
-function SummaryView({ why, run, left, sessionSize, profile, dailyGoal, now, elapsed, onAgain, onExit }: { why: 'length' | 'parked' | 'done'; run: RunStats; left: number; sessionSize: number; profile: Profile; dailyGoal: number; now: number; elapsed: number; onAgain: () => void; onExit: () => void }) {
+function SummaryView({ why, run, left, sessionSize, profile, dailyGoal, now, elapsed, onAgain, onExit }: { why: 'length' | 'parked' | 'done' | 'scope'; run: RunStats; left: number; sessionSize: number; profile: Profile; dailyGoal: number; now: number; elapsed: number; onAgain: () => void; onExit: () => void }) {
   const total = run.results.length;
   const right = run.results.filter((r) => r === 'right').length;
   const wrong = run.results.filter((r) => r === 'wrong').length;
@@ -688,7 +688,9 @@ function SummaryView({ why, run, left, sessionSize, profile, dailyGoal, now, ela
         ? `练了 ${total} 道题。`
         : why === 'parked'
           ? '剩下的考点这一组都错了两次，先放一放，下一组再练。'
-          : `一组 ${sessionSize} 道题做完了。`;
+          : why === 'scope'
+            ? '今天选的这个科目，这一轮的考点都掌握了。回今日页换个方向接着练。'
+            : `一组 ${sessionSize} 道题做完了。`;
   const [grown, setGrown] = useState(false);
   useEffect(() => {
     const timer = window.setTimeout(() => setGrown(true), 200);

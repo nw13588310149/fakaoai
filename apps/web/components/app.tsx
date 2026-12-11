@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { dueRechecks, nextQuestion, startRound, startSession } from '@fakao/core';
+import { dueRechecks, nextQuestion, reorderRound, startRound, startSession } from '@fakao/core';
+import { dailyPlan, loadSetups, PACE_LABEL, questionsPerKp, saveSetups } from '@/lib/study-setup';
+import type { StudySetup } from '@/lib/study-setup';
 import type { StartOptions } from '@fakao/core';
 import type { ContentDeck, ContentQuestion } from '@fakao/content';
 import { fetchExamCountdown, fetchMe, forgetSyncUser, hasAccountFlag, setAccountFlag, signOut as signOutAndClear, syncNow } from '@/lib/account';
@@ -19,6 +21,8 @@ import type { FavEntry } from '@/lib/favorites';
 import { journey, pickForKp, practiceLimit } from '@/lib/journey';
 import { DAY, fitRound, indexDeck, pickRecheckQuestion, removeQuestion, totals, TYPE_LABEL } from '@/lib/logic';
 import { recommend, stageTitleOf } from '@/lib/today';
+import { boardStat, emptyFocusLog, loadFocusLog, recordPick, saveFocusLog, scopeOf, subjectsOf, suggestBoard, suggestSubject, todaySubject } from '@/lib/focus';
+import type { FocusLog } from '@/lib/focus';
 import type { QuestionType } from '@fakao/core';
 import { answer, isPerfect, tally } from '@/lib/play';
 import { loadLawFavs, loadNotes, noteOf, pruneNotes, saveLawFavs, saveNotes, setNote, toggleLawFav } from '@/lib/notes';
@@ -43,6 +47,7 @@ import type { WrongEntry } from '@/lib/wrong-book';
 import type { SyncInfo } from './account';
 import { Exam } from './exam';
 import { Home, Welcome } from './home';
+import { Setup } from './setup';
 import { ImportWizard } from './import-wizard';
 import { Kps } from './kps';
 import { LawPage } from './law';
@@ -72,7 +77,7 @@ function toLogin(): void {
 const REMINDED_KEY = 'fakao:reminded';
 /** 「我的」下面的二级页各有自己的标题，浏览器标签上分得清 */
 const ME_TITLES: Record<NonNullable<Extract<Route, { name: 'me' }>['section']>, string> = { record: '学习记录', plan: '学习计划', favorites: '我的收藏', badges: '成就', settings: '设置', feedback: '帮助与反馈', about: '关于' };
-const TITLES: Record<Route['name'], string> = { today: '今日', practice: '刷题', exam: '模拟考试', kps: '考点', kp: '考点', review: '错题', library: '题库与资料', import: '导入资料', law: '法条库', me: '我的', plans: '套餐与问答点', play: '练习', recheck: '抽查' };
+const TITLES: Record<Route['name'], string> = { today: '今日', setup: '学习计划', practice: '刷题', exam: '模拟考试', kps: '考点', kp: '考点', review: '错题', library: '题库与资料', import: '导入资料', law: '法条库', me: '我的', plans: '套餐与问答点', play: '练习', recheck: '抽查' };
 
 /** 从服务器取来的一份公共题库，连同各考点的考频 */
 interface Loaded {
@@ -132,6 +137,10 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   const [timeLog, setTimeLog] = useState<TimeLog>({});
   const [notes, setNotes] = useState<Note[]>([]);
   const [lawFavs, setLawFavs] = useState<LawFav[]>([]);
+  /* 今日方向：每天选了哪个板块、哪个科目（只存在这台设备上，用来记住习惯、给建议） */
+  const [focusLog, setFocusLog] = useState<FocusLog>(emptyFocusLog);
+  /** 学习计划：每份题库一份（方向、刷题顺序、每天练多少） */
+  const [setups, setSetups] = useState<Record<string, StudySetup>>({});
   const [searching, setSearching] = useState(false);
   /* 答题页现在是哪一步；不在答题页时是 null */
   const [play, setPlay] = useState<PlayView | null>(null);
@@ -161,17 +170,31 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
 
   const deck = privateDecks.find((d) => d.id === activeId) ?? (activeId ? publicDecks[activeId]?.deck : undefined) ?? null;
   const index = useMemo(() => (deck ? indexDeck(deck) : null), [deck]);
+  /* 今日方向：这份题库按科目分组；今天选了某个科目，出题就只在它的考点里 */
+  const subjects = useMemo(() => (deck ? subjectsOf(deck, saved?.round ?? null) : []), [deck, saved]);
+  const focusSubject = todaySubject(focusLog, activeId, Date.now());
+  const scope = useMemo(() => scopeOf(subjects, focusSubject), [subjects, focusSubject]);
   /* 引擎接下来要出哪个考点：首页上写「接着练」的就是它 */
   const currentKpId = useMemo(() => {
     if (!deck) return null;
-    if (!saved) return deck.kps[0]?.id ?? null;
+    if (!saved) return (scope ? deck.kps.find((k) => scope.has(k.id)) : deck.kps[0])?.id ?? null;
     try {
-      const next = nextQuestion(saved.round, deck);
+      const next = nextQuestion(saved.round, deck, scope);
       return next.done ? null : next.kpId;
     } catch {
       return null;
     }
-  }, [deck, saved]);
+  }, [deck, saved, scope]);
+
+  /** 记下今天在这份题库里练哪个科目（null = 整个板块）。演示模式不存 */
+  const pickFocus = (deckId: string | null, subject: string | null) => {
+    if (!deckId) return;
+    setFocusLog((log) => {
+      const next = recordPick(log, deckId, subject, Date.now());
+      if (!demo) saveFocusLog(next);
+      return next;
+    });
+  };
 
   /** 打开一份已经在手上的题库：读回它的进度、错题本和收藏 */
   const openDeck = (d: ContentDeck, local: boolean) => {
@@ -279,6 +302,8 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
           setExams(loadExams());
           setTimeLog(loadTimeLog());
           setLawFavs(loadLawFavs());
+          setFocusLog(loadFocusLog());
+          setSetups(loadSetups());
           profileRef.current = loadProfile();
           setProfile(profileRef.current);
           const ids = [...catalog.map((m) => m.id), ...mine.map((d) => d.id)];
@@ -588,9 +613,9 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
   /** 今日练习：问引擎下一步——出题、这一组结束、还是这一轮清零 */
   const advance = (d: ContentDeck, current: Saved, stats: RunStats) => {
     setSelected([]);
-    const next = nextQuestion(current.round, d);
+    const next = nextQuestion(current.round, d, scope);
     if (next.done) {
-      finish(stats, next.why === 'round' ? { name: 'cleared' } : { name: 'summary', why: 'parked' }, clockOf(current));
+      finish(stats, next.why === 'round' ? { name: 'cleared' } : { name: 'summary', why: next.why === 'scope' ? 'scope' : 'parked' }, clockOf(current));
       return;
     }
     if (stats.results.length >= settings.sessionSize) {
@@ -729,6 +754,7 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     const next: Saved = { v: 1, deckId: deck.id, round, clockOffset: saved?.clockOffset ?? 0 };
     queue.current = [];
     persist(next);
+    pickFocus(deck.id, focusSubject);
     setNotice('');
     advance(deck, next, beginRun('round'));
     go({ name: 'play' });
@@ -736,9 +762,31 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
 
   const continuePlay = () => {
     if (!deck || !saved) return;
+    pickFocus(deck.id, focusSubject);
     resume(deck, saved);
     go({ name: 'play' });
   };
+
+  /** 学习计划定好了：存下来，按选的顺序重排这一轮（进度不动），直接开始刷 */
+  const confirmSetup = (s: StudySetup) => {
+    if (!deck) return;
+    const all = { ...setups, [s.deckId]: s };
+    setSetups(all);
+    if (!demo) saveSetups(all);
+    const round0 = saved ? saved.round : startSession(startRound(deck, deck.tiers, undefined, {}));
+    const next: Saved = { v: 1, deckId: deck.id, round: reorderRound(round0, deck, deck.tiers, s.sort), clockOffset: saved?.clockOffset ?? 0 };
+    queue.current = [];
+    persist(next);
+    pickFocus(deck.id, s.subject);
+    setNotice('');
+    if (saved) resume(deck, next);
+    else advance(deck, next, beginRun('round'));
+    go({ name: 'play' });
+  };
+  /** 今日页的主按钮：这份题库还没定计划就先去定 */
+  const hasSetup = Boolean(deck && setups[deck.id]);
+  const startFromHome = (opts: StartOptions) => (hasSetup ? startNewRound(opts) : go({ name: 'setup' }));
+  const continueFromHome = () => (hasSetup ? continuePlay() : go({ name: 'setup' }));
 
   /** 开始或接着做今日练习：还没开过轮就开第一轮 */
   const startRoundOrContinue = () => {
@@ -1162,8 +1210,42 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
     else startRoundOrContinue();
   };
 
+  /* 今日方向：每个板块还剩几个考点、错了多少（不是当前题库的读存着的进度），据此给「建议先练」 */
+  const boardsNow = () => items.map((i) => boardStat(i.id, i.title, i.kps, i.id === activeId ? (saved?.round ?? null) : demo ? null : (localProgressStore.load(i.id)?.round ?? null)));
+  /** 今日页上那句计划：节奏、每天几个考点、约几道题（按现在还剩的考点重新算） */
+  const planLineOf = (boards: ReturnType<typeof boardsNow>): string | null => {
+    const s = deck ? setups[deck.id] : null;
+    if (!deck || !s) return null;
+    const sub = s.subject ? subjects.find((x) => x.title === s.subject) ?? null : null;
+    const left = sub ? sub.left : boards.find((b) => b.id === deck.id)?.left ?? deck.kps.length;
+    const p = dailyPlan(s.pace, { left, perKp: questionsPerKp(deck, deck.tiers, sub ? new Set(sub.kpIds) : null), examDays, sessionSize: settings.sessionSize, now });
+    return p.days ? `${PACE_LABEL[p.pace]} · 每天 ${p.kpsPerDay} 个考点，约 ${p.questions} 道题` : `${PACE_LABEL[p.pace]} · 这个方向已经练完`;
+  };
+
   let page;
   switch (route.name) {
+    case 'setup': {
+      const boards = boardsNow();
+      page = (
+        <Setup
+          deck={deck}
+          boards={boards}
+          suggestion={suggestBoard(boards, focusLog, now)}
+          subjects={subjects}
+          subjectHint={suggestSubject(subjects)}
+          focus={focusSubject}
+          onFocus={(subject) => pickFocus(activeId, subject)}
+          onBoard={switchDeck}
+          settings={settings}
+          examDays={examDays}
+          now={now}
+          initial={deck ? (setups[deck.id] ?? null) : null}
+          started={Boolean(saved)}
+          onConfirm={confirmSetup}
+        />
+      );
+      break;
+    }
     case 'practice':
       page = <Practice deck={deck} saved={saved} now={now} loading={fetching} items={items} activeId={activeId} settings={settings} onRound={startRoundOrContinue} onRecheck={startRecheck} onPractice={startPractice} onSwitch={switchDeck} onSmart={startSmart} onType={startByType} />;
       break;
@@ -1247,9 +1329,17 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
         />
       );
       break;
-    default:
+    default: {
+      const boards = boardsNow();
       page = (
         <Home
+          boards={boards}
+          suggestion={suggestBoard(boards, focusLog, now)}
+          subjects={subjects}
+          subjectHint={suggestSubject(subjects)}
+          focus={focusSubject}
+          onFocus={(subject) => pickFocus(activeId, subject)}
+          onBoard={switchDeck}
           deck={deck}
           loading={fetching}
           problem={problem}
@@ -1262,13 +1352,15 @@ export function App({ catalog, preview }: { catalog: DeckMeta[]; preview: boolea
           currentKpId={currentKpId}
           freq={freq}
           wrongBook={wrongBook}
-          onStart={startNewRound}
-          onContinue={continuePlay}
+          onStart={startFromHome}
+          onContinue={continueFromHome}
+          planLine={planLineOf(boards)}
           onRecheck={startRecheck}
           onPractice={startPractice}
           onWrongReview={(ids) => startQueue(ids, '错题重练')}
         />
       );
+    }
   }
 
   const sum = saved ? totals(saved.round) : null;

@@ -60,7 +60,8 @@ export type PlayView =
   | { name: 'question'; kind: RunKind; questionId: string; kpId: string; reason: QuestionReason }
   | { name: 'feedback'; fb: Feedback }
   /** 一局结束的结算。why：length 做满了 / parked 剩下的考点这一局都错了两次 / done 抽查或专练做完了 */
-  | { name: 'summary'; why: 'length' | 'parked' | 'done' }
+  /** scope = 今天选的科目里的考点都掌握了 */
+  | { name: 'summary'; why: 'length' | 'parked' | 'done' | 'scope' }
   | { name: 'cleared' };
 
 /** 这一步是闯关还是抽查（决定地址是 #/play 还是 #/recheck）。结算页和清零页跟着这一局走 */

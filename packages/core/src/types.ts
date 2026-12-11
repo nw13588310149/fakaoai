@@ -93,7 +93,8 @@ export interface StartOptions {
 
 export type Next =
   | { done: false; question: Question; kpId: string; reason: 'retry' | 'verify' | 'new' | 'squeeze'; reused: boolean }
-  | { done: true; why: 'round' | 'session' };
+  /** round 这一轮清零 / session 这一局能出的都放下了 / scope 指定范围里的考点都掌握了（这一轮还没完） */
+  | { done: true; why: 'round' | 'session' | 'scope' };
 
 export interface SubmitInput {
   questionId: string;

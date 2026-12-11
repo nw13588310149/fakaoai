@@ -51,6 +51,18 @@ export function startRound(deck: Deck, tiers: TierRule[], prev?: RoundState, opt
   return { round: (prev?.round ?? 0) + 1, order, progress, answered: 0 };
 }
 
+/**
+ * 换这一轮的刷题顺序（考生在学习计划里选的），进度一点不动。
+ *   deck = 按题库（讲义）里的顺序；errors = 错得多的先练，没错过的按档位高低（重点先练）；smart = 综合排序。
+ */
+export function reorderRound(state0: RoundState, deck: Deck, tiers: TierRule[], sort: 'deck' | 'errors' | 'smart'): RoundState {
+  const state = structuredClone(state0);
+  const queued = new Set(state.order);
+  const known = deck.kps.filter((k) => queued.has(k.id));
+  state.order = sort === 'deck' ? known.map((k) => k.id) : orderForNextRound({ ...deck, kps: known }, tiers, state.progress, sort);
+  return state;
+}
+
 /** 开一局（一次几分钟的练习）：上一局「先放下」的考点重新回到队列 */
 export function startSession(state0: RoundState): RoundState {
   const state = structuredClone(state0);
@@ -82,10 +94,13 @@ function pickQuestion(deck: Deck, p: KpProgress): { question: Question; reused: 
 /**
  * 下一道题。顺序：到点的「回马枪」→ 到点的复核 → 按本轮顺序的新考点；
  * 只剩还没到点的考点时（考点太少，隔不开），出最快到点的那个。
+ * scope = 只在这些考点里出题（考生选了今天练哪个科目）。进度照常记在这一轮里；范围里的都掌握了而这一轮还没完，返回 why: 'scope'。
  */
-export function nextQuestion(state: RoundState, deck: Deck): Next {
-  const open = state.order.map((id) => state.progress[id]).filter(isOpen);
-  if (!open.length) return { done: true, why: 'round' };
+export function nextQuestion(state: RoundState, deck: Deck, scope?: ReadonlySet<string> | null): Next {
+  const all = state.order.map((id) => state.progress[id]).filter(isOpen);
+  if (!all.length) return { done: true, why: 'round' };
+  const open = scope ? all.filter((p) => scope.has(p.kpId)) : all;
+  if (!open.length) return { done: true, why: 'scope' };
   const active = open.filter((p) => !p.parked);
   if (!active.length) return { done: true, why: 'session' };
 

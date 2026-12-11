@@ -7,6 +7,8 @@ export type MeSection = (typeof ME_SECTIONS)[number];
 export type Route =
   /** 今日（首页）：今天该做什么，只有一个主按钮 */
   | { name: 'today' }
+  /** 制定学习计划：选方向、刷题顺序、每天练多少，确认后直接开始刷 */
+  | { name: 'setup' }
   /** 刷题：当前题库、练习方式、按科目进入 */
   | { name: 'practice' }
   /** 考点列表（group = 只看某一个科目）和考点精讲 */
@@ -43,6 +45,8 @@ export function parseRoute(hash: string): Route {
   switch (parts[0]) {
     case 'practice':
       return { name: 'practice' };
+    case 'setup':
+      return { name: 'setup' };
     case 'kps':
       return parts[1] ? { name: 'kps', group: parts[1] } : { name: 'kps' };
     case 'kp':
@@ -86,6 +90,7 @@ export type Tab = 'today' | 'practice' | 'review' | 'me';
 export function tabOf(route: Route): Tab | null {
   switch (route.name) {
     case 'today':
+    case 'setup':
       return 'today';
     case 'practice':
     case 'exam':
